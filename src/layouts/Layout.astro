@@ -19,6 +19,8 @@ export interface Props {
   fresh?: boolean;
   /** Tono inicial del menú según el fondo bajo él (evita el parpadeo antes de medirlo). */
   navTone?: "light" | "dark";
+  /** Color explícito para theme-color en móvil / PWA. Si se omite, se deduce del navTone inicial. */
+  themeColor?: string;
   /** Página privada: sin indexar y sin alternates hreflang. */
   noindex?: boolean;
   /** Además de no indexar, no seguir enlaces (solo 404). */
@@ -36,6 +38,7 @@ const {
   jsonLd = [],
   fresh = false,
   navTone = "light",
+  themeColor,
   noindex = false,
   nofollow = false,
   alternates = true,
@@ -68,6 +71,7 @@ const spanishURL = ensureTrailingSlash(new URL(alternatePathsForPage.es, siteUrl
 const englishURL = ensureTrailingSlash(new URL(alternatePathsForPage.en, siteUrl).toString());
 const canonicalURL = ensureTrailingSlash(customCanonical || new URL(Astro.url.pathname, siteUrl).toString());
 const resolvedImageWithDomain = new URL(image, siteUrl).toString();
+const resolvedThemeColor = themeColor || (navTone === "dark" ? "#050505" : "#FFFCF0");
 
 // Títulos y descripciones con longitud segura para los resultados de Google
 const TITLE_MAX = 65;
@@ -236,7 +240,10 @@ const websiteSchema = {
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    <meta name="theme-color" content="#F7F7F5" />
+    <meta name="theme-color" content={resolvedThemeColor} />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content={navTone === "dark" ? "black" : "default"} />
+    <meta name="apple-mobile-web-app-title" content="Jaume Tur" />
     <meta name="generator" content={Astro.generator} />
     <script is:inline>document.documentElement.classList.add("js");</script>
 

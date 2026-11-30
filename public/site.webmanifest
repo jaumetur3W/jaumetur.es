@@ -4,8 +4,8 @@
   "description": "Portfolio professional d'enginyeria frontend, Angular, TypeScript i CI/CD a València.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#090D16",
+  "background_color": "#050505",
+  "theme_color": "#050505",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -370,7 +370,13 @@ const links = [
         votes[t] = (votes[t] || 0) + 1;
         if (votes[t] > (votes[best] || 0)) best = t;
       });
-      if (header.dataset.tone !== best) header.dataset.tone = best;
+      if (header.dataset.tone !== best) {
+        header.dataset.tone = best;
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute("content", best === "dark" ? "#050505" : "#FFFCF0");
+        }
+      }
       // Tras el primer cálculo ya pueden animarse los cambios por scroll
       if (header.classList.contains("tone-boot")) requestAnimationFrame(function () { header.classList.remove("tone-boot"); });
     };
