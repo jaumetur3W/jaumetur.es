@@ -28,3 +28,6 @@ coverage/
 
 # Exportaciones de Google Search Console
 jaumetur.es-Performance-on-Search-*/
+
+# Scratch tools & temporary directories
+.scratch-canvas/
