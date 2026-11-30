@@ -4,6 +4,9 @@ import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
 import CtaBand from "@/components/cta-band.astro";
 import TraniaSavingsCalculator from "@/components/trania-savings-calculator.astro";
+import ShowcaseHero from "@/components/showcase-hero.astro";
+import { showcases } from "@/data/project-showcase";
+import ProjectActions from "@/components/project-actions.astro";
 import ProjectMark from "@/components/project-mark.astro";
 import { getBrand } from "@/data/project-brand";
 import { getDeco } from "@/data/project-deco";
@@ -48,6 +51,7 @@ const brand = getBrand(entry.id);
 // Luminancia del fondo del hero: decide el tono inicial del menú (claro u oscuro) sin esperar a medirlo
 const navLum = (() => { const h = brand.bg.replace("#", ""); const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255; })();
 const deco = getDeco(entry.id);
+const showcase = showcases[entry.id];
 const num = (idx < 0 ? 0 : idx) + 1;
 const status = getStatus(entry.id);
 const shortTitle = (x: string) => x.split(" — ")[0];
@@ -66,16 +70,18 @@ const serviceFor =
 const t = isEn
   ? {
       home: "Home", projects: "Projects", client: "Client / context", year: "Year", role: "My role", verify: "How it was checked",
-      live: "View live project", code: "Source code", stack: "Technologies", flagship: "Flagship project",
+      live: "View live project", code: "Source code", stack: "Technologies",
       ctaTitle: "Want something like this for your business?", ctaText: "See what the equivalent service includes and its price, or tell me about your project.",
       ctaA: "View service & pricing", ctaB: "Talk to Jaume", prev: "Previous project", next: "Next project", titleSuffix: "Case study",
     }
   : {
       home: "Inicio", projects: "Proyectos", client: "Cliente / contexto", year: "Año", role: "Mi papel", verify: "Cómo se ha comprobado",
-      live: "Ver proyecto en línea", code: "Código fuente", stack: "Tecnologías", flagship: "Buque insignia",
+      live: "Ver proyecto en línea", code: "Código fuente", stack: "Tecnologías",
       ctaTitle: "¿Quieres algo así para tu negocio?", ctaText: "Mira qué incluye el servicio equivalente y su precio, o cuéntame tu proyecto.",
       ctaA: "Ver servicio y precios", ctaB: "Hablar con Jaume", prev: "Proyecto anterior", next: "Proyecto siguiente", titleSuffix: "Caso de estudio",
     };
+
+const actions = { liveUrl: entry.data.liveUrl, githubUrl: entry.data.githubUrl, githubBackUrl: entry.data.githubBackUrl, liveLabel: t.live, codeLabel: t.code, isEn };
 
 const schemaData = {
   "@context": "https://schema.org",
@@ -86,7 +92,7 @@ const schemaData = {
   "dateCreated": entry.data.year,
   "keywords": entry.data.stack.join(", "),
   "url": `${siteUrl}${to(`/projectes/${entry.id}`)}`,
-  ...(entry.data.githubUrl ? { "codeRepository": entry.data.githubUrl } : {}),
+  ...(entry.data.githubUrl ? { "codeRepository": entry.data.githubBackUrl ? [entry.data.githubUrl, entry.data.githubBackUrl] : entry.data.githubUrl } : {}),
 };
 const breadcrumb = {
   "@context": "https://schema.org",
@@ -102,6 +108,17 @@ const breadcrumb = {
 <Layout fresh navTone={navLum < 0.45 ? "dark" : "light"} title={`${shortTitle(d.title)} — ${t.titleSuffix}`} description={d.subtitle} image={cover ?? "/opengraph.jpg"} jsonLd={[schemaData, breadcrumb]}>
  <div class="pj" data-pj={entry.id} style={`--pj-bg:${brand.bg};--pj-fg:${brand.fg};--pj-accent:${brand.accent};--pj-on:${brand.onAccent};--pj-r:${brand.radius};`}>
   <header class="pj-hero">
+    {showcase ? (
+      <ShowcaseHero data={showcase} title={d.title} subtitle={d.subtitle} status={statusLabel(entry.id, isEn)} isEn={isEn}>
+        <nav slot="crumbs" aria-label="Breadcrumb" class="pj-crumbs">
+        <a href={to("/")}>{t.home}</a><span aria-hidden="true">/</span>
+        <a href={to("/projectes")}>{t.projects}</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{shortTitle(d.title)}</span>
+        </nav>
+        <ProjectActions {...actions} />
+      </ShowcaseHero>
+    ) : (
+    <Fragment>
     <div class="pj-deco-wrap" aria-hidden="true" set:html={deco} />
     <div class="wrap relative z-[1]">
       <nav aria-label="Breadcrumb" class="pj-crumbs">
@@ -112,16 +129,12 @@ const breadcrumb = {
       <div class="pj-hero-grid mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="pj-copy lg:col-span-7">
           <p class="pj-tags flex flex-wrap items-center gap-2">
-            {entry.id === "avisa" && <span class="tag pj-tag-accent">{t.flagship}</span>}
             <span class={`pj-status pj-status-${status}`}>{status === "live" && <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-1.5" aria-hidden="true"></span>}{statusLabel(entry.id, isEn)}</span>
             <span class="tag"><Icon name={entry.data.icon} class="h-4 w-4" />{d.badge}</span>
           </p>
           <h1 class="pj-title mt-5">{d.title}</h1>
           <p class="pj-lede mt-5">{d.subtitle}</p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            {entry.data.liveUrl && <a href={entry.data.liveUrl} target="_blank" rel="noopener noreferrer" class="btn pj-cta-main">{t.live} <span aria-hidden="true">↗</span><span class="sr-only"> ({isEn ? "opens in a new tab" : "se abre en pestaña nueva"})</span></a>}
-            {entry.data.githubUrl && <a href={entry.data.githubUrl} target="_blank" rel="noopener noreferrer" class="btn pj-cta-alt">{t.code} <span aria-hidden="true">↗</span><span class="sr-only"> ({isEn ? "opens in a new tab" : "se abre en pestaña nueva"})</span></a>}
-          </div>
+          <ProjectActions {...actions} />
         </div>
         <div class="pj-art lg:col-span-5">
           <div class="pj-folder">
@@ -134,6 +147,8 @@ const breadcrumb = {
         </div>
       </div>
     </div>
+    </Fragment>
+    )}
   </header>
 
   <section class="pj-stat" data-stat={entry.id} aria-label={d.statLabel}>
@@ -185,6 +200,21 @@ const breadcrumb = {
  </div>
 </Layout>
 
+<script>
+  // Cierra el desplegable de código al pulsar fuera o con Escape
+  const closeCode = (except?: Node | null) =>
+    document.querySelectorAll<HTMLDetailsElement>("details.pj-code[open]").forEach((d) => {
+      if (!except || !d.contains(except)) d.open = false;
+    });
+  document.addEventListener("click", (e) => closeCode(e.target as Node));
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const open = document.querySelector<HTMLElement>("details.pj-code[open] > summary");
+    closeCode();
+    open?.focus();
+  });
+</script>
+
 <style is:global>
   .pj-hero { position: relative; overflow: hidden; padding: 7.5rem 0 4.5rem; }
   .pj-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.6rem; font-size: 0.9rem; }
@@ -210,7 +240,6 @@ const breadcrumb = {
   .pj-cta-main:hover { border-color: var(--pj-fg); }
   .pj-cta-alt { --btn-bg: transparent; --btn-fg: var(--pj-fg); --btn-hover-bg: var(--pj-fg); --btn-hover-fg: var(--pj-bg); border-color: var(--pj-fg); border-radius: var(--pj-r); }
   .pj-hero .tag { background: var(--pj-accent); color: var(--pj-on); border-color: var(--pj-accent); }
-  .pj-hero .tag.pj-tag-accent { background: transparent; color: var(--pj-fg); border-color: var(--pj-fg); }
 
   .pj-folder { position: relative; padding-top: 2.1rem; transform: none; transition: transform 300ms var(--ease-out); }
   .pj-folder:hover { transform: translateY(-3px); }
@@ -220,6 +249,19 @@ const breadcrumb = {
   
   .pj-folder-note { position: absolute; right: 0.5rem; bottom: -2rem; font-size: 1.4rem; color: color-mix(in srgb, var(--pj-accent) 55%, var(--pj-fg)); }
   .pj-crumbs [aria-current] { color: color-mix(in srgb, var(--pj-accent) 55%, var(--pj-fg)); }
+
+  /* Código en dos repositorios: desplegable frontend / backend */
+  .pj-code { position: relative; }
+  .pj-code > summary { list-style: none; cursor: pointer; }
+  .pj-code > summary::-webkit-details-marker { display: none; }
+  .pj-code-caret { display: inline-block; transition: transform 200ms ease; }
+  .pj-code[open] .pj-code-caret { transform: rotate(180deg); }
+  .pj-code-list { position: absolute; left: 0; top: calc(100% + 0.5rem); z-index: 20; min-width: 100%; margin: 0; padding: 0.35rem; list-style: none; background: #fff; border: 1px solid var(--ink); border-radius: 0.5rem; box-shadow: 4px 4px 0 var(--ink); text-align: left; }
+  .pj-hero .pj-code-list a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0.4rem 0.8rem; border-radius: 0.35rem; color: var(--ink); font-weight: 700; text-decoration: none; }
+  .pj-hero .pj-code-list a:hover, .pj-hero .pj-code-list a:focus-visible { background: var(--pj-accent); color: var(--pj-on); }
+  /* El menú puede sobresalir del hero; el decorado ya se recorta en su propia capa */
+  .pj-hero:has(.pj-code) { overflow: visible; }
+  @media (prefers-reduced-motion: reduce) { .pj-code-caret { transition: none; } }
 
   .pj-stat { padding: 1.75rem 0; background: var(--pj-accent); color: var(--pj-on); }
   .pj-stat-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 2rem; }
@@ -264,13 +306,6 @@ const breadcrumb = {
   .pj-folder-body .pj-mark { aspect-ratio: 4 / 3; }
   @media (min-width: 640px) { .pj-folder-body .pj-mark { aspect-ratio: 16 / 10; } }
 
-  /* AVISA: marco en arco, como su logotipo; texto a la izquierda */
-  .pj[data-pj='avisa'] .pj-folder { transform: none; }
-  .pj[data-pj='avisa'] .pj-folder-tab { display: none; }
-  .pj[data-pj='avisa'] .pj-folder { padding-top: 0; max-width: 24rem; margin-inline: auto; }
-  .pj[data-pj='avisa'] .pj-folder-body { border-radius: 14rem 14rem var(--pj-r) var(--pj-r); box-shadow: none; border-color: color-mix(in srgb, var(--pj-fg) 30%, transparent); }
-  .pj[data-pj='avisa'] .pj-folder-body .pj-mark { aspect-ratio: 3 / 4; }
-
   /* Pizzería: composición centrada con el sello redondo y titular serif */
   .pj[data-pj='pizzeria-xativa'] .pj-hero { padding-bottom: 7.5rem; }
   .pj[data-pj='pizzeria-xativa'] .pj-hero-grid { text-align: center; }
@@ -293,13 +328,6 @@ const breadcrumb = {
   .pj[data-pj='burger-xativa'] .pj-folder-tab, .pj[data-pj='burger-xativa'] .pj-folder-note { display: none; }
   .pj[data-pj='burger-xativa'] .pj-folder-body { border-radius: 0.35rem; border-width: 3px; box-shadow: 5px 5px 0 var(--pj-accent); }
   @media (max-width: 1023px) { .pj[data-pj='burger-xativa'] .pj-art { position: static; width: 11rem; transform: rotate(-4deg); margin-top: 1rem; } }
-
-  /* TranIA: marco a la izquierda y corte diagonal hacia la franja */
-  .pj[data-pj='trania'] .pj-hero { clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); padding-bottom: 6rem; margin-bottom: -1.5rem; }
-  .pj[data-pj='trania'] .pj-stat { padding-top: 3rem; }
-  @media (min-width: 1024px) { .pj[data-pj='trania'] .pj-art { order: -1; } .pj[data-pj='trania'] .pj-copy { grid-column: span 7 / span 7; } }
-  .pj[data-pj='trania'] .pj-folder { transform: rotate(-4deg); }
-  .pj[data-pj='trania'] .pj-title { font-weight: 800; letter-spacing: -0.05em; }
 
   /* Worksy: todo centrado, tarjeta flotante suave sobre luces difusas */
   .pj[data-pj='worksy'] .pj-hero-grid { text-align: center; }
