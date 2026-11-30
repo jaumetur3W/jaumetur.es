@@ -39,6 +39,8 @@ const projectSchema = z.object({
     verificationMethod: z.string(),
     liveUrl: z.string().optional(),
     githubUrl: z.string().optional(),
+    /** Si el proyecto tiene el backend en otro repositorio, githubUrl pasa a ser el del frontend. */
+    githubBackUrl: z.string().optional(),
     stack: z.array(z.string()),
     order: z.number().default(1),
     image: z.object({

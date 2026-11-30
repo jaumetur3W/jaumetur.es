@@ -11,12 +11,6 @@ const wrap = (inner: string, extra = "") =>
   `<svg class="pj-deco" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" ${extra}>${inner}</svg>`;
 
 export const projectDeco: Record<string, string> = {
-  // Arco de la marca AVISA, gigante, con su punto
-  avisa: wrap(`
-    <path d="M820 760 V330 A300 300 0 0 1 1420 330 V760" fill="none" style="stroke:${A}" stroke-width="34" stroke-linecap="round" opacity="0.95"/>
-    <path d="M900 760 V340 A220 220 0 0 1 1340 340 V760" fill="none" style="stroke:${F}" stroke-width="3" opacity="0.28"/>
-    <circle cx="1290" cy="150" r="26" style="fill:${F}" opacity="0.9"/>`),
-
   // Plato / horno: gran círculo cálido y ola que enlaza con la franja inferior
   "pizzeria-xativa": wrap(`
     <circle cx="1230" cy="250" r="330" style="fill:${A}" opacity="0.16"/>
@@ -28,12 +22,6 @@ export const projectDeco: Record<string, string> = {
     <polygon points="0,560 1440,440 1440,520 0,640" style="fill:${A}"/>
     <polygon points="0,628 1440,540 1440,552 0,640" style="fill:${F}" opacity="0.9"/>
     <circle cx="1180" cy="120" r="70" style="fill:${A}" opacity="0.9"/>`),
-
-  // Deporte: numeral enorme en trazo y corte diagonal
-  trania: wrap(`
-    <text x="840" y="610" font-size="520" font-weight="800" font-family="Syne, sans-serif" fill="none" style="stroke:${A}" stroke-width="3" opacity="0.28" letter-spacing="-20">03</text>
-    <polygon points="1000,0 1440,0 1440,640 840,640" style="fill:${A}" opacity="0.12"/>
-    <path d="M0 610 L1440 520" style="stroke:${A}" stroke-width="10"/>`),
 
   // SaaS limpio: manchas de luz suaves, sin trazos
   worksy: wrap(`
