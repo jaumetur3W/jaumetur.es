@@ -99,7 +99,7 @@ Els memojis de Jaume Tur aporten proximitat humana sense restar rigor tècnic. S
 
 * **Manifest PWA:** [`public/site.webmanifest`](public/site.webmanifest)
 * **Icones d'Aplicació:** `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`
-* **Compte d'Instagram Oficial:** [`@jaume.www`](https://www.instagram.com/jaume.www/)
+* **Compte d'Instagram Oficial:** [`@jaumetur.es`](https://www.instagram.com/jaumetur.es/)
 * **Targeta Digital de Visita:** Disponible a [`/card`](https://jaumetur.es/card) amb codi QR vectorial i fitxer vCard descarregable (`jaume-tur.vcf`).
 * **Kit de Marca Públic:** Consultable i descarregable directament a [`/marca`](https://jaumetur.es/marca).
 * **Targeta Social OpenGraph:** [`public/og-home.svg`](public/og-home.svg) i versió rasteritzada d'alta definició a [`public/opengraph.jpg`](public/opengraph.jpg).

@@ -129,7 +129,7 @@ test.describe("Critical User Journeys & Technical Quality", () => {
     await expect(footer.locator('a[href="/tools/creador-html/"]')).toBeVisible();
     await expect(footer.locator('a[href="https://github.com/jaumetur3W"]')).toBeVisible();
     await expect(footer.locator('a[href*="linkedin.com/in/jautur"]')).toBeVisible();
-    await expect(footer.locator('a[href*="instagram.com/jaume.www"]')).toBeVisible();
+    await expect(footer.locator('a[href*="instagram.com/jaumetur.es"]')).toBeVisible();
     await expect(footer.locator('a[href="mailto:jaumetur3w@gmail.com"]')).toBeVisible();
     // Legal & standards links
     await expect(footer.locator('a[href="/privacidad/"]')).toBeVisible();
