@@ -13,6 +13,7 @@ statLabel: "Comprehensive Ecosystem"
 statValue: "Manager + 6 deterministic engines + White Label"
 verificationMethod: "Multi-tenant data modeling, modular isolation, and deterministic athletic computation engines"
 liveUrl: "https://jaumetur.es/trania/"
+githubUrl: "https://github.com/jaumetur3W/trania"
 stack: ["Multi-tenant SaaS", "Python · FastAPI", "PostgreSQL", "React + Vite", "Expo / React Native", "Deterministic Sports Engines", "White Label"]
 order: 2
 image: {

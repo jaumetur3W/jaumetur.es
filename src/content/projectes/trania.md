@@ -13,6 +13,7 @@ statLabel: "Ecosistema integral"
 statValue: "Manager + 6 motores deterministas + White Label"
 verificationMethod: "Modelado de datos multi-inquilino, aislamiento modular y especificación determinista de motores de entrenamiento"
 liveUrl: "https://jaumetur.es/trania/"
+githubUrl: "https://github.com/jaumetur3W/trania"
 stack: ["SaaS Multi-tenant", "Python · FastAPI", "PostgreSQL", "React + Vite", "Expo / React Native", "Motores Deportivos Deterministas", "White Label"]
 order: 2
 image: {
