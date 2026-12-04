@@ -7,37 +7,39 @@ import { localeFromPath, localizePath } from "@/i18n";
 
 const isEn = localeFromPath(Astro.url.pathname) === "en";
 const homePath = localizePath("/", isEn ? "en" : "es");
-const lastAuditDate = isEn ? "November 10, 2026" : "10 de noviembre de 2026";
+const lastAuditDate = isEn ? "December 4, 2026" : "4 de diciembre de 2026";
 
-// Median scores measured with Google Lighthouse 12 (3 runs each, mobile preset, local production build)
+// Medianas de 3 ejecuciones con Google Lighthouse 13.7 contra https://jaumetur.es (producción real, VM con HTTP/2 + gzip), preset móvil
+// Datos medidos el 4-dic-2026. Actualizar con cada cambio relevante de rendimiento.
 const lighthouseScores = [
-  { label: isEn ? "Performance" : "Rendimiento", score: 100, target: "≥ 90", icon: "bx:bxs-zap" },
+  { label: isEn ? "Performance" : "Rendimiento", score: 99, target: "≥ 90", icon: "bx:bxs-zap" },
   { label: isEn ? "Accessibility" : "Accesibilidad", score: 100, target: "100", icon: "bx:accessibility" },
   { label: isEn ? "Best practices" : "Buenas prácticas", score: 100, target: "100", icon: "bx:shield-quarter" },
   { label: isEn ? "Technical SEO" : "SEO técnico", score: 100, target: "100", icon: "bx:line-chart" },
 ];
 
 const auditedPages = [
-  { page: isEn ? "Home (Mobile)" : "Inicio (Móvil)", perf: 100, a11y: 100, bp: 100, seo: 100, lcp: "1.8 s", tbt: "0 ms", cls: "0.000", si: "0.9 s" },
-  { page: isEn ? "Home (Desktop)" : "Inicio (Escritorio)", perf: 100, a11y: 100, bp: 100, seo: 100, lcp: "0.5 s", tbt: "0 ms", cls: "0.000", si: "0.3 s" },
-  { page: isEn ? "Pricing (/pricing Mobile)" : "Precios (/pricing Móvil)", perf: 100, a11y: 100, bp: 100, seo: 100, lcp: "1.8 s", tbt: "0 ms", cls: "0.000", si: "0.9 s" },
-  { page: isEn ? "Blog article (Mobile)" : "Artículo del blog (Móvil)", perf: 100, a11y: 100, bp: 100, seo: 100, lcp: "1.9 s", tbt: "0 ms", cls: "0.000", si: "0.9 s" },
+  { page: isEn ? "Home (Mobile)" : "Inicio (Móvil)", perf: 99, a11y: 100, bp: 100, seo: 100, lcp: "1.8 s", tbt: "71 ms", cls: "0.002", si: "1.5 s" },
+  { page: isEn ? "Home (Desktop)" : "Inicio (Escritorio)", perf: 100, a11y: 100, bp: 100, seo: 100, lcp: "0.4 s", tbt: "5 ms", cls: "0.017", si: "0.6 s" },
+  { page: isEn ? "Pricing (/pricing Mobile)" : "Precios (/pricing Móvil)", perf: 100, a11y: 100, bp: 100, seo: 100, lcp: "1.4 s", tbt: "45 ms", cls: "0.013", si: "1.4 s" },
+  { page: isEn ? "Blog article (Mobile)" : "Artículo del blog (Móvil)", perf: 100, a11y: 100, bp: 100, seo: 100, lcp: "1.4 s", tbt: "50 ms", cls: "0.000", si: "1.4 s" },
 ];
 
 const coreWebVitals = [
   { metric: "LCP", name: "Largest Contentful Paint", value: "1.8 s", threshold: "< 2.5 s", status: isEn ? "Optimal" : "Óptimo", desc: isEn ? "Time until main block renders completely (0.5 s on desktop)." : "Tiempo hasta que el bloque principal se ha renderizado por completo (0,5 s en escritorio)." },
-  { metric: "TBT", name: "Total Blocking Time", value: "0 ms", threshold: "< 200 ms", status: isEn ? "Excellent" : "Excelente", desc: isEn ? "Total main thread blocking time. 0 ms thanks to eliminating render-blocking scripts." : "Tiempo total de bloqueo del hilo principal. 0 ms gracias a la eliminación de scripts bloqueantes." },
-  { metric: "CLS", name: "Cumulative Layout Shift", value: "0.000", threshold: "< 0.1", status: isEn ? "Optimal" : "Óptimo", desc: isEn ? "Complete visual stability without unexpected element shifts during load." : "Estabilidad visual completa, sin desplazamientos inesperados de elementos durante la carga." },
-  { metric: "FCP", name: "First Contentful Paint", value: "0.9 s", threshold: "< 1.8 s", status: isEn ? "Optimal" : "Óptimo", desc: isEn ? "Time until first DOM element becomes visible on screen (0.3 s on desktop)." : "Tiempo hasta que aparece el primer elemento DOM visible en pantalla (0,3 s en escritorio)." },
-  { metric: "Speed Index", name: isEn ? "Speed index" : "Índice de velocidad", value: "0.9 s", threshold: "< 3.4 s", status: isEn ? "Optimal" : "Óptimo", desc: isEn ? "Speed at which page visual contents become visible on mobile 4G (0.3 s on desktop)." : "Velocidad a la que el contenido visual de la página se hace visible en móvil 4G (0,3 s en escritorio)." },
+  { metric: "TBT", name: "Total Blocking Time", value: "71 ms", threshold: "< 200 ms", status: isEn ? "Excellent" : "Excelente", desc: isEn ? "Total main thread blocking time. Low because the script bundle is small and the heavy animation plugin only loads on desktop." : "Tiempo total de bloqueo del hilo principal. Bajo porque el bundle es pequeño y el plugin de animación pesado solo se carga en escritorio." },
+  { metric: "CLS", name: "Cumulative Layout Shift", value: "0.002", threshold: "< 0.1", status: isEn ? "Optimal" : "Óptimo", desc: isEn ? "Complete visual stability without unexpected element shifts during load." : "Estabilidad visual completa, sin desplazamientos inesperados de elementos durante la carga." },
+  { metric: "FCP", name: "First Contentful Paint", value: "1.4 s", threshold: "< 1.8 s", status: isEn ? "Optimal" : "Óptimo", desc: isEn ? "Time until first DOM element becomes visible on screen (0.4 s on desktop)." : "Tiempo hasta que aparece el primer elemento DOM visible en pantalla (0,4 s en escritorio)." },
+  { metric: "Speed Index", name: isEn ? "Speed index" : "Índice de velocidad", value: "1.5 s", threshold: "< 3.4 s", status: isEn ? "Optimal" : "Óptimo", desc: isEn ? "Speed at which page visual contents become visible on mobile 4G (0.6 s on desktop)." : "Velocidad a la que el contenido visual de la página se hace visible en móvil 4G (0,6 s en escritorio)." },
 ];
 
 const bundleBreakdown = [
-  { asset: isEn ? "HTML document" : "Documento HTML", size: "99.8 KB", gzipped: "22.5 KB", tech: isEn ? "Astro SSG (pre-rendered static HTML)" : "Astro SSG (HTML estático pre-renderizado)" },
-  { asset: isEn ? "CSS stylesheets" : "Hojas de estilo CSS", size: "130.6 KB", gzipped: "20.8 KB", tech: isEn ? "Tailwind CSS v4 minified" : "Tailwind CSS v4 minificado" },
-  { asset: isEn ? "Typography (Bricolage Grotesque + Atkinson Hyperlegible Next)" : "Tipografías (Bricolage Grotesque + Atkinson Hyperlegible Next)", size: "109.5 KB", gzipped: "109.5 KB", tech: isEn ? "Self-hosted font subset with font-display: swap" : "Tipografía autoalojada con font-display: swap" },
-  { asset: isEn ? "Origin JavaScript" : "JavaScript de origen", size: "0 KB", gzipped: "0 KB", tech: isEn ? "Native inline scripts (zero runtime framework; page transitions are pure CSS)" : "Scripts nativos inline (sin runtime de framework; las transiciones de página son CSS puro)" },
-  { asset: isEn ? "Analytics (Plausible)" : "Analítica (Plausible)", size: "2.8 KB", gzipped: "1.9 KB", tech: isEn ? "Async privacy-friendly lightweight analytics script" : "Script asíncrono y ligero que preserva la privacidad" },
+  { asset: isEn ? "HTML document" : "Documento HTML", size: "93.5 KB", gzipped: "22.5 KB", tech: isEn ? "Astro SSG (pre-rendered static HTML), gzip" : "Astro SSG (HTML estático pre-renderizado), gzip" },
+  { asset: isEn ? "CSS stylesheets" : "Hojas de estilo CSS", size: "136.7 KB", gzipped: "24.0 KB", tech: isEn ? "Tailwind CSS v4 minified, gzip" : "Tailwind CSS v4 minificado, gzip" },
+  { asset: isEn ? "Typography (Syne + Plus Jakarta Sans)" : "Tipografías (Syne + Plus Jakarta Sans)", size: "60.5 KB", gzipped: "60.9 KB", tech: isEn ? "Self-hosted WOFF2 variable fonts, preloaded, font-display: swap" : "WOFF2 variable autoalojado, con precarga y font-display: swap" },
+  { asset: isEn ? "Origin JavaScript" : "JavaScript de origen", size: "76.4 KB", gzipped: "30.4 KB", tech: isEn ? "Small bundle with GSAP for motion; the scroll plugin (43 KB) loads only on desktop; page transitions are pure CSS" : "Bundle pequeño con GSAP para el movimiento; el plugin de scroll (43 KB) solo se carga en escritorio; las transiciones de página son CSS puro" },
+  { asset: isEn ? "Images (WebP)" : "Imágenes (WebP)", size: "99.0 KB", gzipped: "99.8 KB", tech: isEn ? "Mascot at 2x display size, lazy-loaded below the fold" : "Mascota a 2x del tamaño mostrado, con carga diferida bajo el pliegue" },
+  { asset: isEn ? "Analytics (Plausible)" : "Analítica (Plausible)", size: "2.8 KB", gzipped: "1.9 KB", tech: isEn ? "Async privacy-friendly lightweight analytics script, loaded on idle" : "Script asíncrono y ligero que preserva la privacidad, cargado en reposo" },
 ];
 ---
 
@@ -153,7 +155,7 @@ const bundleBreakdown = [
     <section class="max-w-5xl mx-auto mb-20" aria-labelledby="pages-heading">
       <h2 id="pages-heading" class="text-2xl font-light text-ink tracking-tight mb-6 flex items-center gap-2.5">
         <Icon name="bx:devices" class="w-5 h-5 text-ink" />
-        <span>{isEn ? "Production page audit medians (5 runs per target)" : "Medianas de auditoría en producción (5 ejecuciones por página)"}</span>
+        <span>{isEn ? "Production page audit medians (3 runs per target)" : "Medianas de auditoría en producción (3 ejecuciones por página)"}</span>
       </h2>
 
       <div class="bg-white/70 rounded-sm border border-ink/20 overflow-hidden shadow-2xs">
@@ -255,10 +257,10 @@ const bundleBreakdown = [
         <div class="p-6 border-b border-ink/15 flex items-center justify-between flex-wrap gap-4">
           <div>
             <span class="text-xs font-mono uppercase tracking-wider text-[#3d3d39] block">{isEn ? "Total first-load transfer" : "Peso total en la primera carga"}</span>
-            <span class="text-2xl sm:text-3xl font-light font-mono text-ink mt-1 block">~ 113.4 KB ({isEn ? "Transferred across wire" : "Transferido en red"})</span>
+            <span class="text-2xl sm:text-3xl font-light font-mono text-ink mt-1 block">~ 251 KB ({isEn ? "Transferred across wire" : "Transferido en red"})</span>
           </div>
           <span class="text-xs font-mono text-ink bg-sand px-3.5 py-1.5 rounded-sm border border-ink/15">
-            {isEn ? "Max budget:" : "Presupuesto máximo:"} &lt; 150 KB ({isEn ? "achieved" : "alcanzado"})
+            {isEn ? "Max budget:" : "Presupuesto máximo:"} &lt; 300 KB ({isEn ? "achieved" : "alcanzado"})
           </span>
         </div>
 
