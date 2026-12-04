@@ -1,0 +1,37 @@
+---
+import { Icon } from "astro-icon/components";
+import { localeFromPath } from "@/i18n";
+
+const locale = localeFromPath(Astro.url.pathname);
+const isEn = locale === "en";
+const WA = "https://wa.me/34682832409?text=Hola%20Jaume,%20quiero%20informaci%C3%B3n%20sobre%20un%20proyecto";
+const MAILTO = `mailto:jaumetur3w@gmail.com?subject=${encodeURIComponent(isEn ? "Project inquiry" : "Consulta de proyecto")}`;
+const waLabel = isEn ? "Chat on WhatsApp" : "Escríbeme por WhatsApp";
+const mailLabel = isEn ? "Send an email" : "Escríbeme un correo";
+
+const btnClass =
+  "flex items-center justify-center w-11 h-11 rounded-full bg-[#111111]/90 border border-white/15 shadow-lg shadow-black/20 backdrop-blur-xs active:scale-95 transition-colors";
+---
+
+<div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-3">
+  <a
+    href={MAILTO}
+    aria-label={mailLabel}
+    data-cursor={isEn ? "Email" : "Escribir"}
+    class={`${btnClass} text-[#FFFCF0] hover:border-[#0213F7]/60 hover:text-[#0213F7]`}
+  >
+    <Icon name="bx:envelope" class="w-5 h-5" aria-hidden="true" />
+    <span class="sr-only">{mailLabel}</span>
+  </a>
+  <a
+    href={WA}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={waLabel}
+    data-cursor={isEn ? "Chat" : "Hablamos"}
+    class={`${btnClass} text-[#25D366] hover:border-[#25D366]/60`}
+  >
+    <Icon name="simple-icons:whatsapp" class="w-5 h-5" aria-hidden="true" />
+    <span class="sr-only">{waLabel}</span>
+  </a>
+</div>
