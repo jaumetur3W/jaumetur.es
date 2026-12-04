@@ -6,9 +6,6 @@
  * Todo es opcional: sin JS o con prefers-reduced-motion la página ya es legible.
  */
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -55,6 +52,12 @@ function splitHeadline(el: HTMLElement) {
 
 document.querySelectorAll<HTMLElement>("[data-split]").forEach((el) => {
   if (reduce) {
+    el.classList.add("is-split");
+    el.querySelectorAll(".mark-draw").forEach((m) => m.classList.add("is-visible"));
+    return;
+  }
+  // Si la red de seguridad ya mostró el titular (JS tardó), no repetir la animación
+  if (getComputedStyle(el).opacity === "1") {
     el.classList.add("is-split");
     el.querySelectorAll(".mark-draw").forEach((m) => m.classList.add("is-visible"));
     return;
@@ -122,6 +125,8 @@ if (!reduce && finePointer) {
 const svcSection = document.querySelector<HTMLElement>("[data-svc]");
 const svcTrack = document.querySelector<HTMLElement>("[data-svc-track]");
 if (svcSection && svcTrack && !reduce && window.matchMedia("(min-width: 1024px)").matches) {
+  import("gsap/ScrollTrigger").then(({ ScrollTrigger }) => {
+  gsap.registerPlugin(ScrollTrigger);
   const cards = Array.from(svcTrack.querySelectorAll<HTMLElement>(".svc-card"));
   const lastService = cards[cards.length - 2];
   let dist = 0;
@@ -144,6 +149,7 @@ if (svcSection && svcTrack && !reduce && window.matchMedia("(min-width: 1024px)"
       invalidateOnRefresh: true,
       onRefreshInit: measure,
     },
+  });
   });
 }
 

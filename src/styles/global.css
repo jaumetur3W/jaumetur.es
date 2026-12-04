@@ -598,7 +598,7 @@
 
 /* Titular que se monta letra a letra: oculto solo mientras JS lo prepara, con red de seguridad */
 @media (scripting: enabled) {
-  .js [data-split]:not(.is-split) { opacity: 0; animation: split-failsafe 0s 1.4s forwards; }
+  .js [data-split]:not(.is-split) { opacity: 0; animation: split-failsafe 0s 0.8s forwards; }
 }
 @keyframes split-failsafe { to { opacity: 1; } }
 .split-char { display: inline-block; will-change: transform; }
