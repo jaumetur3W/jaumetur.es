@@ -3,6 +3,7 @@ import { SEO } from "astro-seo";
 import CookieConsent from "@/components/cookie-consent.astro";
 import Footer from "@/components/footer.astro";
 import Navbar from "@/components/navbar/navbar.astro";
+import WhatsappFloat from "@/components/whatsapp-float.astro";
 import { getServicesData } from "@/data/services";
 import { alternatePaths, localeFromPath, stripLocale } from "@/i18n";
 import "../styles/global.css";
@@ -360,6 +361,7 @@ const websiteSchema = {
     </main>
     <Footer />
     <CookieConsent />
+    <WhatsappFloat />
 
     <!-- Revelado suave de secciones (un solo observer, sin dependencias) -->
     <script is:inline>

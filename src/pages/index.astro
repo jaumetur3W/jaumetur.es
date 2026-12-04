@@ -33,7 +33,6 @@ const projectImages: Record<string, { src: string; w: number; h: number }> = {
   worksy: { src: "/img/preview-worksy.webp", w: 1200, h: 750 },
 };
 const shortTitle = (x: string) => x.split(" — ")[0];
-
 const WA = "https://wa.me/34682832409?text=Hola%20Jaume,%20quiero%20informaci%C3%B3n%20sobre%20un%20proyecto";
 
 const t = isEn
@@ -53,7 +52,7 @@ const t = isEn
       why: [
         { t: "Direct author contact", d: "You collaborate directly with the engineer designing and programming your platform. No account managers, no broken telephone." },
         { t: "100% Code ownership", d: "You receive the full Git repository, domain, and credentials in your name. You own your digital asset outright, with no platform captivity." },
-        { t: "Extreme speed (<1s) & SEO", d: "Modern Astro & TypeScript architecture achieving 95-100 on Google Core Web Vitals, securing top positions in local search." },
+        { t: "Extreme speed (<1s) & SEO", d: "Your website loads in under a second, which helps Google rank you higher in local search results." },
       ],
       projTitle: "Featured projects & live interactive demos.",
       projLede: "Real client projects engineered for speed, clean UX and measurable business impact. Test them live.",
@@ -62,7 +61,7 @@ const t = isEn
       steps: [
         { n: "1", t: "Strategy & Scope", d: "We define your commercial goals, architectural scope and a guaranteed fixed price before writing a single line of code." },
         { n: "2", t: "Custom Engineering", d: "Modern frontend development with continuous interactive previews so you validate progress in real time." },
-        { n: "3", t: "Performance & Local SEO", d: "Exhaustive Google Business Profile setup, Schema structured data, WCAG AA accessibility and Core Web Vitals tuning." },
+        { n: "3", t: "Performance & Local SEO", d: "We set up your Google Business profile, make the site accessible to everyone, and fine-tune it to load fast so it shows up in local searches." },
         { n: "4", t: "Zero-Downtime Launch", d: "Production launch and official handover of your complete Git repository and operational accounts." },
       ],
       launchTag: "Partner Program 2026 · 3 Priority Slots",
@@ -71,10 +70,12 @@ const t = isEn
       launchNote: "Selective application process. All scope and terms confirmed in writing prior to kickoff. Open to hospitality, local commerce and service companies.",
       launchCta: "Apply for a partner slot",
       aboutTitle: "Jaume Tur — Creative Frontend Engineer & Web Designer.",
-      aboutText: "Specialized in ultra-lightweight frontend architectures, universal accessibility (WCAG AA), and high-conversion UI. Certified in Web Application Development (CFGS DAW) and Microcomputer Systems & Networks (GM SMX).",
+      aboutText: "I build fast, accessible websites designed to turn visitors into customers. Certified in Web Application Development (CFGS DAW) and Microcomputer Systems & Networks (GM SMX).",
       aboutCta: "More about my work", cv: "Download CV (PDF)",
       faqTitle: "Frequently asked questions.",
       faqs: [
+        { q: "Do I need to know anything about technology?", a: "No. You tell me about your business in plain language — on a call or by WhatsApp — and I take care of every technical decision. You'll never need to touch any code or technical settings." },
+        { q: "What if I'm not sure what content to put on my site?", a: "That's normal, and part of my job. I'll guide you on what to include (photos, services, hours, location) and help you organize it, even if you show up with just a few ideas." },
         { q: "How does the Partner Program work?", a: "To build impactful benchmark case studies, I create selected digital architectures subsidizing the initial development fees. In exchange, the project is showcased in my portfolio and you only cover direct domain and hosting fees. Places are strictly limited." },
         { q: "What are your standard rates?", a: "Professional custom work with full transparency: digital menu & local setups start at €290, high-converting landing pages from €490, and custom web applications from €950+, plus ongoing maintenance." },
         { q: "Will I truly own my website's code?", a: "Yes, 100%. The source code is handed over in a private Git repository under your ownership, alongside your domain and DNS, free from proprietary site builders." },
@@ -101,7 +102,7 @@ const t = isEn
       why: [
         { t: "Trato directo de autor", d: "Hablas y trabajas directamente con la persona que diseña y programa tu plataforma. Cero comerciales, cero pérdidas de tiempo." },
         { t: "Código 100% en tu propiedad", d: "Te entrego el repositorio Git íntegro, el dominio y los accesos a tu nombre. Eres el dueño absoluto de tu activo digital, sin plataformas cautivas." },
-        { t: "Velocidad extrema (<1s) & SEO", d: "Arquitectura moderna en Astro y TypeScript que arrasa en Google Core Web Vitals (95-100) y te coloca en las primeras posiciones locales." },
+        { t: "Velocidad extrema (<1s) & SEO", d: "Tu web carga en menos de un segundo, y eso ayuda a que Google te coloque entre los primeros resultados cuando te buscan cerca de ti." },
       ],
       projTitle: "Casos de estudio y demos interactivas.",
       projLede: "Proyectos reales diseñados con rigor técnico. Pruébalos en vivo, comprueba su fluidez y audita su código.",
@@ -110,7 +111,7 @@ const t = isEn
       steps: [
         { n: "1", t: "Estrategia & Alcance", d: "Definimos tus objetivos comerciales, estructura y precio cerrado por escrito antes de picar una sola línea de código." },
         { n: "2", t: "Diseño & Ingeniería", d: "Desarrollo a medida con previsualizaciones interactivas continuas para que valides cada paso del camino." },
-        { n: "3", t: "Optimización & SEO Local", d: "Configuración exhaustiva de Google Business, datos estructurados Schema, accesibilidad WCAG AA y Core Web Vitals." },
+        { n: "3", t: "Optimización & SEO Local", d: "Configuramos tu ficha de Google Business, dejamos la web accesible para todo el mundo y la afinamos para que cargue rápido y te encuentren en las búsquedas locales." },
         { n: "4", t: "Lanzamiento & Entrega Git", d: "Despliegue con cero caídas y entrega formal de todas las credenciales y repositorio a tu nombre." },
       ],
       launchTag: "Programa Partner 2026 · 3 Plazas Preferentes",
@@ -119,10 +120,12 @@ const t = isEn
       launchNote: "Acceso limitado bajo validación de proyecto. Las condiciones se formalizan por escrito antes de iniciar. Abierto a hostelería, comercios y empresas de servicios.",
       launchCta: "Candidatar mi proyecto",
       aboutTitle: "Jaume Tur — Creative Frontend Engineer & Diseñador Web.",
-      aboutText: "Especializado en arquitecturas frontend ultraligeras, accesibilidad universal y diseño orientado a conversión. Ayudo a negocios tradicionales y marcas innovadoras a destacar frente a su competencia con tecnología moderna.",
+      aboutText: "Creo webs rápidas, accesibles para todo el mundo y pensadas para convertir visitas en clientes. Ayudo a negocios tradicionales y marcas innovadoras a destacar frente a su competencia con tecnología moderna.",
       aboutCta: "Conoce mi trayectoria", cv: "Descargar CV (PDF)",
       faqTitle: "Dudas frecuentes antes de empezar.",
       faqs: [
+        { q: "¿Necesito saber de tecnología para esto?", a: "No. Me cuentas cómo es tu negocio con tus palabras, por teléfono o WhatsApp, y yo me encargo de toda la parte técnica. No tendrás que tocar código ni ningún ajuste técnico en ningún momento." },
+        { q: "¿Y si no sé qué contenido poner en mi web?", a: "Es lo normal, y es parte de mi trabajo. Te oriento sobre qué incluir (fotos, servicios, horarios, ubicación) y te ayudo a organizarlo, aunque solo tengas un par de ideas sueltas." },
         { q: "¿Cómo funciona el Programa Partner?", a: "Para ampliar mi portfolio con casos de estudio emblemáticos, construyo plataformas seleccionadas bonificando los honorarios de desarrollo inicial. A cambio, el proyecto se muestra en mi portfolio y tú solo abonas los costes directos de hosting y dominio." },
         { q: "¿Cuáles son las tarifas habituales?", a: "Trabajo profesional con tarifas publicadas y transparentes: digitalización local y cartas desde 290 €, landing pages desde 490 € y aplicaciones web a medida desde 950 €, más mantenimiento." },
         { q: "¿El código y las cuentas serán 100% míos?", a: "Sí, sin letra pequeña. Se entrega un repositorio Git con todo el código fuente y las cuentas de hosting y dominio a tu nombre, sin ataduras a plataformas propietarias." },
@@ -205,14 +208,6 @@ const faqSchema = {
           </a>
         </div>
 
-        <!-- Enlace rápido a WhatsApp -->
-        <div class="mt-4 sm:mt-5 flex items-center gap-2">
-          <a href={WA} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs sm:text-xs font-mono font-bold uppercase tracking-wider text-[#E4FF00] hover:text-[#FFFCF0] transition-colors min-h-11">
-            <span class="w-2 h-2 rounded-full bg-[#E4FF00] animate-pulse"></span>
-            <span>{isEn ? "Prefer WhatsApp? Direct chat in 1 click →" : "¿Prefieres WhatsApp? Escríbeme en 1 clic →"}</span>
-          </a>
-        </div>
-
         <!-- Barra de 3 garantías tangibles -->
         <div class="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/10 w-full max-w-xl">
           <ul class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-xs font-mono uppercase tracking-wider text-[#FFFCF0]/75">
@@ -252,7 +247,7 @@ const faqSchema = {
               </div>
             </div>
             <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-[#0213F7]/20 border border-[#0213F7]/40 text-[#FFFCF0] uppercase tracking-wider hidden sm:inline-block">
-              {isEn ? "● 100% Core Web Vitals" : "● 100% Core Web Vitals"}
+              {isEn ? "● Loads in under 1s" : "● Carga en menos de 1s"}
             </span>
           </div>
 
@@ -265,7 +260,7 @@ const faqSchema = {
                 <div class="min-w-0">
                   <div class="flex items-center gap-2">
                     <span class="font-mono text-xs font-bold text-[#E4FF00] uppercase tracking-wider">01</span>
-                    <h2 class="font-display text-sm sm:text-base font-bold text-[#FFFCF0] group-hover:text-[#E4FF00] transition-colors truncate sm:overflow-visible">
+                    <h2 class="font-display text-sm sm:text-base font-bold text-[#FFFCF0] group-hover:text-[#E4FF00] transition-colors">
                       {isEn ? "Digital QR Menus & Local Commerce" : "Cartas Digitales QR & Hostelería"}
                     </h2>
                   </div>
@@ -289,7 +284,7 @@ const faqSchema = {
                 <div class="min-w-0">
                   <div class="flex items-center gap-2">
                     <span class="font-mono text-xs font-bold text-[#E4FF00] uppercase tracking-wider">02</span>
-                    <h2 class="font-display text-sm sm:text-base font-bold text-[#FFFCF0] group-hover:text-[#E4FF00] transition-colors truncate sm:overflow-visible">
+                    <h2 class="font-display text-sm sm:text-base font-bold text-[#FFFCF0] group-hover:text-[#E4FF00] transition-colors">
                       {isEn ? "Corporate Websites & High Conversion" : "Webs Corporativas & Alta Conversión"}
                     </h2>
                   </div>
@@ -313,7 +308,7 @@ const faqSchema = {
                 <div class="min-w-0">
                   <div class="flex items-center gap-2">
                     <span class="font-mono text-xs font-bold text-[#E4FF00] uppercase tracking-wider">03</span>
-                    <h2 class="font-display text-sm sm:text-base font-bold text-[#FFFCF0] group-hover:text-[#E4FF00] transition-colors truncate sm:overflow-visible">
+                    <h2 class="font-display text-sm sm:text-base font-bold text-[#FFFCF0] group-hover:text-[#E4FF00] transition-colors">
                       {isEn ? "Custom Web Apps & AI Systems" : "Aplicaciones Web & Software a Medida"}
                     </h2>
                   </div>
