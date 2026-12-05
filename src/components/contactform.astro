@@ -320,6 +320,8 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
               extras: payload.extraLabel,
               budget: payload.budgetLabel,
               message: payload.message || notProvided,
+              origen: window.jtLeads ? window.jtLeads.describe() : "directo",
+              pagina: window.location.pathname,
             }),
             signal: controller.signal,
           });
@@ -336,7 +338,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
             localStorage.setItem(RATE_KEY, now.toString());
             if (typeof window.plausible === "function") {
               window.plausible("form_submit", {
-                props: { service: payload.service, budget: payload.budget },
+                props: Object.assign({ service: payload.service, budget: payload.budget }, window.jtLeads ? window.jtLeads.props() : {}),
               });
             }
           } catch (_) {}

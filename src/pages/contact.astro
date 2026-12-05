@@ -95,9 +95,6 @@ const base = isEn ? "/en" : "";
 
 <script is:inline>
   (function () {
-    var track = function (name) {
-      if (typeof window.plausible === "function") window.plausible(name, { props: { location: "contact_page" } });
-    };
     var copyBtn = document.getElementById("copy-email-btn");
     var copyLabel = document.getElementById("copy-btn-label");
     if (copyBtn && copyLabel) {
@@ -110,11 +107,5 @@ const base = isEn ? "/en" : "";
         });
       });
     }
-    ["contact-email-cta", "contact-email-link"].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.addEventListener("click", function () { track("email_click"); });
-    });
-    var cv = document.getElementById("contact-cv-btn");
-    if (cv) cv.addEventListener("click", function () { if (typeof window.plausible === "function") window.plausible("cv_download", { props: { location: "contact_page", format: "pdf" } }); });
   })();
 </script>

@@ -18,7 +18,7 @@ const to = (path: string) => {
   return `${b}${query ? `?${query}` : ""}${hash ? `#${hash}` : ""}`;
 };
 
-const contactLink = (serviceId: string) => `${to("/contact/")}?service=${serviceId}`;
+const contactLink = (serviceId: string) => `${to("/contact/")}?servei=${serviceId}`;
 const detailLink = (serviceId: string) => to(`/pricing/${serviceId}/`);
 
 const t = isEn

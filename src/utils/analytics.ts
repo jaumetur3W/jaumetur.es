@@ -10,7 +10,7 @@ declare global {
 }
 
 export function trackConversionEvent(
-  eventName: "cta_click" | "form_submit" | "cv_download" | "whatsapp_click" | "email_click" | "service_inquiry",
+  eventName: "cta_click" | "form_submit" | "cv_download" | "whatsapp_click" | "email_click" | "service_inquiry" | "form_start",
   props?: Record<string, string | number | boolean>
 ) {
   try {
