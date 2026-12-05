@@ -15,7 +15,7 @@ async function openForm(page: Page, path = "/contact/") {
     const calls: string[] = [];
     (window as unknown as { plausibleCalls: string[] }).plausibleCalls = calls;
     (window as unknown as { plausible: (name: string) => void }).plausible = (name) => {
-      calls.push(name);
+      if (name !== "form_start") calls.push(name); // form_start es del embudo, no una conversión
     };
   });
   await page.goto(path);

@@ -386,10 +386,15 @@ const websiteSchema = {
 
     <script>
       import "../scripts/motion.ts";
+      import "../scripts/lead-tracking.ts";
     </script>
 
     <!-- Analítica respetuosa con la privacidad (Plausible) -->
     <script is:inline>
+      // Cola de eventos: los clics previos a la carga de Plausible no se pierden.
+      if (window.location.hostname === "jaumetur.es") {
+        window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments); };
+      }
       function initAnalytics() {
         if (typeof window !== "undefined" && window.location.hostname === "jaumetur.es") {
           var s = document.createElement("script");
