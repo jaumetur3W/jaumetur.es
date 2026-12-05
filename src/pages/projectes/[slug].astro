@@ -295,29 +295,53 @@ const breadcrumb = {
   .pj-pager-title { display: block; margin-top: 0.4rem; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2.1rem); letter-spacing: -0.03em; transition: color 200ms ease; }
   .pj-pager-link:hover .pj-pager-title, .pj-pager-link:focus-visible .pj-pager-title { color: var(--pj-accent); }
 
-  .pj[data-pj='pizzeria-xativa'], .pj[data-pj='fincarural'] { --pj-ff: Georgia, 'Times New Roman', serif; }
+  .pj[data-pj='fincarural'] { --pj-ff: Georgia, 'Times New Roman', serif; }
   .pj[data-pj='dashboard-telemetria'], .pj[data-pj='pipeline-cicd'] { --pj-ff: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
   .pj[data-pj='forma-espacio'] { --pj-ff: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
   .pj[data-pj='forma-espacio'] .pj-title, .pj[data-pj='burger-xativa'] .pj-title { text-transform: uppercase; letter-spacing: -0.02em; }
-  .pj[data-pj='pizzeria-xativa'] .pj-title, .pj[data-pj='fincarural'] .pj-title { letter-spacing: -0.01em; }
+  .pj[data-pj='fincarural'] .pj-title { letter-spacing: -0.01em; }
 
 
   /* ===== Personalidad por proyecto: composición, marco y forma propios ===== */
   .pj-folder-body .pj-mark { aspect-ratio: 4 / 3; }
   @media (min-width: 640px) { .pj-folder-body .pj-mark { aspect-ratio: 16 / 10; } }
 
-  /* Pizzería: composición centrada con el sello redondo y titular serif */
-  .pj[data-pj='pizzeria-xativa'] .pj-hero { padding-bottom: 7.5rem; }
+  /* Pizzería (Ristorante Borgia): marfil, tinta y oro; Cormorant Garamond + Jost; filetes finos, sin sombras duras */
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 500; font-display: swap; src: url('/fonts/cormorant-latin-wght.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212; }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 500; font-display: swap; src: url('/fonts/cormorant-italic-latin-wght.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212; }
+  @font-face { font-family: 'Jost'; font-style: normal; font-weight: 300 500; font-display: swap; src: url('/fonts/jost-latin-wght.woff2') format('woff2'); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212; }
+  .pj[data-pj='pizzeria-xativa'] { --pj-ff: 'Cormorant Garamond', 'Times New Roman', Georgia, serif; --pz-sans: 'Jost', 'Helvetica Neue', Arial, sans-serif; --pz-gold-soft: #d5bd8a; --pz-wine: #6b1e2b; --pz-line: rgba(22, 19, 15, 0.14); }
+  .pj[data-pj='pizzeria-xativa'] .pj-hero { padding-bottom: 7.5rem; font-family: var(--pz-sans); font-weight: 300; }
+  .pj[data-pj='pizzeria-xativa'] .pj-title { font-weight: 300; letter-spacing: 0.01em; line-height: 1.08; font-size: clamp(2.1rem, 4.6vw, 3.6rem); }
+  .pj[data-pj='pizzeria-xativa'] .pj-lede { font-family: var(--pj-ff); font-style: italic; font-weight: 300; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.45; margin-inline: auto; }
   .pj[data-pj='pizzeria-xativa'] .pj-hero-grid { text-align: center; }
   .pj[data-pj='pizzeria-xativa'] .pj-copy, .pj[data-pj='pizzeria-xativa'] .pj-art { grid-column: 1 / -1; }
   .pj[data-pj='pizzeria-xativa'] .pj-art { order: -1; }
   .pj[data-pj='pizzeria-xativa'] .pj-copy > p, .pj[data-pj='pizzeria-xativa'] .pj-copy > div { justify-content: center; margin-inline: auto; }
-  .pj[data-pj='pizzeria-xativa'] .pj-folder { transform: none; width: 15rem; margin-inline: auto; padding-top: 0; }
+  .pj[data-pj='pizzeria-xativa'] .pj-crumbs { justify-content: center; font-family: var(--pz-sans); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; }
+  .pj[data-pj='pizzeria-xativa'] .pj-crumbs [aria-current] { color: var(--pz-gold-soft); }
+  .pj[data-pj='pizzeria-xativa'] .pj-folder { transform: none; width: 9.5rem; margin-inline: auto; padding-top: 0; }
   .pj[data-pj='pizzeria-xativa'] .pj-folder-tab, .pj[data-pj='pizzeria-xativa'] .pj-folder-note { display: none; }
-  .pj[data-pj='pizzeria-xativa'] .pj-folder-body { border-radius: 50%; border-width: 4px; box-shadow: 0 0 0 10px color-mix(in srgb, var(--pj-accent) 35%, transparent); }
-  .pj[data-pj='pizzeria-xativa'] .pj-folder-body .pj-mark { aspect-ratio: 1 / 1; }
-  .pj[data-pj='pizzeria-xativa'] .pj-lede { margin-inline: auto; }
-  .pj[data-pj='pizzeria-xativa'] .pj-crumbs { justify-content: center; }
+  .pj[data-pj='pizzeria-xativa'] .pj-folder-body { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+  .pj[data-pj='pizzeria-xativa'] .pj-folder-body .pj-mark { aspect-ratio: 1 / 1; background: transparent !important; }
+  .pj[data-pj='pizzeria-xativa'] .pj-status, .pj[data-pj='pizzeria-xativa'] .tag { font-family: var(--pz-sans); font-weight: 400; letter-spacing: 0.2em; font-size: 0.68rem; border-radius: 0; }
+  .pj[data-pj='pizzeria-xativa'] .pj-status { color: var(--pz-gold-soft); border-color: color-mix(in srgb, var(--pz-gold-soft) 55%, transparent); background: transparent; }
+  .pj[data-pj='pizzeria-xativa'] .pj-status::before { background: var(--pz-gold-soft); }
+  .pj[data-pj='pizzeria-xativa'] .pj-hero .tag { background: transparent; color: var(--pj-fg); border-color: color-mix(in srgb, var(--pj-fg) 35%, transparent); }
+  .pj[data-pj='pizzeria-xativa'] .pj-cta-main { --btn-bg: var(--pj-fg); --btn-fg: var(--pj-bg); --btn-hover-bg: var(--pj-accent); --btn-hover-fg: var(--pj-bg); border-color: var(--pj-fg); font-family: var(--pz-sans); font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.78rem; }
+  .pj[data-pj='pizzeria-xativa'] .pj-cta-alt { border-color: color-mix(in srgb, var(--pj-fg) 55%, transparent); font-family: var(--pz-sans); font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.78rem; }
+  .pj[data-pj='pizzeria-xativa'] .pj-stat { background: var(--pj-bg); color: var(--pj-fg); border-block: 1px solid color-mix(in srgb, var(--pz-gold-soft) 35%, transparent); margin-top: -1px; }
+  .pj[data-pj='pizzeria-xativa'] .pj-stat .label { color: var(--pz-gold-soft); opacity: 1; font-family: var(--pz-sans); letter-spacing: 0.3em; }
+  .pj[data-pj='pizzeria-xativa'] .pj-stat-value { font-family: var(--pj-ff); color: var(--pj-fg); font-weight: 400; letter-spacing: 0.01em; font-size: clamp(1.4rem, 2.8vw, 2.1rem); }
+  .pj[data-pj='pizzeria-xativa'] .band-paper { background: #f6f2ea; color: #16130f; font-family: var(--pz-sans); font-weight: 300; }
+  .pj[data-pj='pizzeria-xativa'] .band-paper :where(h1, h2, h3, h4) { font-family: var(--pj-ff); font-weight: 400; letter-spacing: 0.005em; }
+  .pj[data-pj='pizzeria-xativa'] .pj-facts { border: 1px solid var(--pz-line); border-radius: 0; box-shadow: none; background: #fbf8f2; }
+  .pj[data-pj='pizzeria-xativa'] .pj-facts .label { font-family: var(--pz-sans); font-weight: 400; letter-spacing: 0.2em; color: #6b6358; }
+  .pj[data-pj='pizzeria-xativa'] .prose :where(h2) { font-family: var(--pj-ff); font-weight: 400; }
+  .pj[data-pj='pizzeria-xativa'] .prose :where(a) { color: var(--pz-wine); }
+  .pj[data-pj='pizzeria-xativa'] .prose :where(blockquote) { background: #fbf8f2; border: 0; border-left: 2px solid var(--pj-accent); border-radius: 0; box-shadow: none; font-family: var(--pj-ff); font-style: italic; }
+  .pj[data-pj='pizzeria-xativa'] .prose :where(code):not(:where(pre *)) { background: #ece5d7; }
+  .pj[data-pj='pizzeria-xativa'] .pj-pager-title { font-family: var(--pj-ff); font-weight: 400; }
 
   /* Burger: titular enorme en mayúsculas y la tira diagonal cruzando */
   .pj[data-pj='burger-xativa'] .pj-hero { padding-bottom: 12rem; }
@@ -375,7 +399,7 @@ const breadcrumb = {
   .pj[data-pj='fincarural'] .pj-folder-body .pj-mark { aspect-ratio: 4 / 5; }
 
   /* Franjas de dato: formas distintas según el proyecto */
-  .pj-stat[data-stat='pizzeria-xativa'], .pj-stat[data-stat='fincarural'], .pj-stat[data-stat='pipeline-cicd'] { margin-top: -1px; }
+  .pj-stat[data-stat='fincarural'], .pj-stat[data-stat='pipeline-cicd'] { margin-top: -1px; }
   .pj-stat[data-stat='burger-xativa'] { margin-block: -0.75rem; position: relative; z-index: 2; }
   .pj-stat[data-stat='worksy'] { margin: 2.5rem var(--gutter) 0; border-radius: 1.5rem; }
   .pj-stat[data-stat='dashboard-telemetria'] { border-block: 1px solid var(--pj-accent); background: transparent; color: var(--pj-accent); }
