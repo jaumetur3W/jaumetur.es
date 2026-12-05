@@ -154,6 +154,9 @@ const breadcrumb = {
         <div class="border-t-2 border-ink pt-5">
           <h2 class="font-display text-[1.8rem] font-bold leading-none">{t.forWho}</h2>
           <p class="muted mt-4 leading-relaxed">{s.targetAudience}</p>
+          {service.id === "digitalitzacio-local" && (
+            <p class="mt-5"><a href={to("/restaurantes")} class="link-arrow min-h-11">{isEn ? "Proposal for restaurants and bars" : "Propuesta para restaurantes y bares"} <span aria-hidden="true">→</span></a></p>
+          )}
         </div>
       </aside>
     </div>
