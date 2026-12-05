@@ -81,6 +81,35 @@ const t = isEn
       desc: `${s.tagline} Desde ${euro(service.creationPriceNumber)} + ${monthly(service.monthlyFeeNumber)}. Qué incluye y cómo se compara.`,
     };
 
+// Demos de hostelería de muestra (datos ficticios) que se enseñan en la ficha de digitalización local.
+const demos = [
+  {
+    name: "Ristorante Borgia",
+    kind: isEn ? "Pizzeria · demo" : "Pizzería · demo",
+    text: isEn
+      ? "Menu with allergens, a basket that prepares the order for WhatsApp, a table QR and a loyalty-card prototype."
+      : "Carta con alérgenos, cesta que prepara el pedido para WhatsApp, QR de mesa y un prototipo de tarjeta de fidelización.",
+    img: "/img/foto_pizza.webp",
+    alt: isEn ? "Home page of the Ristorante Borgia demo" : "Portada de la demo Ristorante Borgia",
+    live: "https://jaumetur3w.github.io/pizzeria_xativa/",
+    case: to("/projectes/pizzeria-xativa"),
+  },
+  {
+    name: "Burger Xàtiva",
+    kind: isEn ? "Burger place · demo" : "Hamburguesería · demo",
+    text: isEn
+      ? "Menu by category, a burger customiser and a basket, designed for mobile. In Spanish and Valencian."
+      : "Carta por categorías, personalizador de hamburguesas y cesta, pensados para el móvil. En castellano y valenciano.",
+    img: "/img/foto_burger.webp",
+    alt: isEn ? "Home page of the Burger Xàtiva demo" : "Portada de la demo Burger Xàtiva",
+    live: "https://jaumetur3w.github.io/burger_xativa/",
+    case: to("/projectes/burger-xativa"),
+  },
+];
+const demoCopy = isEn
+  ? { title: "See it working on your phone.", lede: "Sample demos with fictional data, built to show how yours would look. Open them on your phone, which is how your customers will see them.", open: "Open the demo", built: "How it's built", newTab: " (opens in a new tab)" }
+  : { title: "Míralo funcionando en tu móvil.", lede: "Son demos de muestra con datos ficticios, hechas para enseñar cómo quedaría. Ábrelas desde el móvil, que es como las verán tus clientes.", open: "Abrir la demo", built: "Cómo está hecha", newTab: " (se abre en pestaña nueva)" };
+
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -154,13 +183,33 @@ const breadcrumb = {
         <div class="border-t-2 border-ink pt-5">
           <h2 class="font-display text-[1.8rem] font-bold leading-none">{t.forWho}</h2>
           <p class="muted mt-4 leading-relaxed">{s.targetAudience}</p>
-          {service.id === "digitalitzacio-local" && (
-            <p class="mt-5"><a href={to("/restaurantes")} class="link-arrow min-h-11">{isEn ? "Proposal for restaurants and bars" : "Propuesta para restaurantes y bares"} <span aria-hidden="true">→</span></a></p>
-          )}
         </div>
       </aside>
     </div>
   </section>
+
+  {service.id === "digitalitzacio-local" && (
+    <section class="section border-t border-ink/20" aria-labelledby="demos-title">
+      <div class="wrap">
+        <h2 id="demos-title" class="h-section max-w-3xl">{demoCopy.title}</h2>
+        <p class="lede mt-5 max-w-2xl">{demoCopy.lede}</p>
+        <div class="mt-10 grid gap-8 md:grid-cols-2">
+          {demos.map((d) => (
+            <article class="flex h-full flex-col border-t-2 border-ink pt-5">
+              <img src={d.img} alt={d.alt} width="1200" height="575" loading="lazy" decoding="async" class="aspect-[1200/575] w-full object-cover" />
+              <p class="label mt-5">{d.kind}</p>
+              <h3 class="font-display text-[1.6rem] font-bold leading-tight">{d.name}</h3>
+              <p class="muted mt-3 leading-relaxed">{d.text}</p>
+              <div class="mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-5">
+                <a href={d.live} target="_blank" rel="noopener noreferrer" class="link-arrow min-h-11">{demoCopy.open} <span aria-hidden="true">↗</span><span class="sr-only">{demoCopy.newTab}</span></a>
+                <a href={d.case} class="link-arrow min-h-11">{demoCopy.built} <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section border-t border-ink/20" aria-labelledby="why-title">
     <div class="wrap">

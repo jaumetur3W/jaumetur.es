@@ -16,7 +16,6 @@
 | `/` | diseño web Xàtiva | diseño web Valencia, páginas web a medida, desarrollador web Xàtiva | Comercial / local |
 | `/pricing/` | precio diseño web a medida | precios desarrollo web Valencia, cuánto cuesta una página web | Comercial (comparación) |
 | `/pricing/digitalitzacio-local/` | carta digital para restaurante | carta QR sin PDF, página web para bar, Google Business Profile bar Xàtiva | Comercial local |
-| `/restaurantes/` | carta web para restaurante | página web para bares y restaurantes en Xàtiva, carta digital con alérgenos, QR carta mesa | Comercial local (aterrizaje de correos y redes; ES y EN) |
 | `/pricing/landing-page/` | landing page a medida | página web para autónomos y pymes, web corporativa rápida | Comercial |
 | `/pricing/angular-webapp/` | desarrollo de aplicación web a medida | desarrollador Angular freelance, aplicación SPA Angular | Comercial técnica |
 | `/pricing/performance-audit/` | auditoría de rendimiento web | optimizar Core Web Vitals, accesibilidad web WCAG | Comercial técnica |
