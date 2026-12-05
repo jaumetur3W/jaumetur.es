@@ -11,11 +11,14 @@ const wrap = (inner: string, extra = "") =>
   `<svg class="pj-deco" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" ${extra}>${inner}</svg>`;
 
 export const projectDeco: Record<string, string> = {
-  // Plato / horno: gran círculo cálido y ola que enlaza con la franja inferior
+  // Ristorante Borgia: arcos concéntricos de trazo fino (el arco de su logotipo) y filete dorado
   "pizzeria-xativa": wrap(`
-    <circle cx="1230" cy="250" r="330" style="fill:${A}" opacity="0.16"/>
-    <circle cx="1230" cy="250" r="230" fill="none" style="stroke:${A}" stroke-width="3" opacity="0.5" stroke-dasharray="2 14" stroke-linecap="round"/>
-    <path d="M0 640 V572 Q180 508 360 572 T720 572 T1080 572 T1440 572 V640Z" style="fill:${A}"/>`),
+    <g fill="none" style="stroke:${A}" stroke-linecap="round">
+      <path d="M1000 640 V330 a230 230 0 0 1 460 0 V640" stroke-width="1.6" opacity="0.5"/>
+      <path d="M1050 640 V332 a180 180 0 0 1 360 0 V640" stroke-width="1" opacity="0.4"/>
+      <path d="M1100 640 V334 a130 130 0 0 1 260 0 V640" stroke-width="1" opacity="0.3"/>
+      <path d="M0 626 H1440" stroke-width="1" opacity="0.55"/>
+    </g>`),
 
   // Cartel callejero: una tira diagonal y una mancha
   "burger-xativa": wrap(`

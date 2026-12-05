@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Pizzeria Xàtiva — Digital Menu & Pizza Pass Demo"
+title: "Ristorante Borgia — Digital Menu & Pizza Pass Demo"
 subtitle: "Interactive restaurant showcase featuring a digital menu, WhatsApp ordering cart, and a Pizza Pass loyalty prototype with Apple and Google Wallet previews."
 tagline: "A live web demo exploring direct takeaway ordering and digital loyalty cards with simulated interactions and sample data."
 icon: "bx:restaurant"
@@ -17,7 +17,7 @@ stack: ["HTML5", "Tailwind CSS CDN", "Vanilla JavaScript", "WhatsApp Deep Links"
 order: 2
 image: {
   src: "/img/foto_pizza.webp",
-  alt: "Artisan pizza featured in Pizzeria Xàtiva demo"
+  alt: "Artisan pizza featured in Ristorante Borgia demo"
 }
 ---
 

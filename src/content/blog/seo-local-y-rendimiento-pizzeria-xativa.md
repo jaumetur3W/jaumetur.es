@@ -1,10 +1,10 @@
 ---
 draft: false
-title: "Pizzería Xàtiva: carta digital y Pizza Pass en una demo web"
+title: "Ristorante Borgia: carta digital y Pizza Pass en una demo web"
 snippet: "Una revisión de la plantilla demo: carta interactiva, pedidos de muestra por WhatsApp y un prototipo de tarjeta de fidelización con sellos visuales."
 image: {
     src: "/img/blog/seo-local-i-rendiment-pizzeria-xativa.webp",
-    alt: "Pizza utilizada como imagen ilustrativa de la demo Pizzería Xàtiva"
+    alt: "Pizza utilizada como imagen ilustrativa de la demo Ristorante Borgia"
 }
 publishDate: "2026-03-20 11:00"
 category: "Análisis de demo"
@@ -14,7 +14,7 @@ lang: "es"
 canonicalUrl: "https://jaumetur.es/blog/seo-local-y-rendimiento-pizzeria-xativa/"
 ---
 
-La web publicada de **Pizzería Xàtiva** se identifica como una plantilla de demostración, no como un restaurante real. El menú, los precios, la dirección, los horarios, las reseñas y los datos de contacto son ejemplos. Por eso, este artículo analiza las interacciones visibles de la demo y no presenta resultados comerciales ni de posicionamiento como si fueran reales.
+La web publicada de **Ristorante Borgia** se identifica como una plantilla de demostración, no como un restaurante real. El menú, los precios, la dirección, los horarios, las reseñas y los datos de contacto son ejemplos. Por eso, este artículo analiza las interacciones visibles de la demo y no presenta resultados comerciales ni de posicionamiento como si fueran reales.
 
 ## Carta digital y pedido de muestra
 

@@ -24,7 +24,7 @@ export interface ProjectBrand {
 
 export const projectBrand: Record<string, ProjectBrand> = {
   avisa: { logo: "/img/projects/avisa-logo.png", w: 1024, h: 1024, bg: "#1f2435", fg: "#ffffff", accent: "#d4002e", onAccent: "#ffffff", font: "sans", radius: "1.4rem", pattern: "dots" },
-  "pizzeria-xativa": { logo: "/img/projects/pizzeria-logo.svg", w: 500, h: 500, bg: "#2b2a28", fg: "#fbf3e2", accent: "#d83a4a", onAccent: "#ffffff", font: "serif", radius: "1.6rem", pattern: "gingham" },
+  "pizzeria-xativa": { logo: "/img/projects/pizzeria-logo.svg", w: 200, h: 200, bg: "#16130f", fg: "#f6f2ea", accent: "#b8975a", onAccent: "#16130f", font: "serif", radius: "0rem", pattern: "rule" },
   "burger-xativa": { logo: "/img/projects/burger-logo.png", w: 240, h: 205, bg: "#0b0b0b", fg: "#ffffff", accent: "#C8F169", onAccent: "#0b0b0b", font: "wide", radius: "0.35rem", pattern: "rule" },
   trania: { logo: "/img/projects/trania-logo.svg", w: 320, h: 90, bg: "#0f1417", fg: "#ffffff", accent: "#c6f535", onAccent: "#0f1417", font: "sans", radius: "1rem", pattern: "grid" },
   worksy: { logo: "/img/projects/worksy-logo.svg", w: 400, h: 90, bg: "#f1f5f9", fg: "#0f172a", accent: "#2563eb", onAccent: "#ffffff", font: "sans", radius: "1.25rem", pattern: "none" },

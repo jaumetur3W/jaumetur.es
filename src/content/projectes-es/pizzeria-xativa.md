@@ -1,6 +1,6 @@
 ---
 draft: false
-title: "Pizzería Xàtiva — Demo de carta y Pizza Pass"
+title: "Ristorante Borgia — Demo de carta y Pizza Pass"
 subtitle: "Plantilla demostrativa de una pizzería con carta digital, cesta y un prototipo de fidelización Pizza Pass con sellos visuales y vistas para Apple Wallet y Google Wallet."
 tagline: "Demo web para explorar pedidos directos y un pase de fidelización digital, con datos e interacciones de muestra."
 icon: "bx:restaurant"
@@ -17,7 +17,7 @@ stack: ["HTML5", "Tailwind CSS CDN", "JavaScript vanilla", "WhatsApp deep links"
 order: 2
 image: {
   src: "/img/foto_pizza.webp",
-  alt: "Pizza de la demo Pizzería Xàtiva"
+  alt: "Pizza de la demo Ristorante Borgia"
 }
 ---
 
