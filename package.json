@@ -8,7 +8,6 @@
   },
   "scripts": {
     "sync-img": "node -e \"const fs=require('fs'); fs.readdirSync('img').forEach(f=>fs.copyFileSync('img/'+f, 'public/img/'+f))\"",
-    "sync-memojis": "node -e \"const fs=require('fs'); fs.readdirSync('img').forEach(f=>fs.copyFileSync('img/'+f, 'public/img/'+f))\"",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",

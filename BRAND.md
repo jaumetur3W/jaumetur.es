@@ -22,12 +22,6 @@ La marca **Jaume Tur** representa enginyeria frontend d'alt rendiment:
 El símbol oficial és un monograma geomètric que fusiona les inicials **J** i **T** en una estructura contínua amb un node de connexió de dades d'accent cian:
 
 ### Actius Vectorials i d'Alta Definició a `/public/img` i `/public`:
-* **`jt.LOGO-01.png`:** Logotip oficial ("jaume. www") sobre fons groc corporatiu (#FFE600).
-* **`jt.LOGO-02.png`:** Isotip oficial (símbol "j" amb ulls XX i somriure) sobre fons groc corporatiu (#FFE600).
-* **`jt.LOGO-03.png`:** Logotip en blanc pur (#FFFFFF) per a fons foscos i terminals (Dark Mode).
-* **`jt.LOGO-04.png`:** Isotip en blanc pur (#FFFFFF) per a fons foscos i terminals (Dark Mode).
-* **`jt.LOGO-05.png`:** Logotip en tinta negra (#000000) per a superfícies clares i editorials (Light Mode).
-* **`jt.LOGO-06.png`:** Isotip en tinta negra (#000000) per a superfícies clares i editorials (Light Mode).
 * **`jt-monogram.svg`:** Monograma geomètric JT amb squircle fosc de protecció (format 1:1, favicons i PWA).
 * **`jt-monogram-light.svg`:** Monograma en degradat cian/índigo per a superfícies fosques.
 * **`jt-monogram-dark.svg`:** Monograma en índigo per a superfícies clares d'alt contrast.
@@ -80,18 +74,19 @@ Per ordre expressa de direcció de disseny:
 
 ---
 
-## 6. Kit de Memojis Contextuals Oficials
+## 6. Ninots (mascota) de la marca
 
-Els memojis de Jaume Tur aporten proximitat humana sense restar rigor tècnic. S'utilitzen sempre vinculats a contenidors o targetes:
+Els ninots aporten proximitat humana sense restar rigor tècnic. Viuen a `/public/img/mascot/` en tres variants: `-sm` (icones petites), `-transparent` (il·lustracions grans) i la J de la marca (`brand-j-sm` / `brand-j-transparent`).
 
-| Fitxer a `/public/img/` | Pose / Actitud | Significat & Context d'Ús | Mida Recomanada | Text Alternatiu Requerit |
-| :--- | :--- | :--- | :--- | :--- |
-| **`4.png`** | Somriure directe | Presentació principal a la capçalera Hero | 240px - 320px | `Jaume Tur somrient interactiu` |
-| **`3.png`** | Salutació amb la mà | Benvinguda, pàgina de contacte i targeta digital `/card` | 112px - 144px | `Jaume Tur saludant` |
-| **`2.png`** / **`loading.png`** | Treball amb portàtil | Projectes en curs, estats de càrrega i enginyeria activa | 128px - 180px | `Jaume Tur treballant amb el portàtil` |
-| **`1.png`** / **`404.png`** | Cercant desconcertat | Pàgina 404 (error de recurs no trobat) | 128px | `Jaume Tur cercant la pàgina desconcertat` |
-| **`6.png`** / **`blog.png`** | Ulleres / Acadèmic | Blog tècnic, anàlisi de codi i docència | 96px - 128px | `Jaume Tur explicant un concepte tècnic` |
-| **`7.png`** / **`success.png`** | Polze amunt | Fase verificada, confirmació de formulari i èxit | 96px - 128px | `Jaume Tur amb el polze amunt` |
+| Fitxer | Ús |
+| :--- | :--- |
+| `brand-j-sm.webp` / `brand-j-transparent.webp` | Logotip de la web (navegador, peu, targeta `/card`) |
+| `wave-sm.webp` | Salutació a la portada |
+| `think-sm.webp` / `think-transparent.webp` | Alcance del projecte i blog |
+| `point-sm.webp` / `point-transparent.webp` | Contacte i blog |
+| `present-transparent.webp` | Presentació a la portada |
+| `wink-transparent.webp` | Bandes de contacte i tancament |
+| `celebrate-sm.webp` | Segell de col·laboració |
 
 ---
 
