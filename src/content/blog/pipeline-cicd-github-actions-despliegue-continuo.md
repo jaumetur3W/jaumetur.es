@@ -143,7 +143,7 @@ Mediante la propiedad `cache: 'npm'` en la acción oficial `actions/setup-node@v
 
 ## 4. Gestión de dominios personalizados y HTTPS (.es)
 
-Al desplegar en GitHub Pages con un dominio propio (como `jaumetur.es`), hay que tener en cuenta dos aspectos críticos que a menudo provocan caídas del sitio web:
+Al desplegar en GitHub Pages con un dominio propio (un `.es`, por ejemplo), hay que tener en cuenta dos aspectos críticos que a menudo provocan caídas del sitio web:
 
 1. **El archivo CNAME en la carpeta de salida:** GitHub Pages requiere un archivo de texto llamado `CNAME` que contenga exclusivamente el dominio de producción. Si tu framework no lo copia a `./dist`, el dominio se desvincula con cada despliegue. En Astro, basta con guardarlo en la carpeta `/public/CNAME`.
 2. **El archivo `.nojekyll`:** GitHub Pages asume por defecto que los sitios están construidos con Jekyll e ignora cualquier directorio que empiece por guion bajo (`_astro`, `_app`). Crear un archivo vacío `/public/.nojekyll` desactiva este comportamiento y garantiza que todos los archivos CSS y JavaScript se carguen correctamente.

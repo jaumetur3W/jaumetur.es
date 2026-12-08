@@ -86,7 +86,7 @@ Gracias a `@angular/service-worker` y `manifest.webmanifest`, la aplicación es 
 El frontend no trabaja con datos de ejemplo: consume una API propia desarrollada en **Java con Spring Boot** (repositorio [BACK-PROJECT-JJAUX](https://github.com/jautur/BACK-PROJECT-JJAUX)):
 
 - **API REST** bajo `/api`, con validación de entrada y respuestas de error homogéneas.
-- **Persistencia en PostgreSQL** de usuarios, incidencias, ofertas, presupuestos, y reseñas.
+- **Persistencia en PostgreSQL** de usuarios, incidencias, ofertas, presupuestos y reseñas.
 - **Autenticación con JWT** y control de acceso por roles (`client`, `professional`, `admin`).
 - **Despliegue:** frontend, API y base de datos se sirven desde una misma máquina virtual de Google Cloud, con nginx como proxy inverso y HTTPS con Let's Encrypt.
 

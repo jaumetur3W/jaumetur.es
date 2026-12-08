@@ -42,7 +42,7 @@ Uno de los errores más comunes es utilizar una aplicación de página única co
 
 Para este portfolio elegí **Astro 5+** y **Tailwind CSS v4**:
 - **Arquitectura de islas de Astro:** Envía cero JavaScript por defecto al cliente. Solo activa JavaScript en los componentes interactivos que realmente lo necesitan (como el generador de workflows o el filtro del blog).
-- **Compilación estática ultrarrápida:** El sitio entero se compila en menos de 2 segundos y se distribuye a través de una CDN global (GitHub Pages / Cloudflare).
+- **Compilación estática ultrarrápida:** El sitio entero se compila en menos de 2 segundos y se sirve desde una máquina virtual propia de Google Cloud con nginx.
 - **Rendimiento nativo:** Permite obtener 100 puntos en las cuatro categorías de Google Lighthouse de manera coherente y sin trucos sucios.
 
 ---
