@@ -31,3 +31,12 @@ jaumetur.es-Performance-on-Search-*/
 
 # Scratch tools & temporary directories
 .scratch-canvas/
+
+# Logs sueltos e informes generados (scripts/run-audits.mjs)
+debug.log
+*.log
+reports/
+
+# Un solo gestor de paquetes: npm (package-lock.json)
+pnpm-lock.yaml
+yarn.lock
