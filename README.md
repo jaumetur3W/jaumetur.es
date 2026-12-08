@@ -1,7 +1,7 @@
 # jaumetur.es — Portfolio Personal & Playground d'Enginyeria Frontend
 
 [![CI Pipeline](https://github.com/jaumetur3W/jaumetur.es/actions/workflows/ci.yml/badge.svg)](https://github.com/jaumetur3W/jaumetur.es/actions/workflows/ci.yml)
-[![GitHub Pages Deploy](https://github.com/jaumetur3W/jaumetur.es/actions/workflows/deploy.yml/badge.svg)](https://github.com/jaumetur3W/jaumetur.es/actions/workflows/deploy.yml)
+[![Deploy a VM](https://github.com/jaumetur3W/jaumetur.es/actions/workflows/deploy.yml/badge.svg)](https://github.com/jaumetur3W/jaumetur.es/actions/workflows/deploy.yml)
 [![Lighthouse Score](https://img.shields.io/badge/Lighthouse-99%2F100-brightgreen?logo=lighthouse&logoColor=white)](https://jaumetur.es/qualitat)
 [![WCAG 2.2 AA Compliant](https://img.shields.io/badge/Accessibility-WCAG%202.2%20AA-success?logo=w3c&logoColor=white)](https://jaumetur.es/qualitat)
 [![Astro Version](https://img.shields.io/badge/Astro-v5%2Fv7-bc52ee?logo=astro&logoColor=white)](https://astro.build)
@@ -54,7 +54,7 @@ The platform is designed to practice what it preaches: high-density Bento Grid l
 
 * **Qualitat & Tipus:** TypeScript (mode estricte) + `@astrojs/check`
 * **Testing:** [Vitest](https://vitest.dev/) (unitaris) + [Playwright](https://playwright.dev/) (E2E)
-* **CI/CD & Desplegament:** GitHub Actions + GitHub Pages + Lighthouse CI
+* **CI/CD & Desplegament:** GitHub Actions + VM de Google Cloud (nginx) + Lighthouse CI
 
 ---
 
@@ -108,7 +108,7 @@ Els fluxos de treball s'executen automàticament a cada Pull Request i push a `m
 * **`unit-tests`**: Execució de tests de lògica amb Vitest.
 * **`build-and-e2e`**: Compilació estàtica i proves d'integració d'usuari amb Playwright.
 * **`lighthouse-audit`**: Avaluació de rendiment, accessibilitat, bones pràctiques i SEO amb umbrals mínims de 95-100.
-* **`deploy`**: Desplegament automàtic a GitHub Pages amb comprovacions prèvies de salut.
+* **`deploy`**: Desplegament automàtic (build d'Astro i `rsync` a la VM de Google Cloud, servida per nginx) en fer push a `main`.
 
 Per a detalls sobre estàndards de contribució i Conventional Commits, consulta [CONTRIBUTING.md](CONTRIBUTING.md).
 

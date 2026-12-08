@@ -31,7 +31,7 @@
 | **Click a Formulari de Contacte** | Clic a botons "Contactar", "Parlem" | `/contact` |
 | **Enviament de Sol·licitud de Pressupost** | Formulari de contacte o correu enviat | Email directe `jaume@jaumetur.es` |
 | **Descàrrega / Subscripció Lead Magnet** | Clic a "Vull la Checklist de Rendiment" | Base de dades de subscriptors |
-| **Visualització de Projectes en Producció** | Clics a demos de projectes (AVISA, Pizzeria) | Enllaços externs a Vercel / GitHub |
+| **Visualització de Projectes en Producció** | Clics a demos de projectes (AVISA, Pizzeria) | Enllaços externs a la VM pròpia / GitHub |
 
 ---
 

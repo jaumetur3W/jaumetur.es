@@ -5,17 +5,17 @@ subtitle: "Aplicación web y PWA con Angular 18 para conectar clientes y comunid
 tagline: "Plataforma digital para publicar incidencias, recibir presupuestos gratuitos sin comisiones ocultas y gestionar servicios profesionales desde el móvil o la web."
 icon: "bx:wrench"
 color: "red"
-role: "Arquitectura frontend y desarrollo PWA"
+role: "Desarrollo full-stack: frontend Angular (PWA) y backend Spring Boot"
 year: "2025 – 2026"
 client: "Proyecto Final DAW / Servicios y Reformas"
 badge: "Aplicación web · PWA Móvil"
 statLabel: "Métrica verificada"
 statValue: "Angular 18 · PWA 24/7"
-verificationMethod: "Código fuente verificado en GitHub (FRONT-PROJECT-JJAUX) y despliegue real en Vercel"
+verificationMethod: "Código fuente verificado en GitHub (FRONT-PROJECT-JJAUX y BACK-PROJECT-JJAUX) y despliegue real en una máquina virtual propia de Google Cloud"
 liveUrl: "https://jaumetur.es/avisa/inici"
 githubUrl: "https://github.com/jautur/FRONT-PROJECT-JJAUX"
 githubBackUrl: "https://github.com/jautur/BACK-PROJECT-JJAUX"
-stack: ["Angular 18", "TypeScript 5.4", "PWA Service Worker", "RxJS", "Reactive Forms", "Vercel Edge"]
+stack: ["Angular 18", "TypeScript 5.4", "PWA Service Worker", "RxJS", "Reactive Forms", "Spring Boot", "PostgreSQL", "JWT", "Google Cloud VM"]
 order: 1
 image: {
   src: "/img/avisa-logo.png",
@@ -81,7 +81,18 @@ Gracias a `@angular/service-worker` y `manifest.webmanifest`, la aplicación es 
 
 ---
 
-## 4. Estructura técnica del repositorio
+## 4. Backend: API REST con Spring Boot, PostgreSQL y JWT
+
+El frontend no trabaja con datos de ejemplo: consume una API propia desarrollada en **Java con Spring Boot** (repositorio [BACK-PROJECT-JJAUX](https://github.com/jautur/BACK-PROJECT-JJAUX)):
+
+- **API REST** bajo `/api`, con validación de entrada y respuestas de error homogéneas.
+- **Persistencia en PostgreSQL** de usuarios, incidencias, ofertas, presupuestos, y reseñas.
+- **Autenticación con JWT** y control de acceso por roles (`client`, `professional`, `admin`).
+- **Despliegue:** frontend, API y base de datos se sirven desde una misma máquina virtual de Google Cloud, con nginx como proxy inverso y HTTPS con Let's Encrypt.
+
+---
+
+## 5. Estructura técnica del repositorio
 
 ```
 front-project-jjaux/
@@ -100,7 +111,7 @@ front-project-jjaux/
 
 ---
 
-## 5. Resultados y acceso público
+## 6. Resultados y acceso público
 
 - **Demostración en línea:** La aplicación está completamente desplegada y operativa en un servidor propio en Google Cloud: [jaumetur.es/avisa/inici](https://jaumetur.es/avisa/inici).
 - **Código fuente:** El código y el historial de commits están disponibles en GitHub en dos repositorios: el frontend (Angular) en [github.com/jautur/FRONT-PROJECT-JJAUX](https://github.com/jautur/FRONT-PROJECT-JJAUX) y el backend (Java · Spring Boot) en [BACK-PROJECT-JJAUX](https://github.com/jautur/BACK-PROJECT-JJAUX).

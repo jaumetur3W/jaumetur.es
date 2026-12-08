@@ -1,7 +1,7 @@
 ---
 draft: false
 title: "Caso de estudio AVISA: arquitectura frontend con Angular 18, TypeScript y PWA para una plataforma de servicios profesionales"
-snippet: "Análisis arquitectónico de AVISA: plataforma web y PWA con Angular 18 Standalone, reactividad con RxJS, arquitectura modular por dominios (incidencias, ofertas de profesionales, presupuestos y chat) y despliegue en Vercel."
+snippet: "Análisis arquitectónico de AVISA: plataforma web y PWA con Angular 18 Standalone, reactividad con RxJS, arquitectura modular por dominios (incidencias, ofertas de profesionales, presupuestos y chat) y despliegue en una máquina virtual propia de Google Cloud con nginx."
 image: {
     src: "/img/blog/avisa-gestio-incidencies-arquitectura-frontend.webp",
     alt: "Plataforma AVISA de servicios profesionales, tareas y reformas"
@@ -112,7 +112,7 @@ Cada dominio funcional cuenta con su servicio específico:
 Para garantizar que tanto clientes como profesionales puedan utilizar la herramienta sobre el terreno sin instalar pesadas aplicaciones nativas de las tiendas de apps:
 - Se implementó `@angular/service-worker` con pre-caché de recursos estáticos y fuentes tipográficas.
 - El manifest (`manifest.webmanifest`) permite añadir AVISA directamente a la pantalla de inicio del smartphone con barra de navegación integrada.
-- El despliegue continuo en **Vercel** proporciona tiempos de respuesta ultrarrápidos gracias a la red perimetral (*Edge*).
+- El despliegue continuo (GitHub Actions) publica la aplicación en una máquina virtual propia de Google Cloud, servida por **nginx** con HTTPS.
 
 ---
 

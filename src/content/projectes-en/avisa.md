@@ -5,17 +5,17 @@ subtitle: "Progressive Web App (PWA) built with Angular 18 connecting homeowners
 tagline: "A digital marketplace to post repair tasks, receive free upfront quotes without hidden commissions, and manage trade projects from mobile or desktop."
 icon: "bx:wrench"
 color: "red"
-role: "Frontend Architecture & PWA Engineering"
+role: "Full-stack Development: Angular (PWA) frontend & Spring Boot backend"
 year: "2025 – 2026"
 client: "Final DAW Capstone / Trades & Home Services"
 badge: "Web App · Mobile PWA"
 statLabel: "Verified Metric"
 statValue: "Angular 18 · PWA 24/7"
-verificationMethod: "Verified source code on GitHub (FRONT-PROJECT-JJAUX) and live production deployment on Vercel"
+verificationMethod: "Verified source code on GitHub (FRONT-PROJECT-JJAUX and BACK-PROJECT-JJAUX) and live deployment on our own Google Cloud virtual machine"
 liveUrl: "https://jaumetur.es/avisa/inici"
 githubUrl: "https://github.com/jautur/FRONT-PROJECT-JJAUX"
 githubBackUrl: "https://github.com/jautur/BACK-PROJECT-JJAUX"
-stack: ["Angular 18", "TypeScript 5.4", "PWA Service Worker", "RxJS", "Reactive Forms", "Vercel Edge"]
+stack: ["Angular 18", "TypeScript 5.4", "PWA Service Worker", "RxJS", "Reactive Forms", "Spring Boot", "PostgreSQL", "JWT", "Google Cloud VM"]
 order: 1
 image: {
   src: "/img/avisa-logo.png",
@@ -81,7 +81,18 @@ Configured with `@angular/service-worker` and `manifest.webmanifest`, enabling d
 
 ---
 
-## 4. Source Code & Public Deployment
+## 4. Backend: REST API with Spring Boot, PostgreSQL and JWT
+
+The frontend does not run on sample data: it consumes a custom API built in **Java with Spring Boot** ([BACK-PROJECT-JJAUX](https://github.com/jautur/BACK-PROJECT-JJAUX) repository):
+
+- **REST API** under `/api`, with input validation and consistent error responses.
+- **PostgreSQL persistence** for users, tasks, service packs, quotes, and reviews.
+- **JWT authentication** and role-based access control (`client`, `professional`, `admin`).
+- **Deployment:** frontend, API and database run on a single Google Cloud virtual machine, with nginx as reverse proxy and HTTPS via Let's Encrypt.
+
+---
+
+## 5. Source Code & Public Deployment
 
 - **Live Application:** Fully deployed and operational on our own Google Cloud server: [jaumetur.es/avisa/inici](https://jaumetur.es/avisa/inici).
 - **GitHub Repositories:** The source code and commit history are openly available in two repositories: frontend (Angular) at [github.com/jautur/FRONT-PROJECT-JJAUX](https://github.com/jautur/FRONT-PROJECT-JJAUX) and backend (Java · Spring Boot) at [BACK-PROJECT-JJAUX](https://github.com/jautur/BACK-PROJECT-JJAUX).
