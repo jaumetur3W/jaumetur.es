@@ -47,6 +47,11 @@ test.describe("SEO técnico", () => {
     const titles = new Map<string, string>();
     const descriptions = new Map<string, string>();
     const consoleErrors: string[] = [];
+    // /qualitat/ consulta la API pública de GitHub desde el navegador; en CI responde 403 por límite de peticiones.
+    // El test no debe depender de un servicio externo, así que se simula la respuesta.
+    await page.route("https://api.github.com/**", (route) =>
+      route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ workflow_runs: [] }) }),
+    );
     page.on("console", (m) => {
       if (m.type() === "error") consoleErrors.push(`${page.url()} → ${m.text()}`);
     });
