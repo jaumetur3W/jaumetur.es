@@ -15,30 +15,18 @@ La marca **Jaume Tur** representa enginyeria frontend d'alt rendiment:
 
 ---
 
-## 2. Monograma Oficial "JT" & Logotip
+## 2. Logotip
 
-> **Actualització (27/11/2026):** el logotip de la web és ara el **ninot de la marca amb la J** (`/img/mascot/brand-j-transparent.webp`), al navegador, al peu, al favicon i a les icones d'app. El nom es escriu `jaumetur.es`, sense barra baixa. Els actius `jt.LOGO-*` i `jt-monogram*.svg` d'aquí sota queden com a històric i ja no s'utilitzen al web.
+El logotip és el **ninot de la marca amb la J**, acompanyat del nom `jaumetur.es` (sense barra baixa).
 
-El símbol oficial és un monograma geomètric que fusiona les inicials **J** i **T** en una estructura contínua amb un node de connexió de dades d'accent cian:
+### Actius:
+* **`/img/mascot/brand-j-transparent.webp`:** el ninot sense fons (peu, portades del blog i usos grans).
+* **`/img/mascot/brand-j-sm.webp`:** versió xicoteta per a la barra de navegació.
+* **`favicon.svg`, `favicon.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`:** el mateix ninot per al navegador i les icones d'app.
 
-### Actius Vectorials i d'Alta Definició a `/public/img` i `/public`:
-* **`jt.LOGO-01.png`:** Logotip oficial ("jaume. www") sobre fons groc corporatiu (#FFE600).
-* **`jt.LOGO-02.png`:** Isotip oficial (símbol "j" amb ulls XX i somriure) sobre fons groc corporatiu (#FFE600).
-* **`jt.LOGO-03.png`:** Logotip en blanc pur (#FFFFFF) per a fons foscos i terminals (Dark Mode).
-* **`jt.LOGO-04.png`:** Isotip en blanc pur (#FFFFFF) per a fons foscos i terminals (Dark Mode).
-* **`jt.LOGO-05.png`:** Logotip en tinta negra (#000000) per a superfícies clares i editorials (Light Mode).
-* **`jt.LOGO-06.png`:** Isotip en tinta negra (#000000) per a superfícies clares i editorials (Light Mode).
-* **`jt-monogram.svg`:** Monograma geomètric JT amb squircle fosc de protecció (format 1:1, favicons i PWA).
-* **`jt-monogram-light.svg`:** Monograma en degradat cian/índigo per a superfícies fosques.
-* **`jt-monogram-dark.svg`:** Monograma en índigo per a superfícies clares d'alt contrast.
-
-### Regles d'Ús del Logotip:
-* **Mida Mínima:** 24x24 px per al monograma; 120x30 px per al logotip complet.
-* **Espai de Seguretat:** Una distància mínima equivalent al 25% de l'alçada del símbol al voltant del logotip.
-* **Prohibicions Específiques:**
-  * No deformar, inclinar o alterar les proporcions del monograma.
-  * No aplicar ombres caigudes artificials dures ni filtres de distorsió.
-  * No canviar els colors de degradat oficials.
+### Regles d'Ús:
+* No deformar, inclinar ni alterar les proporcions del ninot.
+* No recuperar logotips anteriors (monograma JT, `jaume.www` o la J amb ulls en X).
 
 ---
 
@@ -48,7 +36,7 @@ Tots els colors han estat seleccionats i validats per complir amb les exigèncie
 
 | Color de Marca | Codi HEX | Valor RGB | Valor HSL | Ràtio de Contrast | Rol d'Aplicació |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Groc Corporatiu** | `#FFE600` | `255, 230, 0` | `54°, 100%, 50%` | `16.5:1 s/ fosc (AAA)` | Identitat visual `jaume.www`, isotip principal i accents d'alt impacte. |
+| **Groc Corporatiu** | `#FFE600` | `255, 230, 0` | `54°, 100%, 50%` | `16.5:1 s/ fosc (AAA)` | Identitat visual `jaumetur.es` i accents d'alt impacte. |
 | **Fosc Obsidiana** | `#090D16` | `9, 13, 22` | `222°, 42%, 6%` | `18.2:1 (AAA)` | Fons principal de la secció Hero (Opció B), superfícies d'aurora i dark mode. |
 | **Índigo Primari** | `#4F46E5` | `79, 70, 229` | `243°, 75%, 59%` | `8.5:1 (AAA)` | Identitat de marca, botons primaris i enllaços clau. |
 | **Cian Tecnològic** | `#06B6D4` | `6, 182, 212` | `189°, 94%, 43%` | `4.7:1 (AA)` | Accents d'enginyeria, nodes de dades i gradients. |
@@ -80,18 +68,19 @@ Per ordre expressa de direcció de disseny:
 
 ---
 
-## 6. Kit de Memojis Contextuals Oficials
+## 6. Ninots (mascota) de la marca
 
-Els memojis de Jaume Tur aporten proximitat humana sense restar rigor tècnic. S'utilitzen sempre vinculats a contenidors o targetes:
+Els ninots aporten proximitat humana sense restar rigor tècnic. Viuen a `/public/img/mascot/` en tres variants: `-sm` (icones petites), `-transparent` (il·lustracions grans) i la J de la marca (`brand-j-sm` / `brand-j-transparent`).
 
-| Fitxer a `/public/img/` | Pose / Actitud | Significat & Context d'Ús | Mida Recomanada | Text Alternatiu Requerit |
-| :--- | :--- | :--- | :--- | :--- |
-| **`4.png`** | Somriure directe | Presentació principal a la capçalera Hero | 240px - 320px | `Jaume Tur somrient interactiu` |
-| **`3.png`** | Salutació amb la mà | Benvinguda, pàgina de contacte i targeta digital `/card` | 112px - 144px | `Jaume Tur saludant` |
-| **`2.png`** / **`loading.png`** | Treball amb portàtil | Projectes en curs, estats de càrrega i enginyeria activa | 128px - 180px | `Jaume Tur treballant amb el portàtil` |
-| **`1.png`** / **`404.png`** | Cercant desconcertat | Pàgina 404 (error de recurs no trobat) | 128px | `Jaume Tur cercant la pàgina desconcertat` |
-| **`6.png`** / **`blog.png`** | Ulleres / Acadèmic | Blog tècnic, anàlisi de codi i docència | 96px - 128px | `Jaume Tur explicant un concepte tècnic` |
-| **`7.png`** / **`success.png`** | Polze amunt | Fase verificada, confirmació de formulari i èxit | 96px - 128px | `Jaume Tur amb el polze amunt` |
+| Fitxer | Ús |
+| :--- | :--- |
+| `brand-j-sm.webp` / `brand-j-transparent.webp` | Logotip de la web (navegador, peu, targeta `/card`) |
+| `wave-sm.webp` | Salutació a la portada |
+| `think-sm.webp` / `think-transparent.webp` | Alcance del projecte i blog |
+| `point-sm.webp` / `point-transparent.webp` | Contacte i blog |
+| `present-transparent.webp` | Presentació a la portada |
+| `wink-transparent.webp` | Bandes de contacte i tancament |
+| `celebrate-sm.webp` | Segell de col·laboració |
 
 ---
 
@@ -102,5 +91,5 @@ Els memojis de Jaume Tur aporten proximitat humana sense restar rigor tècnic. S
 * **Compte d'Instagram Oficial:** [`@jaumetur.es`](https://www.instagram.com/jaumetur.es/)
 * **Targeta Digital de Visita:** Disponible a [`/card`](https://jaumetur.es/card) amb codi QR vectorial i fitxer vCard descarregable (`jaume-tur.vcf`).
 * **Kit de Marca Públic:** Consultable i descarregable directament a [`/marca`](https://jaumetur.es/marca).
-* **Targeta Social OpenGraph:** [`public/og-home.svg`](public/og-home.svg) i versió rasteritzada d'alta definició a [`public/opengraph.jpg`](public/opengraph.jpg).
+* **Targeta Social OpenGraph:** [`public/opengraph.jpg`](public/opengraph.jpg).
 
