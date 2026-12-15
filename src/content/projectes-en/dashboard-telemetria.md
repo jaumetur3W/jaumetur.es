@@ -12,8 +12,6 @@ badge: "Frontend UI & Metrics"
 statLabel: "Verified Metric"
 statValue: "60 FPS / INP < 30ms"
 verificationMethod: "Chrome DevTools Performance Profiler & FPS Meter Audit"
-liveUrl: "https://jautur.github.io/portfolio/#skills"
-githubUrl: "https://github.com/jautur/portfolio"
 stack: ["JavaScript ES6+", "TypeScript", "Performance API", "CSS Containment", "Virtual DOM", "Core Web Vitals"]
 order: 4
 image: {

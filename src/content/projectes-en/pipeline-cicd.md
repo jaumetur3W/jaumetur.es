@@ -12,8 +12,6 @@ badge: "DevOps & Automation"
 statLabel: "Verified Metric"
 statValue: "Zero Downtime / < 90s Build"
 verificationMethod: "GitHub Actions execution logs and live HTTP status telemetry"
-liveUrl: "https://github.com/jautur/portfolio/actions"
-githubUrl: "https://github.com/jautur/portfolio"
 stack: ["GitHub Actions", "CI/CD", "Linux Shell", "ESLint", "TypeScript Check", "GitHub Pages", "npm Cache"]
 order: 5
 image: {
