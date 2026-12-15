@@ -11,10 +11,8 @@ client: "Proyecto Final DAW / Servicios y Reformas"
 badge: "Aplicación web · PWA Móvil"
 statLabel: "Métrica verificada"
 statValue: "Angular 18 · PWA 24/7"
-verificationMethod: "Código fuente verificado en GitHub (FRONT-PROJECT-JJAUX y BACK-PROJECT-JJAUX) y despliegue real en una máquina virtual propia de Google Cloud"
+verificationMethod: "Despliegue real en una máquina virtual propia de Google Cloud, con aplicación en línea y código en repositorios privados de GitHub (disponible a petición)"
 liveUrl: "https://jaumetur.es/avisa/inici"
-githubUrl: "https://github.com/jautur/FRONT-PROJECT-JJAUX"
-githubBackUrl: "https://github.com/jautur/BACK-PROJECT-JJAUX"
 stack: ["Angular 18", "TypeScript 5.4", "PWA Service Worker", "RxJS", "Reactive Forms", "Spring Boot", "PostgreSQL", "JWT", "Google Cloud VM"]
 order: 1
 image: {
@@ -83,7 +81,7 @@ Gracias a `@angular/service-worker` y `manifest.webmanifest`, la aplicación es 
 
 ## 4. Backend: API REST con Spring Boot, PostgreSQL y JWT
 
-El frontend no trabaja con datos de ejemplo: consume una API propia desarrollada en **Java con Spring Boot** (repositorio [BACK-PROJECT-JJAUX](https://github.com/jautur/BACK-PROJECT-JJAUX)):
+El frontend no trabaja con datos de ejemplo: consume una API propia desarrollada en **Java con Spring Boot** (repositorio privado en GitHub):
 
 - **API REST** bajo `/api`, con validación de entrada y respuestas de error homogéneas.
 - **Persistencia en PostgreSQL** de usuarios, incidencias, ofertas, presupuestos, y reseñas.
@@ -111,8 +109,8 @@ front-project-jjaux/
 
 ---
 
-## 6. Resultados y acceso público
+## 6. Resultados y acceso
 
 - **Demostración en línea:** La aplicación está completamente desplegada y operativa en un servidor propio en Google Cloud: [jaumetur.es/avisa/inici](https://jaumetur.es/avisa/inici).
-- **Código fuente:** El código y el historial de commits están disponibles en GitHub en dos repositorios: el frontend (Angular) en [github.com/jautur/FRONT-PROJECT-JJAUX](https://github.com/jautur/FRONT-PROJECT-JJAUX) y el backend (Java · Spring Boot) en [BACK-PROJECT-JJAUX](https://github.com/jautur/BACK-PROJECT-JJAUX).
+- **Código fuente:** El frontend (Angular) y el backend (Java · Spring Boot) están en dos repositorios privados de GitHub, con historial de commits y despliegue continuo con GitHub Actions. Puedo enseñar el código y su historial a petición: [contacta conmigo](/contact/).
 - **Identidad visual:** Logotipo corporativo oficial con isotipo de arco y acabado carmesí sobre fondo oscuro técnico.

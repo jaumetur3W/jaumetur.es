@@ -11,10 +11,8 @@ client: "Final DAW Capstone / Trades & Home Services"
 badge: "Web App · Mobile PWA"
 statLabel: "Verified Metric"
 statValue: "Angular 18 · PWA 24/7"
-verificationMethod: "Verified source code on GitHub (FRONT-PROJECT-JJAUX and BACK-PROJECT-JJAUX) and live deployment on our own Google Cloud virtual machine"
+verificationMethod: "Live deployment on our own Google Cloud virtual machine, with the application online and the code in private GitHub repositories (available on request)"
 liveUrl: "https://jaumetur.es/avisa/inici"
-githubUrl: "https://github.com/jautur/FRONT-PROJECT-JJAUX"
-githubBackUrl: "https://github.com/jautur/BACK-PROJECT-JJAUX"
 stack: ["Angular 18", "TypeScript 5.4", "PWA Service Worker", "RxJS", "Reactive Forms", "Spring Boot", "PostgreSQL", "JWT", "Google Cloud VM"]
 order: 1
 image: {
@@ -83,7 +81,7 @@ Configured with `@angular/service-worker` and `manifest.webmanifest`, enabling d
 
 ## 4. Backend: REST API with Spring Boot, PostgreSQL and JWT
 
-The frontend does not run on sample data: it consumes a custom API built in **Java with Spring Boot** ([BACK-PROJECT-JJAUX](https://github.com/jautur/BACK-PROJECT-JJAUX) repository):
+The frontend does not run on sample data: it consumes a custom API built in **Java with Spring Boot** (private GitHub repository):
 
 - **REST API** under `/api`, with input validation and consistent error responses.
 - **PostgreSQL persistence** for users, tasks, service packs, quotes, and reviews.
@@ -92,8 +90,8 @@ The frontend does not run on sample data: it consumes a custom API built in **Ja
 
 ---
 
-## 5. Source Code & Public Deployment
+## 5. Results & Access
 
 - **Live Application:** Fully deployed and operational on our own Google Cloud server: [jaumetur.es/avisa/inici](https://jaumetur.es/avisa/inici).
-- **GitHub Repositories:** The source code and commit history are openly available in two repositories: frontend (Angular) at [github.com/jautur/FRONT-PROJECT-JJAUX](https://github.com/jautur/FRONT-PROJECT-JJAUX) and backend (Java · Spring Boot) at [BACK-PROJECT-JJAUX](https://github.com/jautur/BACK-PROJECT-JJAUX).
+- **Source Code:** The frontend (Angular) and backend (Java · Spring Boot) live in two private GitHub repositories, with full commit history and continuous deployment through GitHub Actions. I can walk through the code and its history on request: [get in touch](/contact/).
 - **Brand Identity:** Official brand logo featuring an arch motif and crimson neon highlights over a dark technical theme.
