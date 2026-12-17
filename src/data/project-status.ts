@@ -11,6 +11,7 @@ const statusById: Record<string, ProjectStatus> = {
   avisa: "live",
   worksy: "advanced",
   trania: "live",
+  trivox: "live",
   "pizzeria-xativa": "done",
   "dashboard-telemetria": "done",
   "pipeline-cicd": "done",
