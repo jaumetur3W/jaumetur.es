@@ -134,7 +134,7 @@ const links = [
             aria-current={l.active ? "page" : undefined}
             class:list={[
               "flex min-h-12 items-center justify-between rounded-md px-3 transition-colors",
-              l.active ? "bg-[#EEF1FA] font-bold text-brand" : "font-medium text-ink hover:bg-ink/5"
+              l.active ? "bg-[#E4FF00] font-bold text-ink" : "font-medium text-ink hover:bg-ink/5"
             ]}
             data-nav-link
           >
@@ -161,11 +161,11 @@ const links = [
   #site-header.is-scrolled,
   #site-header[data-tone="dark"],
   #site-header[data-tone="dark"].is-scrolled {
-    background: rgba(246, 246, 243, 0.97) !important;
+    background: rgba(255, 252, 240, 0.97) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     border: none !important;
-    border-bottom: 1px solid rgba(21, 24, 30, 0.14) !important;
+    border-bottom: 1px solid rgba(5, 5, 5, 0.14) !important;
     box-shadow: none !important;
   }
 
@@ -173,15 +173,15 @@ const links = [
   #site-header.tone-boot, #site-header.tone-boot * { transition: none !important; }
 
   #site-header {
-    --nav-fg: #15181E;
-    --nav-accent: #1B3A8C;
+    --nav-fg: #050505;
+    --nav-accent: #0213F7;
     color: var(--nav-fg);
   }
 
   /* Modo oscuro dinámico cuando la barra cruza secciones negras */
   #site-header[data-tone="dark"] {
-    --nav-fg: #F6F6F3;
-    --nav-accent: #C9D6F5;
+    --nav-fg: #FFFCF0;
+    --nav-accent: #E4FF00;
   }
   #site-header[data-tone="dark"] .wordmark {
     color: #FFFFFF;
@@ -228,12 +228,12 @@ const links = [
     color: rgba(255, 252, 240, 0.85);
   }
   #site-header[data-tone="dark"] .nav-top-link:hover {
-    color: #C9D6F5;
+    color: #E4FF00;
     background: transparent;
   }
   #site-header[data-tone="dark"] .nav-top-link.active-pill {
     background: transparent !important;
-    color: #C9D6F5 !important;
+    color: #E4FF00 !important;
   }
 
   /* Selector de idioma transparente */
@@ -256,11 +256,11 @@ const links = [
     color: rgba(255, 252, 240, 0.7);
   }
   #site-header[data-tone="dark"] .lang-switch-pill a:hover {
-    color: #C9D6F5;
+    color: #E4FF00;
   }
   #site-header[data-tone="dark"] .lang-switch-pill a.active-lang {
     background: transparent !important;
-    color: #C9D6F5 !important;
+    color: #E4FF00 !important;
   }
 
   #site-header .burger-line {
@@ -353,7 +353,7 @@ const links = [
         header.dataset.tone = best;
         var metaTheme = document.querySelector('meta[name="theme-color"]');
         if (metaTheme) {
-          metaTheme.setAttribute("content", best === "dark" ? "#15181E" : "#F6F6F3");
+          metaTheme.setAttribute("content", best === "dark" ? "#050505" : "#FFFCF0");
         }
       }
       // Tras el primer cálculo ya pueden animarse los cambios por scroll

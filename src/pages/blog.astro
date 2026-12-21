@@ -106,7 +106,7 @@ const filters = [{ id: "ALL", label: isEn ? "All" : "Todas", count: publishedBlo
                       {post.data.publishDate.toLocaleDateString(isEn ? "en-US" : "es-ES", { year: "numeric", month: "short", day: "numeric" })}
                     </time>
                     <span>· ~{readingMinutes} min</span>
-                    {featured && <span class="post-new rounded-full bg-[#C9D6F5] px-2 py-0.5 font-bold text-[#15181E]">{isEn ? "Latest" : "Último"}</span>}
+                    {featured && <span class="post-new rounded-full bg-[#E4FF00] px-2 py-0.5 font-bold text-[#050505]">{isEn ? "Latest" : "Último"}</span>}
                   </p>
                   <h2 class="post-title mt-3 font-display font-bold leading-[1.1] decoration-[3px] underline-offset-4 group-hover:underline">{post.data.title}</h2>
                   <p class="muted post-snippet mt-3 leading-relaxed">{post.data.snippet}</p>
@@ -148,7 +148,7 @@ const filters = [{ id: "ALL", label: isEn ? "All" : "Todas", count: publishedBlo
   </section>
 
   <style>
-    .filter-btn[aria-pressed="true"] { background: #15181E; color: #F6F6F3; border-color: #15181E; }
+    .filter-btn[aria-pressed="true"] { background: #050505; color: #FFFCF0; border-color: #050505; }
     .filter-btn[aria-pressed="true"] span { opacity: 0.75; }
 
     .post-title { font-size: 1.4rem; }
