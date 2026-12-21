@@ -6,6 +6,7 @@ import CtaBand from "@/components/cta-band.astro";
 import ProjectMark from "@/components/project-mark.astro";
 import { getServicesData } from "@/data/services";
 import { getStatus, statusLabel, statusNote } from "@/data/project-status";
+import { getBrand } from "@/data/project-brand";
 import { localeFromPath, localizePath } from "@/i18n";
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -26,9 +27,9 @@ const rawProjects = await getCollection(isEn ? "projectes-en" : "projectes");
 const flagshipProjects = ["avisa", "pizzeria-xativa", "trania", "worksy"]
   .map((id) => rawProjects.find((p) => p.id === id))
   .filter(Boolean) as typeof rawProjects;
-const projectImages: Record<string, { src: string; w: number; h: number }> = {
+const projectImages: Record<string, { src: string; w: number; h: number; logo?: boolean }> = {
   avisa: { src: "/img/preview-avisa.webp", w: 1200, h: 750 },
-  "pizzeria-xativa": { src: "/img/foto_pizza.webp", w: 1200, h: 575 },
+  "pizzeria-xativa": { src: "/img/projects/pizzeria-logo.svg", w: 200, h: 200, logo: true },
   trania: { src: "/img/preview-trania.webp", w: 1200, h: 750 },
   worksy: { src: "/img/preview-worksy.webp", w: 1200, h: 750 },
 };
@@ -460,7 +461,9 @@ const faqSchema = {
               <a href={to(`/projectes/${p.id}`)} class="folder" data-cursor={isEn ? "Open" : "Abrir"} aria-label={`${shortTitle(p.data.title)}: ${isEn ? "open case study" : "abrir caso de estudio"}`}>
                 <span class="folder-tab"><b>{String(i + 1).padStart(2, "0")}</b> · {shortTitle(p.data.title)}</span>
                 <span class="folder-sheet" aria-hidden="true">
-                  <img src={img.src} width={img.w} height={img.h} alt="" loading="lazy" decoding="async" />
+                  {img.logo
+                    ? <span class="folder-sheet-logo" style={`background:${getBrand(p.id).bg}`}><img src={img.src} width={img.w} height={img.h} alt="" loading="lazy" decoding="async" /></span>
+                    : <img src={img.src} width={img.w} height={img.h} alt="" loading="lazy" decoding="async" />}
                 </span>
                 <span class="folder-body">
                   <span class="folder-status">{getStatus(p.id) === "live" && <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1" aria-hidden="true"></span>}{statusLabel(p.id, isEn)}</span>

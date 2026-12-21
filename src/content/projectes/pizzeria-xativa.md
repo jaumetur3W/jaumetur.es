@@ -16,8 +16,8 @@ liveUrl: "https://jaumetur3w.github.io/pizzeria_xativa/"
 stack: ["HTML5", "Tailwind CSS CDN", "JavaScript vanilla", "WhatsApp deep links", "Apple Wallet / Google Wallet UI"]
 order: 2
 image: {
-  src: "/img/foto_pizza.webp",
-  alt: "Pizza de la demo Ristorante Borgia"
+  src: "/img/projects/pizzeria-logo.svg",
+  alt: "Logotipo de Ristorante Borgia"
 }
 ---
 

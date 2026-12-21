@@ -878,6 +878,8 @@ pre.astro-code span[style*="color:#6e7781"] {
   transition: transform 380ms var(--ease-out);
 }
 .folder-sheet img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.folder-sheet-logo { display: flex; width: 100%; height: 100%; align-items: center; justify-content: center; }
+.folder-sheet .folder-sheet-logo img { width: auto; height: 72%; object-fit: contain; }
 .folder:hover .folder-sheet, .folder:focus-visible .folder-sheet { transform: translateY(-1.6rem) rotate(0deg); }
 
 .folder-body {
