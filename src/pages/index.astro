@@ -175,7 +175,7 @@ const faqSchema = {
         <p class="mt-5 text-sm text-ink/70">{t.reply}</p>
       </div>
 
-      <aside class="lg:col-span-5" aria-label={t.panelTitle}>
+      <aside class="hidden lg:block lg:col-span-5" aria-label={t.panelTitle}>
         <div class="panel">
           <h2 class="panel-title">{t.panelTitle}</h2>
           <ul class="panel-list">
@@ -200,7 +200,7 @@ const faqSchema = {
     <div class="wrap">
       <div class="max-w-2xl">
         <h2 id="svc-title" class="h-section">{t.svcTitle}</h2>
-        <p class="lede mt-3">{t.svcLede}</p>
+        <p class="lede mt-3 hidden sm:block">{t.svcLede}</p>
       </div>
 
       <ul class="svc-list mt-10">
@@ -250,7 +250,7 @@ const faqSchema = {
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div class="max-w-2xl">
           <h2 id="proj-title" class="h-section">{t.projTitle}</h2>
-          <p class="lede mt-3">{t.projLede}</p>
+          <p class="lede mt-3 hidden sm:block">{t.projLede}</p>
         </div>
         <a href={to("/projectes")} class="btn btn-white shrink-0">{t.allProjects} <span aria-hidden="true">→</span></a>
       </div>
@@ -286,7 +286,7 @@ const faqSchema = {
           <li class="col-rule">
             <p class="step-n"><span class="sr-only">{isEn ? "Step" : "Paso"} </span>{s.n}</p>
             <h3 class="h-item mt-2">{s.t}</h3>
-            <p class="mt-2 text-ink/75 leading-relaxed">{s.d}</p>
+            <p class="mt-2 text-ink/75 leading-relaxed hidden sm:block">{s.d}</p>
           </li>
         ))}
       </ol>
@@ -295,7 +295,7 @@ const faqSchema = {
         <div class="max-w-2xl">
           <h2 id="launch-title" class="h-card">{t.launchTitle}</h2>
           <p class="mt-3 text-ink/80 leading-relaxed">{t.launchText}</p>
-          <p class="mt-3 text-sm text-ink/70">{t.launchNote}</p>
+          <p class="mt-3 text-sm text-ink/70 hidden sm:block">{t.launchNote}</p>
         </div>
         <a href={to("/contact?servei=lanzamiento")} class="btn btn-dark shrink-0">{t.launchCta}</a>
       </div>

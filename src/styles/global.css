@@ -944,3 +944,18 @@ footer { border-top: 1px solid var(--line); }
 @media (scripting: enabled) { .js [data-split]:not(.is-split) { opacity: 1; animation: none; } }
 .stamp { animation: none; }
 [data-tilt] { transform-style: flat; will-change: auto; }
+
+/* Móvil: menos texto y menos aire (la información completa sigue en cada ficha) */
+.section { padding-block: clamp(2.5rem, 6vw, 6rem); }
+@media (max-width: 639px) {
+  .svc-tag, .svc-more, .proj-text, .proj-meta { display: none; }
+  .svc-row { padding-block: 1rem; row-gap: 0.15rem; }
+  .svc-name { font-size: 1.05rem; }
+  .proj-shot { aspect-ratio: 2 / 1; }
+  .proj-body { padding: 1rem 1.1rem 1.1rem; gap: 0.35rem; }
+  .proj-title { font-size: 1.2rem; }
+  .proj-grid { gap: 1rem; }
+  .steps { gap: 1.25rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .col-rule { padding-top: 0.85rem; }
+  .offer { padding: 1.25rem; gap: 1rem; }
+}
