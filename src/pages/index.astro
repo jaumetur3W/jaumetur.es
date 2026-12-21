@@ -1,11 +1,9 @@
 ---
 import { getCollection } from "astro:content";
-import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
 import CtaBand from "@/components/cta-band.astro";
-import ProjectMark from "@/components/project-mark.astro";
 import { getServicesData } from "@/data/services";
-import { getStatus, statusLabel, statusNote } from "@/data/project-status";
+import { getStatus, statusLabel } from "@/data/project-status";
 import { localeFromPath, localizePath } from "@/i18n";
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -20,15 +18,16 @@ const to = (path: string) => {
 
 const services = getServicesData(locale);
 const euro = (n: number) => (isEn ? `€${n.toLocaleString("en-US")}` : `${n.toLocaleString("es-ES")} €`);
+const priceOf = (id: string) => services.find((s) => s.id === id)?.creationPriceNumber ?? 0;
 
-// Solo los dos proyectos insignia reales y demostrables
+// Solo los proyectos insignia reales y demostrables
 const rawProjects = await getCollection(isEn ? "projectes-en" : "projectes");
 const flagshipProjects = ["avisa", "pizzeria-xativa", "trania", "worksy"]
   .map((id) => rawProjects.find((p) => p.id === id))
   .filter(Boolean) as typeof rawProjects;
 const projectImages: Record<string, { src: string; w: number; h: number }> = {
   avisa: { src: "/img/preview-avisa.webp", w: 1200, h: 750 },
-  "pizzeria-xativa": { src: "/img/foto_pizza.webp", w: 1200, h: 575 },
+  "pizzeria-xativa": { src: "/img/preview-pizzeria.webp", w: 1200, h: 750 },
   trania: { src: "/img/preview-trania.webp", w: 1200, h: 750 },
   worksy: { src: "/img/preview-worksy.webp", w: 1200, h: 750 },
 };
@@ -37,105 +36,119 @@ const WA = "https://wa.me/34682832409?text=Hola%20Jaume,%20quiero%20informaci%C3
 
 const t = isEn
   ? {
-      title: "High-Performance Web Design & Apps in Valencia | Jaume Tur",
-      desc: "Custom websites, digital menus and web apps for businesses in Valencia, Xàtiva and Spain. 100% proprietary code and transparent pricing.",
-      h1: "Custom websites and web applications built to stand out.",
-      lede: "Bespoke web design, interactive digital menus, and tailored web applications. Direct collaboration with the developer, guaranteed fixed quotes, and 100% code ownership with zero lock-in.",
-      cta1: "Get a fixed quote", cta2: "Services & pricing from €290", wa: "WhatsApp",
-      reply: "Direct reply within 24 business hours.",
-      launchLink: "2026 Partner Program · Limited Places",
-      svcTitle: "Tailored solutions built for real business growth.",
-      svcLede: "Every service package features transparent creation fees and comprehensive technical maintenance. Zero lock-in, zero hidden charges.",
-      allPrices: "See all plans & pricing",
-      from: "From", delivery: "Timeline", more: "What's included",
-      whyTitle: "Why work directly with an engineer, not a traditional agency.",
+      title: "Web design and development in Valencia | Jaume Tur",
+      desc: "Custom websites, digital menus and web applications for businesses in Valencia, Xàtiva and Spain. Fixed prices and full code ownership.",
+      h1: "Custom websites and web applications, at a fixed price.",
+      lede: "I'm Jaume Tur, a web developer based in Xàtiva. I design and build your project myself, agree the scope and price in writing before starting, and hand over the code and accounts in your name.",
+      cta1: "Request a quote",
+      cta2: "Services and pricing",
+      reply: "I reply within 24 working hours.",
+      panelTitle: "Services and creation price",
+      from: "From",
+      more: "What's included",
+      allPrices: "See all plans and pricing",
+      svcTitle: "Services",
+      svcLede: "Each service has a defined scope, a published creation price and a monthly maintenance fee, with a one-year minimum term.",
+      scopeQ: "Not sure which one you need?",
+      scopeA: "Tell me about your business and I'll recommend the simplest option that solves it.",
+      whyTitle: "How I work",
       why: [
-        { t: "Direct author contact", d: "You collaborate directly with the engineer designing and programming your platform. No account managers, no broken telephone." },
-        { t: "100% Code ownership", d: "You receive the full Git repository, domain, and credentials in your name. You own your digital asset outright, with no platform captivity." },
-        { t: "Extreme speed (<1s) & SEO", d: "Your website loads in under a second, which helps Google rank you higher in local search results." },
+        { t: "Direct contact", d: "You deal with the person who designs and programs your project. No account managers or intermediaries." },
+        { t: "Code and accounts in your name", d: "You receive the Git repository, the domain and the hosting access in your name. Nothing ties you to my platform." },
+        { t: "Scope and price in writing", d: "Before I write any code we agree what is included, the price and the delivery date." },
       ],
-      projTitle: "Featured projects & live interactive demos.",
-      projLede: "Real client projects engineered for speed, clean UX and measurable business impact. Test them live.",
-      viewStudy: "View case study", live: "Open live project", allProjects: "All projects",
-      procTitle: "A surgical process, from concept to production.",
+      projTitle: "Projects",
+      projLede: "Real projects you can open and try. Each case study explains what was built and with which technology.",
+      viewStudy: "View case study",
+      allProjects: "All projects",
+      procTitle: "Process",
       steps: [
-        { n: "1", t: "Strategy & Scope", d: "We define your commercial goals, architectural scope and a guaranteed fixed price before writing a single line of code." },
-        { n: "2", t: "Custom Engineering", d: "Modern frontend development with continuous interactive previews so you validate progress in real time." },
-        { n: "3", t: "Performance & Local SEO", d: "We set up your Google Business profile, make the site accessible to everyone, and fine-tune it to load fast so it shows up in local searches." },
-        { n: "4", t: "Zero-Downtime Launch", d: "Production launch and official handover of your complete Git repository and operational accounts." },
+        { n: "1", t: "Scope and quote", d: "We define the goals, the content and the fixed price in writing." },
+        { n: "2", t: "Design and development", d: "I build it with regular previews so you can review each stage." },
+        { n: "3", t: "Speed, accessibility and local SEO", d: "I set up your Google Business profile and tune the site so it loads quickly and can be found in local searches." },
+        { n: "4", t: "Launch and handover", d: "I publish the site and hand over the repository and every account in your name." },
       ],
-      launchTag: "Partner Program 2026 · 3 Priority Slots",
-      launchTitle: "Upgrade your business with top-tier digital architecture.",
-      launchText: "Each quarter, I select 3 representative local businesses in Valencia to craft flagship case studies. I fully subsidize the initial architecture fees to demonstrate the tangible revenue impact of high-end frontend engineering; you only cover basic infrastructure (domain & hosting) and agree to share the success metrics.",
-      launchNote: "Selective application process. All scope and terms confirmed in writing prior to kickoff. Open to hospitality, local commerce and service companies.",
-      launchCta: "Apply for a partner slot",
-      aboutTitle: "Jaume Tur — Creative Frontend Engineer & Web Designer.",
-      aboutText: "I build fast, accessible websites designed to turn visitors into customers. Certified in Web Application Development (CFGS DAW) and Microcomputer Systems & Networks (GM SMX).",
-      aboutCta: "More about my work", cv: "Download CV (PDF)",
-      faqTitle: "Frequently asked questions.",
+      launchTitle: "Launch offer: three places this quarter",
+      launchText: "I take on three local businesses in Valencia to build reference case studies. I don't charge the creation fee: you only pay for the domain and hosting, and you let me publish the case study. Terms are agreed in writing before starting.",
+      launchNote: "A limited offer. Standard rates still apply to every other project.",
+      launchCta: "Apply for a place",
+      aboutTitle: "Jaume Tur, web developer in Xàtiva",
+      aboutText: "I build fast, accessible websites that help visitors become customers. Qualified in Web Application Development (CFGS DAW) and Microcomputer Systems and Networks (GM SMX).",
+      aboutCta: "More about my work",
+      cv: "Download CV (PDF)",
+      faqTitle: "Frequently asked questions",
       faqs: [
-        { q: "Do I need to know anything about technology?", a: "No. You tell me about your business in plain language — on a call or by WhatsApp — and I take care of every technical decision. You'll never need to touch any code or technical settings." },
-        { q: "What if I'm not sure what content to put on my site?", a: "That's normal, and part of my job. I'll guide you on what to include (photos, services, hours, location) and help you organize it, even if you show up with just a few ideas." },
-        { q: "How does the Partner Program work?", a: "To build impactful benchmark case studies, I create selected digital architectures subsidizing the initial development fees. In exchange, the project is showcased in my portfolio and you only cover direct domain and hosting fees. Places are strictly limited." },
-        { q: "What are your standard rates?", a: "Professional custom work with full transparency: digital menu & local setups start at €290, high-converting landing pages from €490, and custom web applications from €950+, plus ongoing maintenance." },
-        { q: "Will I truly own my website's code?", a: "Yes, 100%. The source code is handed over in a private Git repository under your ownership, alongside your domain and DNS, free from proprietary site builders." },
-        { q: "What are the typical turnaround times?", a: "Local digital menus take 3 to 5 business days, landing pages 1 to 2 weeks, and custom web apps 3 to 6 weeks. Timelines are contractually fixed before kickoff." },
-        { q: "Do you only serve businesses in Valencia?", a: "I am based in Xàtiva and meet in person throughout the Valencia metropolitan area, while also working remotely with companies across Spain." },
+        { q: "Do I need to know anything about technology?", a: "No. You describe your business in your own words, by phone or WhatsApp, and I take care of the technical side. You won't have to touch any code or settings." },
+        { q: "What if I'm not sure what content to include?", a: "That's normal and part of the job. I'll advise on what to include (photos, services, opening hours, location) and help you organise it, even if you only have a few ideas." },
+        { q: "How does the launch offer work?", a: "To add reference case studies to my portfolio, I build a few selected projects without charging the creation fee. In return the project is shown in my portfolio, and you only pay for the domain and hosting." },
+        { q: "What are your standard rates?", a: `Rates are published: digital menus and local setups from ${euro(priceOf("digitalitzacio-local"))}, landing pages from ${euro(priceOf("landing-page"))} and custom web applications from ${euro(priceOf("angular-webapp"))}, plus monthly maintenance.` },
+        { q: "Will I really own the code and accounts?", a: "Yes. You receive a Git repository with all the source code, and the hosting and domain accounts are in your name, with no dependence on proprietary platforms." },
+        { q: "How long does a project take?", a: "Local digitalisation and menus: 3 to 5 working days; landing pages: 1 to 2 weeks; custom applications: 3 to 6 weeks. The timeline is agreed before starting." },
+        { q: "Do you only work in Valencia?", a: "I'm based in Xàtiva and meet in person across the Valencia area, and I also work remotely with clients across Spain." },
       ],
-      finalTitle: "Ready for a website that actually drives revenue?",
-      finalText: "Tell me about your business and I'll send you a fixed scope, guaranteed quote, and delivery date within 24 hours.",
-      finalWa: "Message on WhatsApp", finalForm: "Send request form",
+      finalTitle: "Tell me about your project",
+      finalText: "I'll reply with a scope, a fixed price and a delivery date within 24 working hours.",
+      finalWa: "Message on WhatsApp",
+      finalForm: "Send a request",
     }
   : {
-      title: "Diseño Web & Apps de Alto Rendimiento en Valencia | Jaume Tur",
-      desc: "Webs a medida, cartas interactivas y aplicaciones para negocios de Valencia, Xàtiva y toda España. Código 100% propio y precios cerrados.",
-      h1: "Webs y aplicaciones a medida para negocios que van en serio.",
-      lede: "Diseño y programación web con código propio, alta velocidad y posicionamiento en Google. Hablas directamente con quien programa tu proyecto, con precio cerrado antes de empezar y el código 100% en tu propiedad.",
-      cta1: "Pedir presupuesto cerrado", cta2: "Ver servicios desde 290 €", wa: "WhatsApp",
-      reply: "Respuesta directa en menos de 24 horas laborables.",
-      launchLink: "Programa Partner 2026 · Plazas Preferentes",
-      svcTitle: "Soluciones a medida para hacer crecer tu negocio.",
-      svcLede: "Cada servicio tiene un alcance definido, precio de creación transparente y mantenimiento técnico integral. Sin sorpresas ni costes ocultos.",
+      title: "Diseño y desarrollo web en Valencia | Jaume Tur",
+      desc: "Webs a medida, cartas digitales y aplicaciones web para negocios de Valencia, Xàtiva y toda España. Precio cerrado y código en tu propiedad.",
+      h1: "Webs y aplicaciones a medida, con precio cerrado.",
+      lede: "Soy Jaume Tur, desarrollador web en Xàtiva. Diseño y programo tu proyecto yo mismo, fijo el alcance y el precio por escrito antes de empezar y te entrego el código y las cuentas a tu nombre.",
+      cta1: "Pedir presupuesto",
+      cta2: "Ver servicios y precios",
+      reply: "Respondo en menos de 24 horas laborables.",
+      panelTitle: "Servicios y precio de creación",
+      from: "Desde",
+      more: "Qué incluye",
       allPrices: "Ver todos los precios y planes",
-      from: "Desde", delivery: "Plazo", more: "Qué incluye",
-      whyTitle: "Por qué trabajar directamente con un ingeniero, sin agencias intermediarias.",
+      svcTitle: "Servicios",
+      svcLede: "Cada servicio tiene un alcance definido, un precio de creación publicado y una cuota mensual de mantenimiento, con permanencia mínima de un año.",
+      scopeQ: "¿No sabes cuál necesitas?",
+      scopeA: "Cuéntame tu negocio y te recomiendo la opción más sencilla que lo resuelva.",
+      whyTitle: "Cómo trabajo",
       why: [
-        { t: "Trato directo de autor", d: "Hablas y trabajas directamente con la persona que diseña y programa tu plataforma. Cero comerciales, cero pérdidas de tiempo." },
-        { t: "Código 100% en tu propiedad", d: "Te entrego el repositorio Git íntegro, el dominio y los accesos a tu nombre. Eres el dueño absoluto de tu activo digital, sin plataformas cautivas." },
-        { t: "Velocidad extrema (<1s) & SEO", d: "Tu web carga en menos de un segundo, y eso ayuda a que Google te coloque entre los primeros resultados cuando te buscan cerca de ti." },
+        { t: "Trato directo", d: "Hablas con la persona que diseña y programa tu proyecto. Sin comerciales ni intermediarios." },
+        { t: "Código y cuentas a tu nombre", d: "Recibes el repositorio Git, el dominio y los accesos del alojamiento a tu nombre. Nada te ata a mi plataforma." },
+        { t: "Alcance y precio por escrito", d: "Antes de escribir una línea de código acordamos qué incluye, cuánto cuesta y cuándo se entrega." },
       ],
-      projTitle: "Casos de estudio y demos interactivas.",
-      projLede: "Proyectos reales diseñados con rigor técnico. Pruébalos en vivo, comprueba su fluidez y audita su código.",
-      viewStudy: "Ver caso de estudio", live: "Abrir demo en línea", allProjects: "Todos los proyectos",
-      procTitle: "Un proceso quirúrgico, de la idea a producción.",
+      projTitle: "Proyectos",
+      projLede: "Proyectos reales que puedes abrir y probar. Cada caso de estudio explica qué se construyó y con qué tecnología.",
+      viewStudy: "Ver caso de estudio",
+      allProjects: "Todos los proyectos",
+      procTitle: "Proceso",
       steps: [
-        { n: "1", t: "Estrategia & Alcance", d: "Definimos tus objetivos comerciales, estructura y precio cerrado por escrito antes de picar una sola línea de código." },
-        { n: "2", t: "Diseño & Ingeniería", d: "Desarrollo a medida con previsualizaciones interactivas continuas para que valides cada paso del camino." },
-        { n: "3", t: "Optimización & SEO Local", d: "Configuramos tu ficha de Google Business, dejamos la web accesible para todo el mundo y la afinamos para que cargue rápido y te encuentren en las búsquedas locales." },
-        { n: "4", t: "Lanzamiento & Entrega Git", d: "Despliegue con cero caídas y entrega formal de todas las credenciales y repositorio a tu nombre." },
+        { n: "1", t: "Alcance y presupuesto", d: "Definimos los objetivos, el contenido y el precio cerrado por escrito." },
+        { n: "2", t: "Diseño y desarrollo", d: "Lo construyo con previsualizaciones periódicas para que revises cada fase." },
+        { n: "3", t: "Velocidad, accesibilidad y SEO local", d: "Configuro tu ficha de Google Business y ajusto la web para que cargue rápido y aparezca en las búsquedas locales." },
+        { n: "4", t: "Publicación y entrega", d: "Publico la web y te entrego el repositorio y todas las cuentas a tu nombre." },
       ],
-      launchTag: "Programa Partner 2026 · 3 Plazas Preferentes",
-      launchTitle: "Impulsa tu negocio con una arquitectura digital de primer nivel.",
-      launchText: "Cada trimestre selecciono 3 proyectos locales emblemáticos en Valencia y comarcas para crear casos de estudio de referencia. Bonifico los honorarios de arquitectura inicial para demostrar el impacto medible de una web de élite; tú solo cubres la infraestructura básica (dominio y hosting) y permites publicar las métricas del caso de éxito.",
-      launchNote: "Acceso limitado bajo validación de proyecto. Las condiciones se formalizan por escrito antes de iniciar. Abierto a hostelería, comercios y empresas de servicios.",
-      launchCta: "Candidatar mi proyecto",
-      aboutTitle: "Jaume Tur — Creative Frontend Engineer & Diseñador Web.",
-      aboutText: "Creo webs rápidas, accesibles para todo el mundo y pensadas para convertir visitas en clientes. Ayudo a negocios tradicionales y marcas innovadoras a destacar frente a su competencia con tecnología moderna.",
-      aboutCta: "Conoce mi trayectoria", cv: "Descargar CV (PDF)",
-      faqTitle: "Dudas frecuentes antes de empezar.",
+      launchTitle: "Oferta de lanzamiento: tres plazas este trimestre",
+      launchText: "Acepto tres negocios locales de Valencia y comarcas para crear casos de estudio de referencia. No cobro los honorarios de creación: solo pagas el dominio y el alojamiento, y me permites publicar el caso. Las condiciones se acuerdan por escrito antes de empezar.",
+      launchNote: "Oferta limitada y temporal. Las tarifas estándar siguen vigentes para el resto de proyectos.",
+      launchCta: "Solicitar una plaza",
+      aboutTitle: "Jaume Tur, desarrollador web en Xàtiva",
+      aboutText: "Creo webs rápidas y accesibles que ayudan a convertir visitas en clientes. Titulado en Desarrollo de Aplicaciones Web (CFGS DAW) y en Sistemas Microinformáticos y Redes (GM SMX).",
+      aboutCta: "Conoce mi trayectoria",
+      cv: "Descargar CV (PDF)",
+      faqTitle: "Preguntas frecuentes",
       faqs: [
-        { q: "¿Necesito saber de tecnología para esto?", a: "No. Me cuentas cómo es tu negocio con tus palabras, por teléfono o WhatsApp, y yo me encargo de toda la parte técnica. No tendrás que tocar código ni ningún ajuste técnico en ningún momento." },
-        { q: "¿Y si no sé qué contenido poner en mi web?", a: "Es lo normal, y es parte de mi trabajo. Te oriento sobre qué incluir (fotos, servicios, horarios, ubicación) y te ayudo a organizarlo, aunque solo tengas un par de ideas sueltas." },
-        { q: "¿Cómo funciona el Programa Partner?", a: "Para ampliar mi portfolio con casos de estudio emblemáticos, construyo plataformas seleccionadas bonificando los honorarios de desarrollo inicial. A cambio, el proyecto se muestra en mi portfolio y tú solo abonas los costes directos de hosting y dominio." },
-        { q: "¿Cuáles son las tarifas habituales?", a: "Trabajo profesional con tarifas publicadas y transparentes: digitalización local y cartas desde 290 €, landing pages desde 490 € y aplicaciones web a medida desde 950 €, más mantenimiento." },
-        { q: "¿El código y las cuentas serán 100% míos?", a: "Sí, sin letra pequeña. Se entrega un repositorio Git con todo el código fuente y las cuentas de hosting y dominio a tu nombre, sin ataduras a plataformas propietarias." },
-        { q: "¿Cuánto se tarda en completar un proyecto?", a: "Digitalización local y cartas: 3 a 5 días laborables; landing pages: 1 a 2 semanas; aplicaciones a medida: 3 a 6 semanas. El plazo se firma antes de empezar." },
-        { q: "¿Trabajas solo en Xàtiva o en toda Valencia?", a: "Tengo base en Xàtiva y me desplazo para reuniones presenciales en toda el área de Valencia y comarcas, además de trabajar 100% en remoto con proyectos de toda España." },
+        { q: "¿Necesito saber de tecnología?", a: "No. Me cuentas cómo es tu negocio con tus palabras, por teléfono o WhatsApp, y yo me encargo de la parte técnica. No tendrás que tocar código ni ajustes." },
+        { q: "¿Y si no sé qué contenido poner en mi web?", a: "Es lo normal y forma parte de mi trabajo. Te oriento sobre qué incluir (fotos, servicios, horarios, ubicación) y te ayudo a organizarlo, aunque solo tengas un par de ideas." },
+        { q: "¿Cómo funciona la oferta de lanzamiento?", a: "Para ampliar mi portfolio con casos de estudio de referencia, construyo unos pocos proyectos seleccionados sin cobrar los honorarios de creación. A cambio, el proyecto se muestra en mi portfolio y tú solo pagas el dominio y el alojamiento." },
+        { q: "¿Cuáles son las tarifas habituales?", a: `Las tarifas están publicadas: digitalización local y cartas desde ${euro(priceOf("digitalitzacio-local"))}, landing pages desde ${euro(priceOf("landing-page"))} y aplicaciones web a medida desde ${euro(priceOf("angular-webapp"))}, más el mantenimiento mensual.` },
+        { q: "¿El código y las cuentas serán realmente míos?", a: "Sí. Recibes un repositorio Git con todo el código fuente, y las cuentas de alojamiento y dominio quedan a tu nombre, sin depender de plataformas propietarias." },
+        { q: "¿Cuánto se tarda en completar un proyecto?", a: "Digitalización local y cartas: 3 a 5 días laborables; landing pages: 1 a 2 semanas; aplicaciones a medida: 3 a 6 semanas. El plazo se acuerda antes de empezar." },
+        { q: "¿Trabajas solo en Valencia?", a: "Tengo base en Xàtiva y me desplazo para reuniones presenciales por el área de Valencia, además de trabajar en remoto con clientes de toda España." },
       ],
-      finalTitle: "¿Listo para que tu web empiece a generar resultados?",
-      finalText: "Cuéntame qué necesita tu negocio y te respondo con alcance, precio cerrado y plazo de entrega en menos de 24 horas.",
-      finalWa: "Escribir por WhatsApp", finalForm: "Solicitar propuesta",
+      finalTitle: "Cuéntame tu proyecto",
+      finalText: "Te respondo con alcance, precio cerrado y fecha de entrega en menos de 24 horas laborables.",
+      finalWa: "Escribir por WhatsApp",
+      finalForm: "Solicitar propuesta",
     };
+
+const heroServices = services.slice(0, 3);
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -148,330 +161,115 @@ const faqSchema = {
 };
 ---
 
-<Layout fresh navTone="dark" title={t.title} description={t.desc} jsonLd={[faqSchema]}>
-  <!-- 1. Hero editorial & arquitectónico: fondo oscuro mineral, azul cobalto y acento amarillo ácido -->
-  <section class="band-ink relative isolate overflow-hidden pt-20 pb-16 sm:pt-32 sm:pb-28 lg:pt-28 lg:pb-24 border-b border-white/10" aria-labelledby="hero-title">
-    <!-- Marca de agua ambiental de estudio en el Hero (degradado suave sin robar protagonismo) -->
-    <div class="pointer-events-none absolute -right-16 top-1/2 -translate-y-1/2 w-[24rem] h-[24rem] sm:w-[38rem] sm:h-[38rem] opacity-[0.04] sm:opacity-[0.06] select-none -z-0 overflow-hidden" aria-hidden="true">
-      <img loading="lazy" decoding="async" fetchpriority="low" src="/img/mascot/present-transparent.webp" alt="" width="608" height="608" class="w-full h-full object-contain [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
-    </div>
-
-    <div class="w-full max-w-[94rem] mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 grid items-center gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16 relative z-10">
-      
-      <!-- Columna izquierda: titular rotundo, garantías y llamada a la acción en píldora (SIEMPRE PRIMERO EN MÓVIL) -->
-      <div class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center items-start order-1 lg:order-1 pt-2 lg:pt-0 z-10 w-full">
-        
-        <!-- Badge de disponibilidad y sello de autor -->
-        <div class="flex items-center gap-2.5 sm:gap-3 mb-5 sm:mb-6 flex-wrap">
-          <span class="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-xs font-mono font-semibold uppercase tracking-wider text-[#FFFCF0] shadow-sm backdrop-blur-md">
-            <span class="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E4FF00] opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 bg-[#E4FF00]"></span>
-            </span>
-            {isEn ? "Available 2026 · Direct engineering" : "Disponible 2026 · Trato directo de autor"}
-          </span>
-          <span class="font-mono text-xs sm:text-xs uppercase tracking-wider !text-[#E4FF00] font-bold" aria-hidden="true">{isEn ? "[valencia · remote_]" : "[xàtiva · valencia · remoto_]"}</span>
+<Layout fresh navTone="light" title={t.title} description={t.desc} jsonLd={[faqSchema]}>
+  <!-- 1. Presentación: qué se vende, a quién y por cuánto -->
+  <section class="band-paper pt-28 pb-16 sm:pt-36 sm:pb-24" aria-labelledby="hero-title">
+    <div class="wrap grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h1 id="hero-title" class="h-hero text-ink max-w-3xl">{t.h1}</h1>
+        <p class="lede mt-6">{t.lede}</p>
+        <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <a href={to("/contact")} class="btn btn-dark">{t.cta1}</a>
+          <a href="#servicios" class="btn btn-white">{t.cta2}</a>
         </div>
+        <p class="mt-5 text-sm text-ink/70">{t.reply}</p>
+      </div>
 
-        <h1 id="hero-title" class="font-display text-[2.25rem] sm:text-5xl lg:text-[3.8rem] xl:text-[4.4rem] font-black leading-[1.06] sm:leading-[1.03] tracking-[-0.035em] text-[#FFFCF0]" data-split>
-          {isEn ? (
-            <>
-              Custom websites and apps<br />
-              <span class="text-[#E4FF00] italic font-serif font-normal inline-block">built to perform & drive revenue.</span>
-            </>
-          ) : (
-            <>
-              Webs y aplicaciones a medida<br />
-              <span class="text-[#E4FF00] italic font-serif font-normal inline-block">para negocios que van en serio.</span>
-            </>
-          )}
-        </h1>
-
-        <p class="mt-4 sm:mt-6 text-sm sm:text-xl text-[#FFFCF0]/85 max-w-xl leading-relaxed">
-          <span class="sm:hidden font-medium">
-            {isEn
-              ? "Sub-1s speed, 100% code ownership in Git, and guaranteed fixed pricing. Direct engineering, zero middlemen."
-              : "Velocidad extrema (<1s), código 100% tuyo en Git y precio cerrado antes de empezar. Ingeniería directa sin comerciales."}
-          </span>
-          <span class="hidden sm:inline">
-            {t.lede}
-          </span>
-        </p>
-
-        <!-- Botones de acción principales: adaptables a móvil (ancho completo en móvil para fácil pulsación) -->
-        <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
-          <a href={to("/contact")} class="btn !rounded-full !bg-[#E4FF00] !text-[#050505] hover:!bg-[#0213F7] hover:!text-[#FFFCF0] !min-h-[3.4rem] sm:!min-h-[3.6rem] !px-8 text-xs sm:text-sm tracking-wider uppercase font-extrabold shadow-xl hover:shadow-2xl transition-all text-center justify-center" data-cursor={isEn ? "Quote" : "Presupuesto"}>
-            {t.cta1} <span aria-hidden="true">→</span>
-          </a>
-          <a href="#servicios" class="btn !rounded-full !bg-white/10 !text-[#FFFCF0] border border-white/20 hover:!bg-white/20 !min-h-[3.4rem] sm:!min-h-[3.6rem] !px-8 text-xs sm:text-sm tracking-wider uppercase font-bold transition-all text-center justify-center">
-            {t.cta2}
-          </a>
-        </div>
-
-        <!-- Barra de 3 garantías tangibles -->
-        <div class="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/10 w-full max-w-xl">
-          <ul class="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-xs font-mono uppercase tracking-wider text-[#FFFCF0]/75">
-            <li class="inline-flex items-center gap-1.5 font-medium">
-              <span class="text-[#E4FF00] font-bold" aria-hidden="true">✓</span> {isEn ? "100% Code ownership (Git)" : "Código 100% tuyo (Git)"}
-            </li>
-            <li class="inline-flex items-center gap-1.5 font-medium">
-              <span class="text-[#E4FF00] font-bold" aria-hidden="true">✓</span> {isEn ? "Fixed guaranteed quote" : "Precio cerrado antes de empezar"}
-            </li>
-            <li class="inline-flex items-center gap-1.5 font-medium">
-              <span class="text-[#E4FF00] font-bold" aria-hidden="true">✓</span> {isEn ? "Direct engineering" : "Sin intermediarios"}
-            </li>
+      <aside class="hidden lg:block lg:col-span-5" aria-label={t.panelTitle}>
+        <div class="panel">
+          <h2 class="panel-title">{t.panelTitle}</h2>
+          <ul class="panel-list">
+            {heroServices.map((s) => (
+              <li>
+                <a href={to(`/pricing/${s.id}`)} class="panel-row">
+                  <span class="panel-name">{s.name}</span>
+                  <span class="panel-meta">{s.timeline}</span>
+                  <span class="panel-price num">{t.from} {euro(s.creationPriceNumber)}</span>
+                </a>
+              </li>
+            ))}
           </ul>
+          <a href={to("/pricing")} class="link-arrow mt-5 min-h-11">{t.allPrices} <span aria-hidden="true">→</span></a>
         </div>
-      </div>
-
-      <!-- Columna derecha: Ficha técnica y catálogo de soluciones de estudio (SEGUNDO EN MÓVIL) -->
-      <div class="lg:col-span-6 xl:col-span-6 flex flex-col justify-center order-2 lg:order-2 w-full max-w-2xl mx-auto lg:ml-auto">
-        <div class="bg-[#0a0a0a] rounded-3xl border border-white/15 shadow-2xl p-5 sm:p-8 lg:p-9 relative overflow-hidden backdrop-blur-md">
-          
-          <!-- Cabecera de la ficha: Identificador de estudio, telemetría y asistente -->
-          <div class="flex items-center justify-between pb-5 border-b border-white/10 flex-wrap gap-3">
-            <div class="flex items-center gap-3">
-              <div class="relative w-11 h-11 shrink-0 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center p-1 overflow-hidden shadow-inner">
-                <img src="/img/mascot/wave-sm.webp" alt="Asistente de estudio" width="44" height="44" class="w-full h-full object-contain select-none transition-transform hover:scale-110" />
-              </div>
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-[#E4FF00] animate-pulse"></span>
-                  <span class="font-mono text-xs uppercase tracking-widest font-bold text-[#FFFCF0]">
-                    {isEn ? "Studio Spec & Live Systems" : "Sistemas en Producción · 2026"}
-                  </span>
-                </div>
-                <span class="font-mono text-xs text-[#E4FF00] uppercase tracking-wider font-semibold">
-                  {isEn ? "Direct author · No middlemen" : "Ingeniería directa · Sin comerciales"}
-                </span>
-              </div>
-            </div>
-            <span class="font-mono text-xs px-2.5 py-1 rounded-full bg-[#0213F7]/20 border border-[#0213F7]/40 text-[#FFFCF0] uppercase tracking-wider hidden sm:inline-block">
-              {isEn ? "● Loads in under 1s" : "● Carga en menos de 1s"}
-            </span>
-          </div>
-
-          <!-- Lista de 3 soluciones con precio y plazo transparente -->
-          <div class="mt-5 space-y-3.5">
-            
-            <!-- Item 1: Cartas y hostelería -->
-            <a href="#servicios" class="group block p-3.5 sm:p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-[#E4FF00]/40 hover:shadow-lg transition-all duration-200">
-              <div class="flex items-start justify-between gap-3 sm:gap-4">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono text-xs font-bold text-[#E4FF00] uppercase tracking-wider">01</span>
-                    <h2 class="font-display text-sm sm:text-base font-bold text-[#FFFCF0] group-hover:text-[#E4FF00] transition-colors">
-                      {isEn ? "Digital QR Menus & Local Commerce" : "Cartas Digitales QR & Hostelería"}
-                    </h2>
-                  </div>
-                  <p class="mt-1 text-xs text-[#FFFCF0]/75 leading-relaxed hidden sm:block">
-                    {isEn ? "Mobile-first tactile menu, allergen management, and instant updates." : "Navegación táctil para móvil, gestión de alérgenos y cambios al momento sin cuotas forzadas."}
-                  </p>
-                  <p class="mt-0.5 text-xs text-[#FFFCF0]/65 font-mono sm:hidden">
-                    {isEn ? "Tactile UX · Allergens · Zero fees" : "Táctil móvil · Alérgenos · Sin cuotas"}
-                  </p>
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="block font-mono text-xs sm:text-sm font-bold text-[#FFFCF0]">{isEn ? "From €290" : "Desde 290 €"}</span>
-                  <span class="block font-mono text-xs sm:text-xs text-[#FFFCF0]/60 uppercase">{isEn ? "3–5 days" : "3–5 días"}</span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Item 2: Webs corporativas y captación -->
-            <a href="#servicios" class="group block p-3.5 sm:p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-[#E4FF00]/40 hover:shadow-lg transition-all duration-200">
-              <div class="flex items-start justify-between gap-3 sm:gap-4">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono text-xs font-bold text-[#E4FF00] uppercase tracking-wider">02</span>
-                    <h2 class="font-display text-sm sm:text-base font-bold text-[#FFFCF0] group-hover:text-[#E4FF00] transition-colors">
-                      {isEn ? "Corporate Websites & High Conversion" : "Webs Corporativas & Alta Conversión"}
-                    </h2>
-                  </div>
-                  <p class="mt-1 text-xs text-[#FFFCF0]/75 leading-relaxed hidden sm:block">
-                    {isEn ? "Custom architecture, local Google positioning and high conversion design for SMEs." : "Diseño exclusivo, posicionamiento local en Google y enfoque directo a captación de clientes."}
-                  </p>
-                  <p class="mt-0.5 text-xs text-[#FFFCF0]/65 font-mono sm:hidden">
-                    {isEn ? "Local SEO · High conversion · Clean code" : "SEO local · Alta conversión · Código limpio"}
-                  </p>
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="block font-mono text-xs sm:text-sm font-bold text-[#FFFCF0]">{isEn ? "From €490" : "Desde 490 €"}</span>
-                  <span class="block font-mono text-xs sm:text-xs text-[#FFFCF0]/60 uppercase">{isEn ? "1–2 weeks" : "1–2 semanas"}</span>
-                </div>
-              </div>
-            </a>
-
-            <!-- Item 3: Software a medida y productos reales (AVISA / TranIA) -->
-            <a href="#servicios" class="group block p-3.5 sm:p-4 rounded-2xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-[#E4FF00]/40 hover:shadow-lg transition-all duration-200">
-              <div class="flex items-start justify-between gap-3 sm:gap-4">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-2">
-                    <span class="font-mono text-xs font-bold text-[#E4FF00] uppercase tracking-wider">03</span>
-                    <h2 class="font-display text-sm sm:text-base font-bold text-[#FFFCF0] group-hover:text-[#E4FF00] transition-colors">
-                      {isEn ? "Custom Web Apps & AI Systems" : "Aplicaciones Web & Software a Medida"}
-                    </h2>
-                  </div>
-                  <p class="mt-1 text-xs text-[#FFFCF0]/75 leading-relaxed hidden sm:block">
-                    {isEn ? "PWA incident management (AVISA), offline tools and AI ordering systems (TranIA)." : "Sistemas PWA offline (AVISA), partes de trabajo, paneles y asistentes de pedidos con IA (TranIA)."}
-                  </p>
-                  <p class="mt-0.5 text-xs text-[#FFFCF0]/65 font-mono sm:hidden">
-                    {isEn ? "Offline PWA · Dashboards · AI Agents" : "PWA offline · Paneles · Asistentes IA"}
-                  </p>
-                </div>
-                <div class="text-right shrink-0">
-                  <span class="block font-mono text-xs sm:text-sm font-bold text-[#FFFCF0]">{isEn ? "From €950" : "Desde 950 €"}</span>
-                  <span class="block font-mono text-xs sm:text-xs text-[#FFFCF0]/60 uppercase">{isEn ? "3–6 weeks" : "3–6 semanas"}</span>
-                </div>
-              </div>
-            </a>
-
-          </div>
-
-          <!-- Pie de la ficha: Compromiso y salto a demos reales -->
-          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between flex-wrap gap-2 text-xs font-mono">
-            <span class="text-[#FFFCF0]/80 flex items-center gap-1.5">
-              <span class="text-[#E4FF00] font-bold">✓</span>
-              {isEn ? "100% proprietary code (Git)" : "Código y accesos 100% a tu nombre"}
-            </span>
-            <a href="#proyectos" class="text-[#E4FF00] font-bold hover:underline inline-flex min-h-11 items-center gap-1">
-              {isEn ? "Inspect real projects ↓" : "Ver proyectos reales ↓"}
-            </a>
-          </div>
-
-        </div>
-      </div>
-
+      </aside>
     </div>
   </section>
 
-  <!-- 2. Servicios: una tarjeta por servicio; el scroll las recorre en horizontal -->
-  <section id="servicios" class="band-paper svc-h scroll-mt-20 py-20 sm:py-28" aria-labelledby="svc-title" data-svc>
-    <div class="svc-pin">
-      <div class="wrap">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <h2 id="svc-title" class="h-section text-ink" data-reveal>{t.svcTitle}</h2>
-            <p class="lede mt-2 sm:mt-3 text-ink/75 text-sm sm:text-base">{t.svcLede}</p>
-          </div>
-          <a href={to("/pricing")} class="btn btn-white shrink-0">{t.allPrices} <span aria-hidden="true">→</span></a>
-        </div>
+  <!-- 2. Servicios -->
+  <section id="servicios" class="band-white section scroll-mt-20" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <h2 id="svc-title" class="h-section">{t.svcTitle}</h2>
+        <p class="lede mt-3 hidden sm:block">{t.svcLede}</p>
       </div>
-      <ul class="svc-track wrap" data-svc-track>
-        {services.map((s, i) => (
-          <li class="svc-card">
-            <a href={to(`/pricing/${s.id}`)} class="surface-card bg-white rounded-3xl border border-ink/10 shadow-sm hover:shadow-xl hover:border-brand/40 flex h-full flex-col p-6 sm:p-7 group transition-all" data-tilt data-cursor={isEn ? "Open" : "Ver"}>
-              <div class="flex items-center justify-between gap-3">
-                <span class="label font-mono text-xs font-bold text-brand uppercase tracking-wider">N.º {String(i + 1).padStart(2, "0")}</span>
-                <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-paper border border-ink/10 text-ink/80">{s.timeline}</span>
-              </div>
-              <span class="mt-4 block font-display text-[1.5rem] font-bold uppercase leading-[1.05] text-ink group-hover:text-brand transition-colors">{s.name}</span>
-              <span class="mt-2 text-xs sm:text-[0.92rem] leading-snug text-ink/75">{s.tagline}</span>
 
-              {s.features && s.features.length > 0 && (
-                <ul class="mt-3 sm:mt-4 space-y-1 sm:space-y-1.5 border-t border-ink/10 pt-2.5 sm:pt-3 text-xs sm:text-xs text-ink/80">
-                  {s.features.slice(0, 3).map((feat, fi) => (
-                    <li class={`items-start gap-1.5 leading-snug ${fi >= 2 ? "hidden sm:flex" : "flex"}`}>
-                      <span class="text-brand font-bold shrink-0" aria-hidden="true">✓</span>
-                      <span class="line-clamp-1">{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-
-              <span class="mt-auto flex items-end justify-between gap-3 pt-6 border-t border-ink/10">
-                <span>
-                  <span class="label block text-xs uppercase text-ink/60">{t.from}</span>
-                  <span class="num font-display text-[2.2rem] leading-none text-ink font-bold">{euro(s.creationPriceNumber)}</span>
-                </span>
-                <span class="text-[0.875rem] font-bold text-brand group-hover:underline underline-offset-4 transition-all">{t.more} <span aria-hidden="true">→</span></span>
+      <ul class="svc-list mt-10">
+        {services.map((s) => (
+          <li>
+            <a href={to(`/pricing/${s.id}`)} class="svc-row">
+              <span class="svc-main">
+                <span class="svc-name">{s.name}</span>
+                <span class="svc-tag">{s.tagline}</span>
               </span>
+              <span class="svc-time">{s.timeline}</span>
+              <span class="svc-price">
+                <span class="svc-from">{t.from}</span>
+                <span class="num">{euro(s.creationPriceNumber)}</span>
+              </span>
+              <span class="svc-more">{t.more} <span aria-hidden="true">→</span></span>
             </a>
           </li>
         ))}
-        <li class="svc-card">
-          <div class="flex h-full flex-col justify-between p-6 sm:p-7 rounded-3xl shadow-xl border border-white/10 bg-gradient-to-br from-[#050505] to-[#121212] text-white relative overflow-hidden" data-tilt>
-            <!-- Marca de agua ambiental en fondo de tarjeta (sin robar protagonismo) -->
-            <div class="pointer-events-none absolute -right-6 -bottom-8 w-40 h-40 opacity-[0.06] select-none -z-0" aria-hidden="true">
-              <img loading="lazy" decoding="async" src="/img/mascot/think-sm.webp" alt="" width="160" height="160" class="w-full h-full object-contain [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_80%)]" />
-            </div>
-            <div class="relative z-10">
-              <div class="flex items-center justify-between mb-3">
-                <p class="tag !bg-[#E4FF00] !text-[#050505] !border-transparent font-mono font-bold">100% a medida</p>
-                <img loading="lazy" decoding="async" src="/img/mascot/think-sm.webp" alt="Asistente de alcance" width="48" height="48" class="w-12 h-12 object-contain select-none -my-1.5 drop-shadow-md transition-transform hover:scale-110" />
-              </div>
-              <p class="font-display text-[1.6rem] uppercase leading-[1.02] text-white font-extrabold">{isEn ? "Not sure which one?" : "¿Dudas con el alcance?"}</p>
-              <p class="mt-3 text-[0.95rem] leading-snug text-neutral-300">{isEn ? "Tell me about your business and I'll recommend the leanest architecture that solves your problem." : "Cuéntame tu negocio y te recomiendo el plan más austero y eficiente. Sin pagar por lo que no usas."}</p>
-            </div>
-            <a href={to("/contact")} class="btn btn-brand btn-sm mt-8 self-start relative z-10">{t.cta1} <span aria-hidden="true">→</span></a>
-          </div>
-        </li>
       </ul>
-    </div>
-  
-    <!-- 3. Por qué: tres compromisos de valor -->
-    <div class="mt-16 sm:mt-24">
-      <div class="wrap">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="note mb-2 block text-lg" aria-hidden="true">{isEn ? "direct value ↓" : "compromiso directo ↓"}</span>
-            <h2 id="why-title" class="h-section max-w-3xl text-ink" data-reveal>{t.whyTitle}</h2>
-          </div>
-        </div>
-        <div class="grid gap-5 md:grid-cols-3" data-stagger>
-          {t.why.map((w, i) => (
-            <div class="bg-white p-6 sm:p-7 rounded-2xl border border-ink/10 shadow-sm hover:shadow-md hover:border-brand/40 flex flex-col justify-between transition-all" data-tilt>
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span class="tag !bg-brand !text-white !border-transparent font-mono font-bold">{String(i + 1).padStart(2, "0")}</span>
-                  <span class="label font-mono text-xs text-ink/60">Garantía #{i + 1}</span>
-                </div>
-                <h3 class="font-display text-[1.2rem] sm:text-[1.35rem] uppercase leading-tight font-bold text-ink">{w.t}</h3>
-                <p class="mt-2 sm:mt-3 text-xs sm:text-[0.95rem] leading-relaxed text-ink/75">{w.d}</p>
-              </div>
-              <div class="mt-6 pt-4 border-t border-ink/10 flex items-center justify-between text-xs font-mono text-ink/70">
-                <span>{i === 0 ? "100% Personal" : i === 1 ? "100% Propietario" : "Sin Sorpresas"}</span>
-                <span class="text-brand font-bold">✓</span>
-              </div>
-            </div>
-          ))}
-        </div>
+
+      <div class="mt-8 flex flex-col gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p class="max-w-xl text-ink/80"><strong class="font-semibold text-ink">{t.scopeQ}</strong> {t.scopeA}</p>
+        <a href={to("/contact")} class="btn btn-dark shrink-0">{t.cta1}</a>
       </div>
     </div>
   </section>
 
-  <!-- 4. Proyectos: muchas piezas medianas en marcos pequeños -->
-  <section id="proyectos" class="band-ink section scroll-mt-20 py-20 sm:py-28" aria-labelledby="proj-title">
+  <!-- 3. Cómo trabajo -->
+  <section class="band-paper section" aria-labelledby="why-title">
+    <div class="wrap">
+      <h2 id="why-title" class="h-section max-w-2xl">{t.whyTitle}</h2>
+      <div class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+        {t.why.map((w) => (
+          <div class="col-rule">
+            <h3 class="h-item">{w.t}</h3>
+            <p class="mt-2 text-ink/75 leading-relaxed">{w.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Proyectos -->
+  <section id="proyectos" class="band-white section scroll-mt-20" aria-labelledby="proj-title">
     <div class="wrap">
       <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <h2 id="proj-title" class="h-section" data-reveal>{t.projTitle}</h2>
-          <p class="lede mt-3">{t.projLede}</p>
-          <span class="note mt-3 !text-[#E4FF00] font-mono text-xs uppercase tracking-wider" aria-hidden="true">{isEn ? "100% auditable in production" : "100% auditables en producción"}</span>
+        <div class="max-w-2xl">
+          <h2 id="proj-title" class="h-section">{t.projTitle}</h2>
+          <p class="lede mt-3 hidden sm:block">{t.projLede}</p>
         </div>
-        <a href={to("/projectes")} class="btn btn-brand shrink-0">{t.allProjects} <span aria-hidden="true">→</span></a>
+        <a href={to("/projectes")} class="btn btn-white shrink-0">{t.allProjects} <span aria-hidden="true">→</span></a>
       </div>
 
-      <ul class="folders mt-16" data-stagger>
-        {flagshipProjects.map((p, i) => {
+      <ul class="proj-grid mt-10">
+        {flagshipProjects.map((p) => {
           const img = projectImages[p.id];
           return (
-            <li class="folder-slot">
-              <a href={to(`/projectes/${p.id}`)} class="folder" data-cursor={isEn ? "Open" : "Abrir"} aria-label={`${shortTitle(p.data.title)}: ${isEn ? "open case study" : "abrir caso de estudio"}`}>
-                <span class="folder-tab"><b>{String(i + 1).padStart(2, "0")}</b> · {shortTitle(p.data.title)}</span>
-                <span class="folder-sheet" aria-hidden="true">
-                  <img src={img.src} width={img.w} height={img.h} alt="" loading="lazy" decoding="async" />
-                </span>
-                <span class="folder-body">
-                  <span class="folder-status">{getStatus(p.id) === "live" && <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1" aria-hidden="true"></span>}{statusLabel(p.id, isEn)}</span>
-                  <span class="tag">{p.data.badge}</span>
-                  <span class="folder-title">{shortTitle(p.data.title)}</span>
-                  <span class="folder-text">{p.data.subtitle}</span>
-                  <span class="folder-meta">{p.data.stack?.slice(0, 3).join(" · ")}</span>
-                  <span class="folder-open">{t.viewStudy} <span aria-hidden="true">→</span></span>
+            <li>
+              <a href={to(`/projectes/${p.id}`)} class="proj">
+                <span class="proj-shot"><img src={img.src} width={img.w} height={img.h} alt="" loading="lazy" decoding="async" /></span>
+                <span class="proj-body">
+                  <span class="proj-status">{statusLabel(p.id, isEn)}{getStatus(p.id) === "live" && <span class="proj-dot" aria-hidden="true"></span>}</span>
+                  <span class="proj-title">{shortTitle(p.data.title)}</span>
+                  <span class="proj-text">{p.data.subtitle}</span>
+                  <span class="proj-meta">{p.data.stack?.slice(0, 3).join(" · ")}</span>
+                  <span class="proj-open">{t.viewStudy} <span aria-hidden="true">→</span></span>
                 </span>
               </a>
-              <span class="folder-note font-hand" aria-hidden="true">{statusNote(p.id, isEn)}</span>
             </li>
           );
         })}
@@ -479,83 +277,61 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 5. Proceso + oferta de lanzamiento -->
-  <section class="band-paper section py-20 sm:py-28" aria-labelledby="proc-title">
+  <!-- 5. Proceso y oferta de lanzamiento -->
+  <section class="band-paper section" aria-labelledby="proc-title">
     <div class="wrap">
-      <h2 id="proc-title" class="h-section max-w-3xl" data-reveal>{t.procTitle}</h2>
-      <ol class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      <h2 id="proc-title" class="h-section max-w-2xl">{t.procTitle}</h2>
+      <ol class="steps mt-10">
         {t.steps.map((s) => (
-          <li class="step-card">
-            <p class="font-display text-[2.2rem] sm:text-[2.6rem] font-bold leading-none text-brand"><span class="sr-only">{isEn ? "Step" : "Paso"} </span>{s.n}</p>
-            <h3 class="mt-2.5 sm:mt-3 font-display text-[0.95rem] sm:text-[1.05rem] uppercase leading-tight font-bold">{s.t}</h3>
-            <p class="muted mt-1.5 sm:mt-2 text-xs sm:text-[0.92rem] leading-relaxed">{s.d}</p>
+          <li class="col-rule">
+            <p class="step-n"><span class="sr-only">{isEn ? "Step" : "Paso"} </span>{s.n}</p>
+            <h3 class="h-item mt-2">{s.t}</h3>
+            <p class="mt-2 text-ink/75 leading-relaxed hidden sm:block">{s.d}</p>
           </li>
         ))}
       </ol>
 
-      <div id="lanzamiento" class="mt-14 sm:mt-20 scroll-mt-24 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#050505] via-[#080d38] to-[#050505] text-[#FFFCF0] p-6 sm:p-10 lg:p-12 border border-[#E4FF00]/25 shadow-2xl grid gap-6 sm:gap-8 lg:grid-cols-12 items-center" data-tilt>
-        <div class="lg:col-span-8">
-          <div class="flex items-center gap-3">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E4FF00]/15 text-[#E4FF00] border border-[#E4FF00]/35 text-xs font-mono font-bold uppercase tracking-wider">{t.launchTag}</span>
-            <span class="text-xs font-mono text-[#E4FF00] hidden sm:inline-block">● 100% bonificado en honorarios</span>
-          </div>
-          <h2 id="launch-title" class="h-section mt-3 sm:mt-4 text-[#FFFCF0] font-extrabold">{t.launchTitle}</h2>
-          <p class="mt-3 text-sm text-[#FFFCF0]/85 leading-relaxed sm:hidden">
-            {isEn
-              ? "I subsidize initial engineering fees to build flagship case studies in Valencia. You only cover basic infrastructure (domain & hosting)."
-              : "Bonifico los honorarios de desarrollo inicial para crear casos de estudio de referencia en Valencia. Tú solo cubres dominio y hosting."}
-          </p>
-          <p class="mt-4 max-w-2xl text-[1.05rem] leading-relaxed text-[#FFFCF0]/85 hidden sm:block">{t.launchText}</p>
-          <p class="mt-3 max-w-2xl text-[0.875rem] leading-relaxed text-[#FFFCF0]/60 hidden sm:block">{t.launchNote}</p>
+      <div id="lanzamiento" class="offer mt-16 scroll-mt-24">
+        <div class="max-w-2xl">
+          <h2 id="launch-title" class="h-card">{t.launchTitle}</h2>
+          <p class="mt-3 max-w-[54ch] text-ink/80 leading-relaxed">{t.launchText}</p>
+          <p class="mt-3 text-sm text-ink/70 hidden sm:block">{t.launchNote}</p>
         </div>
-        <div class="flex flex-col items-center lg:items-end justify-center lg:col-span-4 gap-4 relative">
-          <!-- Halo de luz suave para la mascota -->
-          <div class="absolute -inset-4 bg-[radial-gradient(ellipse_at_center,rgba(228,255,0,0.15)_0%,transparent_70%)] blur-lg pointer-events-none" aria-hidden="true"></div>
-          <img loading="lazy" decoding="async" src="/img/mascot/celebrate-sm.webp" alt="Partner emblem" width="88" height="88" class="relative w-18 h-18 sm:w-22 sm:h-22 object-contain drop-shadow-2xl select-none transition-transform hover:scale-110" />
-          <a href={to("/contact?servei=lanzamiento")} class="btn btn-brand w-full sm:w-auto !min-h-[3.25rem] !px-8 text-sm font-extrabold uppercase tracking-wider shadow-lg hover:shadow-brand/35 transition-all relative z-10">{t.launchCta} <span aria-hidden="true">→</span></a>
-        </div>
+        <a href={to("/contact?servei=lanzamiento")} class="btn btn-dark shrink-0">{t.launchCta}</a>
       </div>
     </div>
   </section>
 
-  <!-- 7. Quién + preguntas (fondo negro) -->
-  <section class="band-ink section relative overflow-hidden" aria-labelledby="about-title">
-    <!-- Marca de agua ambiental de estudio en Quién soy (degradado suave sin robar protagonismo) -->
-    <div class="pointer-events-none absolute -left-12 -bottom-16 w-80 h-80 sm:w-[28rem] sm:h-[28rem] opacity-[0.04] sm:opacity-[0.06] select-none -z-0 overflow-hidden" aria-hidden="true">
-      <img loading="lazy" decoding="async" src="/img/mascot/wink-transparent.webp" alt="" width="448" height="448" class="w-full h-full object-contain [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
-    </div>
-
-    <div class="wrap grid items-center gap-8 lg:grid-cols-12 relative z-10">
-      <div class="lg:col-span-12">
-        <h2 id="about-title" class="h-section" data-reveal>{isEn ? <>Jaume Tur, web developer in <span class="hl">Xàtiva</span>.</> : <>Jaume Tur, desarrollador web en <span class="hl">Xàtiva</span>.</>}</h2>
-        <p class="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg leading-relaxed text-white/80 max-w-2xl">{t.aboutText}</p>
+  <!-- 6. Quién soy y preguntas frecuentes -->
+  <section class="band-white section" aria-labelledby="about-title">
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <h2 id="about-title" class="h-section">{t.aboutTitle}</h2>
+        <p class="mt-4 max-w-[54ch] text-ink/80 leading-relaxed">{t.aboutText}</p>
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
           <a href={to("/about")} class="link-arrow min-h-11">{t.aboutCta} <span aria-hidden="true">→</span></a>
           <a href="/docs/CV_Jaume_tur.pdf" target="_blank" rel="noopener noreferrer" class="link-arrow min-h-11">{t.cv} <span aria-hidden="true">↗</span><span class="sr-only"> ({isEn ? "opens in a new tab" : "se abre en pestaña nueva"})</span></a>
         </div>
       </div>
-    </div>
 
-    <div class="wrap mt-16 grid gap-8 lg:grid-cols-12">
-      <h2 id="faq-title" class="h-section lg:col-span-4" data-reveal>{t.faqTitle}</h2>
-      <div class="lg:col-span-8">
-        {t.faqs.map((f) => (
-          <details class="faq group border-t-[1.5px] border-white/30 last:border-b-[1.5px] last:border-white/30">
-            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-3.5 font-display text-[1rem] sm:text-[1.15rem] uppercase leading-tight hover:text-brand [&::-webkit-details-marker]:hidden">
-              <span>{f.q}</span>
-              <span class="relative h-4 w-4 shrink-0" aria-hidden="true">
-                <span class="absolute left-0 top-1/2 h-[3px] w-4 -translate-y-1/2 bg-current"></span>
-                <span class="absolute left-1/2 top-0 h-4 w-[3px] -translate-x-1/2 bg-current transition-transform duration-200 group-open:scale-y-0"></span>
-              </span>
-            </summary>
-            <p class="max-w-2xl pb-4 sm:pb-5 pr-4 sm:pr-10 text-xs sm:text-sm leading-relaxed text-white/80">{f.a}</p>
-          </details>
-        ))}
+      <div class="lg:col-span-7">
+        <h2 id="faq-title" class="h-card">{t.faqTitle}</h2>
+        <div class="mt-4">
+          {t.faqs.map((f) => (
+            <details class="faq group">
+              <summary class="faq-q">
+                <span>{f.q}</span>
+                <span class="faq-icon" aria-hidden="true"></span>
+              </summary>
+              <p class="faq-a">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 9. Cierre -->
+  <!-- 7. Cierre -->
   <CtaBand
     title={t.finalTitle}
     text={t.finalText}
