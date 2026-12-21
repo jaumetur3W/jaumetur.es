@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "TRIVOX — Real-time word game for two players"
-subtitle: "Multiplayer web game: two people play at the same time, joining neighbouring letters with Spanish words to close triangles, with online opponents, a bot and a weekly speedrun."
+title: "TRIVOX — Real-time word game for up to four players"
+subtitle: "Multiplayer web game: two to four people play at the same time, joining neighbouring letters with Spanish words to close triangles, with online opponents, a bot and a weekly speedrun."
 tagline: "Join letters with words, close triangles and win. No turns, real time, with rankings."
 icon: "bx:joystick"
 color: "violet"
@@ -24,13 +24,13 @@ image: {
 
 ## A word game on a board of triangles
 
-TRIVOX is a two-player web game inspired by the mechanic of closing triangles. The board is a hexagon full of letters: you pick two neighbouring letters, type a Spanish word that starts with the first and ends with the second, and a line in your colour is drawn. Whoever places the third line of a triangle keeps it, even if the other two lines belong to the opponent.
+TRIVOX is a web game for up to four players inspired by the mechanic of closing triangles. The board is a hexagon full of letters: you pick two neighbouring letters, type a Spanish word that starts with the first and ends with the second, and a line in your colour is drawn. Whoever places the third line of a triangle keeps it, even if the other two lines belong to the opponent.
 
-There are no turns: both players move at the same time. If both go for the same line, whoever sends first gets it, and the database makes that call.
+There are no turns: all players move at the same time. If several go for the same line, whoever sends first gets it, and the database makes that call.
 
 ## What you can do
 
-- **Online matches against another person:** each match is shared in real time between both players.
+- **Online matches against another person:** up to four people can play, and each match is shared in real time between all of them.
 - **Matches against a bot:** four levels (easy, medium, hard and expert) that change its speed, vocabulary and whether it hunts for triangles.
 - **Match options:** three board sizes (7, 19 or 37 letters), a 1, 3 or 5-minute countdown or play until the board is full, and a minimum word length from 4 to 7 letters.
 - **Scoring with nuance:** every letter counts, rare words score more, closing a triangle gives +100, and a golden letter appears near the end of the match worth +50 to whoever uses it first.
@@ -51,7 +51,7 @@ Functions receive from outside everything they do not control (`fetch`, `WebSock
 
 ### A design decision: store the moves, not the board
 
-To know the state of a match, you start from an empty board and apply its moves in order. Each move is a small `INSERT`, a player who reloads the page recovers the whole match, and both players always reach the same state. The ranking is not stored either: it is computed from finished matches.
+To know the state of a match, you start from an empty board and apply its moves in order. Each move is a small `INSERT`, a player who reloads the page recovers the whole match, and all players always reach the same state. The ranking is not stored either: it is computed from finished matches.
 
 ### Real time
 
@@ -59,7 +59,7 @@ The WebSocket only announces that there is news; the database is always the sour
 
 ### Database security
 
-The browser never writes directly to the match tables. They have RLS enabled and everything goes through Postgres functions that validate every move (player, letter adjacency, free line, length, unused word). If two players claim the same line at once, the function locks the match row and decides who arrived first.
+The browser never writes directly to the match tables. They have RLS enabled and everything goes through Postgres functions that validate every move (player, letter adjacency, free line, length, unused word). If several players claim the same line at once, the function locks the match row and decides who arrived first.
 
 ## Quality and deployment
 

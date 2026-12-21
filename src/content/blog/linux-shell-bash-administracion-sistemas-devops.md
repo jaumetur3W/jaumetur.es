@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "Linux Shell y Bash: fundamentos de sistemas operativos, automatización y DevOps"
-snippet: "Guía técnica sobre Linux y Bash: desde su origen en 1991 con Linus Torvalds, la filosofía Unix, la gestión de procesos, las tuberías (pipes) y los scripts para entornos de servidores y despliegue."
+title: "Bash y shell en Linux: qué son y diferencias"
+snippet: "Qué es Bash en Linux, qué es una shell, en qué se diferencian Bash, sh y zsh y qué significa #!/bin/bash. Comandos básicos, tuberías y scripts para servidores y DevOps."
 image: {
     src: "/img/blog/linux-shell-bash-administracio-sistemes-devops.webp",
     alt: "Terminal Linux Bash y administración de sistemas"
@@ -19,6 +19,42 @@ canonicalUrl: "https://jaumetur.es/blog/linux-shell-bash-administracion-sistemas
 **Linux** es una familia de sistemas operativos libres y de código abierto de tipo Unix, construidos en torno al **núcleo Linux** (*Linux kernel*). Es el sistema operativo dominante en el mundo de los servidores web, los superordenadores, la infraestructura en la nube, los contenedores (Docker, Kubernetes) y los dispositivos móviles (a través de Android).
 
 Una **shell** (intérprete de órdenes) es la interfaz de texto que permite a los usuarios y a los programadores comunicarse directamente con el núcleo del sistema operativo mediante instrucciones de texto. El intérprete más extendido en las distribuciones GNU/Linux es **Bash** (*Bourne Again SHell*).
+
+---
+
+## ¿Qué es Bash en Linux?
+
+**Bash** es un intérprete de órdenes y un lenguaje de scripting. Cuando abres una terminal en Linux y escribes `ls` o `cd`, normalmente es Bash quien lee la línea, la interpreta y le pide al núcleo que ejecute el programa. Con la misma sintaxis puedes guardar esas órdenes en un archivo (un *script*) y ejecutarlas de forma automática, con variables, condiciones (`if`), bucles (`for`, `while`) y funciones.
+
+Su nombre es un juego de palabras: *Bourne Again SHell*, es decir, «la shell de Bourne, otra vez» (y «renacida»). Es la shell por defecto en la mayoría de distribuciones GNU/Linux, como Debian, Ubuntu o Fedora.
+
+---
+
+## Bash vs shell: ¿cuál es la diferencia?
+
+«Shell» es el concepto general; **Bash es una shell concreta**. Todas las shells de Unix y Linux hacen lo mismo (interpretar órdenes), pero cada una añade su propia sintaxis y funciones:
+
+| Shell | Qué es | Dónde la encontrarás |
+| :--- | :--- | :--- |
+| `sh` (Bourne Shell) | La shell original de Unix (1977) y el estándar POSIX que imitan las demás | Es el nombre del intérprete «mínimo»; en Debian y Ubuntu `/bin/sh` apunta a `dash` |
+| `bash` | Shell de GNU compatible con `sh`, con historial, autocompletado y *arrays* | Por defecto en la mayoría de distribuciones Linux |
+| `zsh` | Shell moderna con autocompletado avanzado y temas | Por defecto en macOS desde 2019; popular entre desarrolladores |
+| `dash` | Shell muy ligera y rápida, solo con lo estándar | Arranque del sistema y scripts del sistema en Debian/Ubuntu |
+
+En resumen: todo Bash es una shell, pero no toda shell es Bash. Un script escrito con funciones propias de Bash puede fallar si se ejecuta con `sh`.
+
+---
+
+## Qué significa `#!/bin/bash` (el shebang)
+
+La primera línea de un script indica qué intérprete debe ejecutarlo. Se llama *shebang* y empieza por `#!`:
+
+```bash
+#!/bin/bash          # ruta fija al intérprete Bash
+#!/usr/bin/env bash  # lo busca en el PATH (más portable)
+```
+
+Para ejecutarlo hay que darle permiso: `chmod +x script.sh` y después `./script.sh`. Para saber qué shell usas ahora mismo, escribe `echo $SHELL`; `cat /etc/shells` lista las instaladas y `chsh -s /bin/zsh` cambia la tuya.
 
 ---
 
@@ -60,10 +96,12 @@ awk '$9 == 500 {print $1}' "$LOG_FILE" | sort | uniq -c | sort -nr | head -n 5
 
 ---
 
-## Comandos esenciales para desarrolladores
+## Comandos bash básicos para desarrolladores
 
 | Comando | Función principal | Ejemplo de uso |
 | :--- | :--- | :--- |
+| `ls` / `cd` / `pwd` | Listar archivos, cambiar de carpeta y ver la ruta actual | `cd /var/log && ls -la` |
+| `cat` / `less` / `tail` | Leer archivos y seguir logs en directo | `tail -f /var/log/nginx/error.log` |
 | `curl` / `wget` | Descargar archivos y realizar peticiones HTTP directas | `curl -I https://jaumetur.es` |
 | `ps` / `top` / `htop` | Monitorización de procesos en tiempo real y uso de memoria/CPU | `htop` |
 | `grep` | Búsqueda de patrones de texto con expresiones regulares | `grep -rn "API_URL" src/` |
