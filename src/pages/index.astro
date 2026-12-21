@@ -294,7 +294,7 @@ const faqSchema = {
       <div id="lanzamiento" class="offer mt-16 scroll-mt-24">
         <div class="max-w-2xl">
           <h2 id="launch-title" class="h-card">{t.launchTitle}</h2>
-          <p class="mt-3 text-ink/80 leading-relaxed">{t.launchText}</p>
+          <p class="mt-3 max-w-[54ch] text-ink/80 leading-relaxed">{t.launchText}</p>
           <p class="mt-3 text-sm text-ink/70 hidden sm:block">{t.launchNote}</p>
         </div>
         <a href={to("/contact?servei=lanzamiento")} class="btn btn-dark shrink-0">{t.launchCta}</a>
@@ -307,7 +307,7 @@ const faqSchema = {
     <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-5">
         <h2 id="about-title" class="h-section">{t.aboutTitle}</h2>
-        <p class="mt-4 text-ink/80 leading-relaxed">{t.aboutText}</p>
+        <p class="mt-4 max-w-[54ch] text-ink/80 leading-relaxed">{t.aboutText}</p>
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
           <a href={to("/about")} class="link-arrow min-h-11">{t.aboutCta} <span aria-hidden="true">→</span></a>
           <a href="/docs/CV_Jaume_tur.pdf" target="_blank" rel="noopener noreferrer" class="link-arrow min-h-11">{t.cv} <span aria-hidden="true">↗</span><span class="sr-only"> ({isEn ? "opens in a new tab" : "se abre en pestaña nueva"})</span></a>

@@ -188,7 +188,7 @@ const t = isEn
     <div class="wrap">
       <p class="chip chip-brand"><span class="h-2 w-2 rounded-full bg-[#111111]" aria-hidden="true"></span>{t.avail}</p>
       <h1 class="h-page mt-6 max-w-4xl font-extrabold tracking-tight text-ink" data-split>{t.h1}</h1>
-      <p class="lede mt-6 text-lg sm:text-xl text-ink/80 leading-relaxed !max-w-3xl">{t.bio}</p>
+      <p class="lede mt-6 text-lg sm:text-xl text-ink/80 leading-relaxed !max-w-[54ch]">{t.bio}</p>
       <div class="mt-8 flex flex-wrap gap-4">
         <a href={to("/contact")} class="btn btn-dark !min-h-[3.25rem] !px-7 font-extrabold">{t.contact} <span aria-hidden="true">→</span></a>
         <a href="/docs/CV_Jaume_tur.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-white !min-h-[3.25rem] !px-7 font-bold">{t.cv}<span class="sr-only"> ({isEn ? "opens in a new tab" : "se abre en pestaña nueva"})</span></a>
@@ -211,7 +211,7 @@ const t = isEn
   <section class="section" aria-labelledby="story-title">
     <div class="wrap grid gap-8 lg:grid-cols-12 lg:gap-14">
       <h2 id="story-title" class="h-section lg:col-span-4">{t.storyTitle}</h2>
-      <div class="grid gap-5 text-lg leading-relaxed text-ink/80 lg:col-span-8">
+      <div class="grid max-w-[54ch] gap-5 text-lg leading-relaxed text-ink/80 lg:col-span-8">
         {t.story.map((p) => <p>{p}</p>)}
       </div>
     </div>
@@ -323,7 +323,7 @@ const t = isEn
           {t.more.map((m) => (
             <div class="border-t-2 border-ink pt-4">
               <dt class="label">{m.label}</dt>
-              <dd class="mt-1 leading-snug text-ink/80">{m.val}</dd>
+              <dd class="mt-1 leading-snug text-pretty text-ink/80">{m.val}</dd>
             </div>
           ))}
         </dl>

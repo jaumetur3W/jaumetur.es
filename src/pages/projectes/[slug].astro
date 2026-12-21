@@ -130,7 +130,7 @@ const breadcrumb = {
       <div class="pj-hero-grid mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="pj-copy lg:col-span-7">
           <p class="pj-tags flex flex-wrap items-center gap-2">
-            <span class={`pj-status pj-status-${status}`}>{status === "live" && <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-1.5" aria-hidden="true"></span>}{statusLabel(entry.id, isEn)}</span>
+            <span class={`pj-status pj-status-${status}`}>{status === "live" && <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5" aria-hidden="true"></span>}{statusLabel(entry.id, isEn)}</span>
             <span class="tag"><Icon name={entry.data.icon} class="h-4 w-4" />{d.badge}</span>
           </p>
           <h1 class="pj-title mt-5">{d.title}</h1>

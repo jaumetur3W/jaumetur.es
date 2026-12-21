@@ -339,7 +339,6 @@ const websiteSchema = {
     />
 
     <!-- Fuentes críticas: evita la cascada que retrasa el LCP -->
-    <link rel="preload" href="/fonts/syne-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jakarta-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
 
     {!shouldNoIndex && <script type="application/ld+json" set:html={JSON.stringify(pageSchema)} />}
