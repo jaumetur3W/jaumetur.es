@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "Git y GitHub: control de versiones distribuido, estrategia trunk-based y flujo colaborativo"
-snippet: "Guía completa sobre Git y GitHub: cómo Linus Torvalds lo creó en 2005 para el kernel de Linux, el funcionamiento del modelo de grafos acíclicos dirigidos (DAG), las ramas, las pull requests y GitOps."
+title: "Git y GitHub: control de versiones distribuido"
+snippet: "Qué es un sistema de control de versiones distribuido, cómo funciona Git, en qué se diferencia de uno centralizado y de GitHub. Ramas, pull requests, trunk-based y comandos básicos."
 image: {
     src: "/img/blog/git-github-control-versions-flux-colaboratiu.webp",
     alt: "Flujo de trabajo con Git y GitHub"
@@ -20,6 +20,35 @@ Aunque a menudo se mencionan juntos, **Git** y **GitHub** son dos herramientas d
 
 * **Git:** Es un sistema de control de versiones distribuido (*DVCS - Distributed Version Control System*), rápido, escalable y diseñado para registrar los cambios en archivos informáticos a lo largo del tiempo, lo que permite coordinar el trabajo de varios programadores sobre una misma base de código.
 * **GitHub:** Es una plataforma en la nube (propiedad de Microsoft desde 2018) que aloja repositorios de Git y ofrece herramientas de revisión de código colaborativa (*Pull Requests*), seguimiento de incidencias (*Issues*), integración y despliegue continuos (*GitHub Actions*) y documentación de proyectos.
+
+---
+
+## ¿Qué es un sistema de control de versiones distribuido?
+
+Un **sistema de control de versiones distribuido** (DVCS) es una herramienta que guarda el historial completo de un proyecto en **cada copia de trabajo**, no solo en un servidor central. Cada desarrollador clona el repositorio entero: todos los commits, todas las ramas y todas las versiones anteriores. Puede trabajar sin conexión, crear ramas y consultar el historial en local, y sincronizar con el resto solo cuando quiere (`git push` y `git pull`).
+
+### Control de versiones distribuido vs centralizado
+
+| | Distribuido (Git, Mercurial) | Centralizado (SVN, CVS) |
+| :--- | :--- | :--- |
+| Historial | Completo en cada ordenador | Solo en el servidor central |
+| Sin conexión | Se puede hacer commit, ramificar y ver el historial | Casi nada sin acceso al servidor |
+| Si cae el servidor | Cualquier clon sirve de copia de seguridad | Se depende de las copias del servidor |
+| Ramas | Baratas y rápidas, se crean a diario | Más costosas y menos habituales |
+
+Git es hoy el sistema de control de versiones distribuido más usado, y la base sobre la que GitHub, GitLab y Bitbucket ofrecen revisión de código y despliegue continuo.
+
+---
+
+## ¿Qué versión de Git hay y cómo saber la tuya?
+
+Git se actualiza de forma continua con versiones 2.x. Para saber cuál tienes instalada:
+
+```bash
+git --version
+```
+
+La versión instalada no afecta a tus repositorios: el formato de los repositorios es, en general, compatible entre versiones 2.x, así que un clon hecho con una versión antigua sigue funcionando con una más reciente. Para consultar la última versión estable, mira la página oficial de descargas de Git.
 
 ---
 

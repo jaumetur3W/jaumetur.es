@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "JavaScript moderno: origen, arquitectura del motor V8 y el ecosistema ECMAScript"
-snippet: "Guía enciclopédica y técnica sobre JavaScript: cómo nació en 1995, para qué se utiliza, cómo funcionan el Event Loop y el motor V8, y su evolución hasta el estándar ES2024."
+title: "Última versión de JavaScript: ECMAScript 2026"
+snippet: "Cuál es la última versión de JavaScript (ECMAScript 2026), qué trajeron ES2025 y ES2015, qué es ECMAScript y cómo funciona el motor V8 y el Event Loop."
 image: {
     src: "/img/blog/javascript-guia-completa-ecmascript-modern.webp",
     alt: "JavaScript y arquitectura del motor V8"
@@ -75,11 +75,23 @@ async function loadEngineeringData(endpoint) {
 
 ---
 
-## Evolución y versiones clave
+## Última versión de JavaScript: ECMAScript 2026
 
-* **ES5 (2009):** Introdujo el modo estricto (`'use strict'`), métodos de array como `map()`, `filter()`, `reduce()` y soporte nativo para JSON.
-* **ES6 / ES2015:** La mayor revolución del lenguaje: clases, módulos `import`/`export`, funciones flecha `() => {}`, promesas, desestructuración, plantillas literales y variables con ámbito de bloque (`let`, `const`).
-* **ES2017 - ES2024:** `async`/`await`, operadores `?.` (optional chaining) y `??` (nullish coalescing), métodos inmutables de array (`toSorted()`, `toReversed()`) y soporte avanzado para multithreading ligero con `Web Workers`.
+**JavaScript no tiene «versiones» propias: se estandariza como ECMAScript** (ECMA-262), y desde 2015 se publica una edición nueva cada año, aprobada en junio por Ecma International. La última edición es **ECMAScript 2026 (17.ª edición)**, aprobada en junio de 2026. Se numera así: ES2015 fue la 6.ª edición, por lo que **ECMAScript 16 es ES2025**.
+
+| Edición | Año | Novedades destacadas |
+| :--- | :--- | :--- |
+| ES5 | 2009 | Modo estricto (`'use strict'`), `map()`, `filter()`, `reduce()` y JSON nativo |
+| ES6 / ES2015 (6.ª) | 2015 | Clases, módulos `import`/`export`, funciones flecha, promesas, desestructuración, `let` y `const` |
+| ES2017 - ES2024 | 2017-2024 | `async`/`await`, `?.` (optional chaining), `??` (nullish coalescing), `toSorted()` y `toReversed()` |
+| ES2025 (16.ª) | 2025 | Iterator helpers (`map`, `filter`, `take`, `drop` en iteradores), métodos de `Set` (`union`, `intersection`, `difference`…), `RegExp.escape()`, `Promise.try()`, atributos de importación para módulos JSON y `Float16Array` |
+| ES2026 (17.ª) | 2026 | Ampliaciones de la biblioteca estándar, entre ellas `Math.sumPrecise()`, `Error.isError()`, métodos base64/hex para `Uint8Array` y `Array.fromAsync()` |
+
+Conviene distinguir entre que una función esté en el estándar y que tu navegador o tu versión de Node.js ya la implemente: antes de usarla en producción, consulta su compatibilidad en MDN o en caniuse.com.
+
+### ¿Qué es ECMAScript y qué relación tiene con el motor V8?
+
+**ECMAScript** es la especificación del lenguaje; JavaScript es su implementación más conocida. El **motor V8** (el de Chrome, Node.js y Deno) es el programa que ejecuta JavaScript en la práctica: compila el código a código máquina con técnicas JIT y va incorporando las novedades de cada edición de ECMAScript. Otros motores son SpiderMonkey (Firefox) y JavaScriptCore (Safari).
 
 ---
 

@@ -24,12 +24,14 @@
 | `/about/` | Jaume Tur desarrollador web | desarrollador web Xàtiva, CFGS DAW Xàtiva | Marca / confianza |
 | `/contact/` | pedir presupuesto página web | contacto desarrollador web Valencia | Transaccional |
 | `/blog/` | blog desarrollo web | guías de desarrollo web en español | Informativa (hub) |
-| `/blog/tarjetas-fidelizacion-wallet-negocios-locales/` | tarjeta de fidelización Google Wallet | tarjeta fidelización Apple Wallet, fidelización comercio local | Informativa (GSC: 13 impr.) |
-| `/blog/git-github-control-de-versiones-flujo-colaborativo/` | control de versiones distribuido | qué es Git, trunk-based development | Informativa (GSC: 38 impr.) |
-| `/blog/accesibilidad-web-wcag-aa-guia-practica/` | WCAG AA guía práctica | pautas de accesibilidad web, accesibilidad AA vs AAA | Informativa (GSC: 6 impr.) |
+| `/blog/tarjetas-fidelizacion-wallet-negocios-locales/` | tarjeta de fidelización Apple Wallet y Google Wallet | cómo funciona, comparativa, cuánto cuesta, fidelización comercio local | Informativa (GSC dic-2026: ~87 impr., pos. 84) |
+| `/blog/git-github-control-de-versiones-flujo-colaborativo/` | control de versiones distribuido | qué es un sistema de control de versiones distribuido, distribuido vs centralizado, versión de Git | Informativa (GSC dic-2026: ~55 impr., pos. 50-96) |
+| `/blog/accesibilidad-web-wcag-aa-guia-practica/` | WCAG AA: niveles A, AA y AAA | pautas de accesibilidad web, a11y, certificación | Informativa (GSC dic-2026: ~42 impr., pos. 44-75) |
 | `/blog/guia-seo-local-google-maps-comunidad-valenciana/` | SEO local Comunitat Valenciana | posicionamiento SEO local La Safor/La Costera, Google Maps negocio local | Informativa local |
 | `/blog/por-que-el-menu-en-pdf-mata-ventas-restaurante/` | menú en PDF restaurante | carta digital vs PDF, carta QR | Informativa → servicio |
 | `/blog/por-que-elegir-astro-sobre-wordpress-negocios-locales/` | Astro vs WordPress | web rápida negocio local | Informativa comparativa |
+| `/blog/linux-shell-bash-administracion-sistemas-devops/` | bash y shell en Linux | qué es bash, bash vs shell, #!/bin/bash, comandos bash básicos | Informativa (GSC dic-2026: ~70 impr., pos. 5-50) |
+| `/blog/javascript-guia-completa-ecmascript-moderno/` | última versión de JavaScript (ECMAScript 2026) | ECMAScript 16 (ES2025), versiones de JavaScript, motor V8 | Informativa (GSC dic-2026: ~32 impr., pos. 35) |
 | resto de artículos (Angular, TypeScript, Node, Tailwind, JS, Linux, HTML5, CI/CD, Core Web Vitals, imágenes AVIF/WebP, portfolio) | tema propio de cada artículo | — | Informativa técnica (audiencia desarrolladores) |
 
 ## Cómo se evita la canibalización
@@ -41,3 +43,10 @@
 - Verificar volúmenes reales antes de crear contenido nuevo (Keyword Planner con cuenta de Ads o herramienta de pago).
 - Posible página/artículo de «diseño web para restaurantes/bares en Xàtiva» solo si existen datos reales (casos, fotos, cliente) que lo respalden; no se ha creado para no inventar.
 - Google Business Profile: mantener coherencia de nombre, categoría y teléfono con la web (WhatsApp +34 682 832 409, ya visible en pie y contacto).
+
+## Actualización 21-dic-2026 (nueva exportación de Search Console)
+- Prioridad 1 aplicada: Bash/shell, Git distribuido, última versión de JavaScript, accesibilidad A/AA/AAA y tarjeta de fidelización Wallet (títulos de menos de 60 caracteres, H2 con la pregunta literal y secciones nuevas).
+- Pendiente (prioridad 2): precio diseño web Valencia en `/pricing/`, «Xàtiva/Játiva» en portada y /about, alta en Google Maps en el artículo de SEO local, portales web y backend a medida en el servicio Angular, «pipeline generator» en la herramienta y «generador HTML» en creador-html.
+- Prioridad 3: título de la ficha TranIA, «telemetry dashboard» en la versión EN del panel de telemetría, «desventajas» en el artículo del menú PDF.
+- No optimizar: consultas de pizzerías reales de Xàtiva (la demo Ristorante Borgia es ficticia) y consultas ajenas al negocio.
+- Datos de ECMAScript 2025/2026 contrastados en fuentes secundarias (el uso de Temporal en ES2026 es contradictorio entre ellas, por eso no se cita); verificar con la especificación ECMA-262 antes de ampliar.

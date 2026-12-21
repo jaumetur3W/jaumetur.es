@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "Accesibilidad web (WCAG AA): de la teoría a la implementación real con ejemplos"
-snippet: "Guía práctica de ingeniería para cumplir los criterios WCAG 2.2 de nivel AA y la Directiva Europea de Accesibilidad: gestión del foco, teclado, ARIA, ratios de contraste y pruebas automatizadas."
+title: "Accesibilidad web WCAG AA: niveles A, AA y AAA"
+snippet: "Qué son los niveles A, AA y AAA de las pautas WCAG 2.2 y cómo cumplir el AA con código real: contraste, teclado, foco, ARIA y pruebas automatizadas (a11y)."
 image: {
     src: "/img/blog/accessibilitat-web-wcag-aa-guia-practica.webp",
     alt: "Accesibilidad digital y diseño web inclusivo"
@@ -19,6 +19,28 @@ Durante demasiados años, la accesibilidad web (a menudo denominada **a11y**) se
 Con la entrada en vigor de la **Directiva Europea de Accesibilidad (European Accessibility Act)**, la accesibilidad digital se ha convertido en un requisito legal de obligado cumplimiento para la gran mayoría de servicios digitales, comercios electrónicos y aplicaciones web de la Unión Europea. Pero, más allá de la legislación, la accesibilidad es un deber ético de la ingeniería: el software que construimos debe poder utilizarlo cualquier persona, independientemente de sus capacidades visuales, motoras, auditivas o cognitivas.
 
 En este artículo abordamos cómo implementar los criterios **WCAG 2.2 de nivel AA** con soluciones de código reales y verificadas.
+
+---
+
+## Niveles de accesibilidad WCAG: A, AA y AAA
+
+Las **pautas de accesibilidad web (WCAG)** del W3C se organizan en tres niveles de conformidad. Cada nivel incluye los requisitos del anterior:
+
+| Nivel | Qué garantiza | Cuándo se exige |
+| :--- | :--- | :--- |
+| **A** | Lo mínimo imprescindible: texto alternativo, uso con teclado, sin trampas de foco | Base de cualquier web accesible |
+| **AA** | Barreras importantes resueltas: contraste de color, redimensionado de texto, formularios claros, foco visible | **Es el objetivo estándar**: lo que piden las normas europeas y la mayoría de licitaciones |
+| **AAA** | El nivel más exigente: contraste reforzado (7:1), lenguaje claro, sin límites de tiempo | Rara vez se exige para un sitio completo; se aplica a partes concretas |
+
+En la práctica, **«accesibilidad AA» significa cumplir todos los criterios de nivel A y AA** de la versión vigente, WCAG 2.2. El nivel AAA no se recomienda como requisito para una web entera porque algunos criterios no se pueden cumplir con cualquier tipo de contenido, pero sí conviene adoptar los que sean viables (por ejemplo, un contraste superior al mínimo).
+
+---
+
+## Pautas de accesibilidad web: WCAG 2.2 y normativa
+
+**WCAG 2.2** es la versión actual de las pautas: organiza más de ochenta criterios de éxito bajo los cuatro principios (percibible, operable, comprensible y robusto) que veremos a continuación. En el marco legal europeo, el cumplimiento AA es la referencia habitual a través de la norma UNE-EN 301 549 y de la Directiva Europea de Accesibilidad.
+
+Sobre la «certificación»: no existe un sello oficial único de WCAG. Lo que se hace es una **auditoría de accesibilidad** (manual y con herramientas automáticas) que termina en un informe y, si procede, en una declaración de conformidad con el nivel AA.
 
 ---
 
