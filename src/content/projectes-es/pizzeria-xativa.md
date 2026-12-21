@@ -17,7 +17,7 @@ stack: ["HTML5", "Tailwind CSS CDN", "JavaScript vanilla", "WhatsApp deep links"
 order: 2
 image: {
   src: "/img/foto_pizza.webp",
-  alt: "Pizza de la demo Ristorante Borgia"
+  alt: "Portada de la demo Ristorante Borgia"
 }
 ---
 
