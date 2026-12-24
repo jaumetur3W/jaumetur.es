@@ -295,8 +295,8 @@ export const servicesCopyEs: Record<string, ServiceCopy> = {
   "angular-webapp": {
     name: "Aplicación web SPA con Angular",
     badge: "Aplicaciones reactivas y SaaS",
-    tagline: "Plataforma web avanzada, interactiva y escalable para productos SaaS, portales y gestión operativa.",
-    description: "Aplicaciones web reactivas construidas con estándares actuales de Angular, Signals, componentes standalone y arquitectura modular.",
+    tagline: "Desarrollo de portales web a medida: plataforma interactiva y escalable para productos SaaS y gestión operativa, conectada a tu backend.",
+    description: "Desarrollo de portales web y aplicaciones reactivas con el estándar actual de Angular, Signals, componentes standalone y arquitectura modular,, integradas con tu API REST o plataforma backend.",
     targetAudience: "Empresas tecnológicas, pymes en digitalización y equipos de producto que necesitan paneles, plataformas SaaS o herramientas de gestión.",
     timeline: "De 3 a 6 semanas",
     creationPrice: "Desde 1.950 €",
