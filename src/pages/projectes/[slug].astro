@@ -106,7 +106,7 @@ const breadcrumb = {
 };
 ---
 
-<Layout fresh navTone={navLum < 0.45 ? "dark" : "light"} title={`${shortTitle(d.title)} — ${t.titleSuffix}`} description={d.subtitle} image={cover ?? "/opengraph.jpg"} jsonLd={[schemaData, breadcrumb]}>
+<Layout fresh navTone={navLum < 0.45 ? "dark" : "light"} title={d.seoTitle ?? `${shortTitle(d.title)} — ${t.titleSuffix}`} description={d.subtitle} image={cover ?? "/opengraph.jpg"} jsonLd={[schemaData, breadcrumb]}>
  <div class="pj" data-pj={entry.id} style={`--pj-bg:${brand.bg};--pj-fg:${brand.fg};--pj-accent:${brand.accent};--pj-on:${brand.onAccent};--pj-r:${brand.radius};`}>
   <header class="pj-hero">
     {showcase ? (

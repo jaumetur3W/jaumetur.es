@@ -6,7 +6,7 @@ test.describe("Herramienta de Creación de Archivos HTML (/tools/creador-html)",
   }) => {
     // 1. Spanish route
     await page.goto("/tools/creador-html/");
-    await expect(page.locator("h1")).toContainText("Creador de Archivos HTML5");
+    await expect(page.locator("h1")).toContainText("Generador de HTML online: crea archivos HTML5");
     
     // Check key form controls exist
     const brandInput = page.locator("#cfg-brand");

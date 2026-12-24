@@ -46,7 +46,7 @@
 
 ## Actualización 21-dic-2026 (nueva exportación de Search Console)
 - Prioridad 1 aplicada: Bash/shell, Git distribuido, última versión de JavaScript, accesibilidad A/AA/AAA y tarjeta de fidelización Wallet (títulos de menos de 60 caracteres, H2 con la pregunta literal y secciones nuevas).
-- Pendiente (prioridad 2): precio diseño web Valencia en `/pricing/`, «Xàtiva/Játiva» en portada y /about, alta en Google Maps en el artículo de SEO local, portales web y backend a medida en el servicio Angular, «pipeline generator» en la herramienta y «generador HTML» en creador-html.
-- Prioridad 3: título de la ficha TranIA, «telemetry dashboard» en la versión EN del panel de telemetría, «desventajas» en el artículo del menú PDF.
+- Prioridad 2 aplicada (sin commit aún): `/pricing/` con H1/descripción de precio y FAQ con JSON-LD; portada con título «Diseño web en Xàtiva y Valencia», FAQ de precio y de Xàtiva/Játiva; alta en Google Maps y SEO local para restaurantes en el artículo de SEO local; «portales web» en el servicio Angular; «pipeline generator» y «generador de HTML» en las herramientas.
+- Prioridad 3 aplicada (sin commit aún): campo opcional `seoTitle` en las fichas de proyecto (TranIA y panel de telemetría, ES y EN) y «desventajas del menú en PDF» en título y H2 del artículo.
 - No optimizar: consultas de pizzerías reales de Xàtiva (la demo Ristorante Borgia es ficticia) y consultas ajenas al negocio.
 - Datos de ECMAScript 2025/2026 contrastados en fuentes secundarias (el uso de Temporal en ES2026 es contradictorio entre ellas, por eso no se cita); verificar con la especificación ECMA-262 antes de ampliar.

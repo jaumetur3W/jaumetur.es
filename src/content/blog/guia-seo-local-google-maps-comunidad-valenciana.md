@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "Guía práctica de SEO local en la Comunitat Valenciana: dominar Google Maps más allá de la ficha básica"
-snippet: "Consistencia NAP, marcado semántico Schema.org geolocalizado y tácticas para conseguir reseñas reales y escalar hasta el Top 3 del Local Pack de Google."
+title: "SEO local en Valencia: alta en Google Maps y ficha"
+snippet: "Cómo dar de alta tu negocio en Google Maps en Valencia, mejorar el SEO local de tu restaurante y subir en el Local Pack: NAP, Schema.org, velocidad y reseñas."
 image: {
     src: "/img/blog/guia-seo-local-google-maps-valencia.webp",
     alt: "Estrategias de posicionamiento SEO local y Google Maps para las comarcas valencianas"
@@ -17,6 +17,21 @@ canonicalUrl: "https://jaumetur.es/blog/guia-seo-local-google-maps-comunidad-val
 Aparecer en el paquete de tres resultados destacados de Google Maps (*Local 3-Pack*) suele ser el factor más decisivo para la facturación de un negocio físico. Cuando un usuario busca *«dónde cenar en Xàtiva»*, *«taller mecánico en Alzira»* o *«diseño web en Valencia»*, el algoritmo de Google evalúa la coherencia digital y la calidad técnica del negocio antes de recomendarlo.
 
 A continuación, repasamos los factores técnicos y estratégicos clave para consolidar la visibilidad orgánica local en municipios de la Comunitat Valenciana.
+
+---
+
+## Cómo dar de alta tu negocio en Google Maps en Valencia (paso a paso)
+
+El alta en Google Maps es gratuita y se hace creando tu **ficha de empresa en Google Business Profile**. Es la base del SEO local en Valencia, en La Costera, La Safor o en cualquier otra comarca:
+
+1. **Busca tu negocio** en Google Maps. Si ya existe, reclámalo; si no, pulsa «Añadir tu empresa» desde Google Business Profile.
+2. **Rellena los datos principales:** nombre comercial real, categoría principal, dirección (o zona de servicio si vas a domicilio), teléfono y web.
+3. **Verifica la ficha.** Google ofrece según el caso llamada, SMS, correo, vídeo o postal. Hasta que no se verifica, la ficha no aparece con normalidad.
+4. **Completa el perfil:** horarios (también festivos), servicios o productos, atributos, descripción y fotos reales del local.
+5. **Enlaza tu web** y, si eres un restaurante, tu carta digital.
+6. **Pide reseñas** y respóndelas (lo vemos en el punto 4).
+
+Después, trabaja la coherencia de los datos y la web, que es lo que separa una ficha correcta de una que posiciona.
 
 ---
 
@@ -77,6 +92,20 @@ La inmensa mayoría de búsquedas locales se realizan desde dispositivos móvile
 - **Diseño web optimizado:** Páginas ligeras compiladas con tecnología estática moderna (como Astro) que entreguen el primer contenido visible (FCP) en menos de 1 segundo.
 - **Acceso directo a la acción:** Teléfono enlazado con `tel:`, ubicación con enlace directo a Google Maps y carta o catálogo accesible sin necesidad de descargar pesados archivos PDF.
 - Si gestionas hostelería o comercio local, te recomendamos revisar nuestro análisis sobre [por qué el menú en PDF reduce ventas frente a una carta web interactiva](/blog/por-que-el-menu-en-pdf-mata-ventas-restaurante/) o consultar nuestro [pack de digitalización local](/pricing/digitalitzacio-local/).
+
+---
+
+## SEO local para restaurantes en Valencia: qué cambia
+
+Los restaurantes compiten en uno de los sectores con más búsquedas locales («restaurante cerca de mí», «dónde cenar en Xàtiva»), así que además de lo anterior conviene cuidar:
+
+- **La carta, en la web y enlazada desde la ficha.** Una carta en HTML se indexa y se lee bien en el móvil; un PDF no. Mira [por qué el menú en PDF reduce ventas](/blog/por-que-el-menu-en-pdf-mata-ventas-restaurante/).
+- **Datos estructurados `Restaurant`** con tipo de cocina (`servesCuisine`), horarios y enlace a la carta (`hasMenu`).
+- **Fotos reales** de platos y del local, actualizadas con frecuencia.
+- **Horarios exactos**, incluidos festivos y vacaciones: un horario erróneo genera reseñas negativas.
+- **Reseñas con detalle:** pide que mencionen el plato o el servicio, sin forzar palabras clave.
+
+El [pack de digitalización local](/pricing/digitalitzacio-local/) incluye la carta web y la optimización de la ficha para bares, pizzerías y restaurantes.
 
 ---
 
