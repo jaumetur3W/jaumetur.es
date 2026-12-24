@@ -10,7 +10,7 @@ import ProjectActions from "@/components/project-actions.astro";
 import ProjectMark from "@/components/project-mark.astro";
 import { getBrand } from "@/data/project-brand";
 import { getDeco } from "@/data/project-deco";
-import { getStatus, statusLabel, statusNote } from "@/data/project-status";
+import { getStatus, statusLabel } from "@/data/project-status";
 import { localeFromPath, localizePath } from "@/i18n";
 
 export async function getStaticPaths() {
@@ -130,12 +130,12 @@ const breadcrumb = {
       <div class="pj-hero-grid mt-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
         <div class="pj-copy lg:col-span-7">
           <p class="pj-tags flex flex-wrap items-center gap-2">
-            <span class={`pj-status pj-status-${status}`}>{status === "live" && <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 mr-1.5" aria-hidden="true"></span>}{statusLabel(entry.id, isEn)}</span>
+            <span class={`pj-status pj-status-${status}`}>{statusLabel(entry.id, isEn)}</span>
             <span class="tag"><Icon name={entry.data.icon} class="h-4 w-4" />{d.badge}</span>
           </p>
           <h1 class="pj-title mt-5">{d.title}</h1>
           <p class="pj-lede mt-5">{d.subtitle}</p>
-          <ProjectActions {...actions} />
+          <div class="pj-actions"><ProjectActions {...actions} /></div>
         </div>
         <div class="pj-art lg:col-span-5">
           <div class="pj-folder">
@@ -143,7 +143,6 @@ const breadcrumb = {
             <div class="pj-folder-body">
               <ProjectMark id={entry.id} name={shortTitle(d.title)} eager />
             </div>
-            <span class="note pj-folder-note" aria-hidden="true">{statusNote(entry.id, isEn)}</span>
           </div>
         </div>
       </div>
@@ -221,11 +220,11 @@ const breadcrumb = {
   .pj-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.15rem 0.6rem; font-size: 0.9rem; }
   .pj-crumbs a { display: inline-flex; min-height: 2.75rem; align-items: center; color: inherit; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; }
   .pj-crumbs a:hover { text-decoration-color: currentColor; }
-  .pj-crumbs [aria-current] { font-family: var(--font-hand); font-weight: 700; font-size: 1.35rem; }
+  .pj-crumbs [aria-current] { font-weight: 700; font-size: 0.9rem; }
 
   .pj-status { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.18rem 0.7rem 0.18rem 0.55rem; border-radius: 999px; border: 1px solid var(--pj-fg); font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; line-height: 1.3; color: var(--pj-fg); }
   .pj-status::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--pj-accent); }
-  .pj-status-done::before { background: #2da44e; }
+  .pj-status-live::before, .pj-status-done::before { background: #2da44e; }
   .pj-status-demo { border-style: dashed; }
   .pj-title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 4.2vw, 3.3rem); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
   .pj-lede { max-width: 38rem; font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.6; }
@@ -233,7 +232,7 @@ const breadcrumb = {
   .pj-hero { background: var(--pj-bg); color: var(--pj-fg); }
   .pj-deco-wrap { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .pj-deco { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .pj-lede { color: color-mix(in srgb, var(--pj-fg) 90%, transparent); }
+  .pj-lede { color: color-mix(in srgb, var(--pj-fg) 82%, transparent); }
   .pj-hero a:not(.btn) { color: inherit; }
   .pj-stat .label { color: var(--pj-on); opacity: 0.8; }
   .pj-title, .pj-pager-title, .pj-stat-value { font-family: var(--pj-ff); }
@@ -249,7 +248,11 @@ const breadcrumb = {
   .pj-folder-body { overflow: hidden; background: var(--paper); border: 1px solid var(--ink); border-radius: 0 var(--pj-r) var(--pj-r) var(--pj-r); border-color: var(--pj-fg); box-shadow: 6px 6px 0 var(--pj-accent); }
   
   .pj-folder-note { position: absolute; right: 0.5rem; bottom: -2rem; font-size: 1.4rem; color: color-mix(in srgb, var(--pj-accent) 55%, var(--pj-fg)); }
-  .pj-crumbs [aria-current] { color: color-mix(in srgb, var(--pj-accent) 55%, var(--pj-fg)); }
+  .pj-crumbs [aria-current] { color: var(--pj-fg); }
+  .pj-crumbs { color: color-mix(in srgb, var(--pj-fg) 70%, transparent); padding-bottom: 0.75rem; border-bottom: 1px solid color-mix(in srgb, var(--pj-fg) 18%, transparent); }
+  .pj-tags { margin-bottom: 0.25rem; }
+  .pj-actions > div { margin-top: 0; }
+  .pj-actions { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--pj-fg) 18%, transparent); }
 
   /* Código en dos repositorios: desplegable frontend / backend */
   .pj-code { position: relative; }
@@ -319,6 +322,7 @@ const breadcrumb = {
   .pj[data-pj='pizzeria-xativa'] .pj-copy, .pj[data-pj='pizzeria-xativa'] .pj-art { grid-column: 1 / -1; }
   .pj[data-pj='pizzeria-xativa'] .pj-art { order: -1; }
   .pj[data-pj='pizzeria-xativa'] .pj-copy > p, .pj[data-pj='pizzeria-xativa'] .pj-copy > div { justify-content: center; margin-inline: auto; }
+  .pj[data-pj='pizzeria-xativa'] .pj-actions > div, .pj[data-pj='worksy'] .pj-actions > div { justify-content: center; }
   .pj[data-pj='pizzeria-xativa'] .pj-crumbs { justify-content: center; font-family: var(--pz-sans); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; }
   .pj[data-pj='pizzeria-xativa'] .pj-crumbs [aria-current] { color: var(--pz-gold-soft); }
   .pj[data-pj='pizzeria-xativa'] .pj-folder { transform: none; width: 9.5rem; margin-inline: auto; padding-top: 0; }
