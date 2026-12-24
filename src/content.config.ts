@@ -27,6 +27,8 @@ const projectSchema = z.object({
     draft: z.boolean().default(false),
     title: z.string(),
     subtitle: z.string(),
+    /** Título SEO opcional (sin marca); si falta, se usa el título corto + sufijo de caso de estudio. */
+    seoTitle: z.string().optional(),
     tagline: z.string(),
     icon: z.string(),
     color: z.string().default("indigo"),

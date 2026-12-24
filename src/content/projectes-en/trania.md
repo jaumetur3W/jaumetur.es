@@ -2,6 +2,7 @@
 draft: false
 title: "TranIA — Sports Management & Performance Platform"
 subtitle: "SaaS ecosystem for gyms, sports centres and trainers: business management (TranIA Manager) and deterministic sports intelligence engines with reasoned explanations (TranIA Intelligence)."
+seoTitle: "TranIA: gym management software (SaaS)"
 tagline: "Total centralization for the sports sector: facility administration, members, classes, billing and adaptive training planning, with no black box."
 icon: "bx:dumbbell"
 color: "emerald"

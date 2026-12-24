@@ -2,6 +2,7 @@
 draft: false
 title: "Telemetry Dashboard — 60 FPS Web Performance"
 subtitle: "Real-time interactive dashboard monitoring web performance metrics, system concurrency, and Core Web Vitals."
+seoTitle: "Telemetry dashboard at 60 FPS: case study"
 tagline: "High-frequency UI engineering: guaranteed 60 FPS rendering via requestAnimationFrame and isolated CSS containment layers."
 icon: "bx:line-chart"
 color: "emerald"
