@@ -12,17 +12,19 @@ const { liveUrl, githubUrl, githubBackUrl, liveLabel, codeLabel, isEn } = Astro.
 const newTab = isEn ? "opens in a new tab" : "se abre en pestaña nueva";
 ---
 
-<div class="mt-8 flex flex-wrap gap-3">
-  {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="btn pj-cta-main">{liveLabel} <span aria-hidden="true">↗</span><span class="sr-only"> ({newTab})</span></a>}
-  {githubUrl && !githubBackUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="btn pj-cta-alt">{codeLabel} <span aria-hidden="true">↗</span><span class="sr-only"> ({newTab})</span></a>}
-  {githubUrl && githubBackUrl && (
-    <details class="pj-code">
-      <summary class="btn pj-cta-alt">{codeLabel} <span class="pj-code-caret" aria-hidden="true">▾</span></summary>
-      <ul class="pj-code-list">
-        {[{ href: githubUrl, label: "Frontend" }, { href: githubBackUrl, label: "Backend" }].map((r) => (
-          <li><a href={r.href} target="_blank" rel="noopener noreferrer">{r.label} <span aria-hidden="true">↗</span><span class="sr-only"> ({newTab})</span></a></li>
-        ))}
-      </ul>
-    </details>
-  )}
-</div>
+{(liveUrl || githubUrl) && (
+  <div class="mt-8 flex flex-wrap gap-3">
+    {liveUrl && <a href={liveUrl} target="_blank" rel="noopener noreferrer" class="btn pj-cta-main">{liveLabel} <span aria-hidden="true">↗</span><span class="sr-only"> ({newTab})</span></a>}
+    {githubUrl && !githubBackUrl && <a href={githubUrl} target="_blank" rel="noopener noreferrer" class="btn pj-cta-alt">{codeLabel} <span aria-hidden="true">↗</span><span class="sr-only"> ({newTab})</span></a>}
+    {githubUrl && githubBackUrl && (
+      <details class="pj-code">
+        <summary class="btn pj-cta-alt">{codeLabel} <span class="pj-code-caret" aria-hidden="true">▾</span></summary>
+        <ul class="pj-code-list">
+          {[{ href: githubUrl, label: "Frontend" }, { href: githubBackUrl, label: "Backend" }].map((r) => (
+            <li><a href={r.href} target="_blank" rel="noopener noreferrer">{r.label} <span aria-hidden="true">↗</span><span class="sr-only"> ({newTab})</span></a></li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </div>
+)}
