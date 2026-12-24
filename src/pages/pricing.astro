@@ -45,9 +45,9 @@ const t = isEn
     }
   : {
       title: "Servicios y precios de diseño web en Valencia | Jaume Tur",
-      desc: "Precios transparentes de páginas web, cartas digitales, landing pages, apps web, optimización y CI/CD. Desde 290 €. Desde Xàtiva para Valencia y en remoto.",
+      desc: "Precio de diseño web en Valencia: páginas web, cartas digitales, landing pages y apps desde 290 € más mantenimiento. Alcance claro, desde Xàtiva.",
       eyebrow: "Servicios y precios",
-      h1: "Precios de diseño web y desarrollo a medida, con alcance claro.",
+      h1: "Precios de diseño web en Valencia y desarrollo a medida, con alcance claro.",
       lead: "Cada plan tiene un precio de creación de partida y una cuota mensual de mantenimiento (permanencia mínima de un año). Ves lo que incluye antes de pedir nada.",
       from: "Desde",
       deliver: "Entrega",
@@ -67,6 +67,28 @@ const t = isEn
       ctaText: "Cuéntame tu negocio y te recomiendo lo que tenga sentido, aunque sea el plan más pequeño.",
       cta: "Pedir presupuesto",
     };
+
+const priceList = services.map((s) => `${s.name}: ${isEn ? "from" : "desde"} ${euro(s.creationPriceNumber)} + ${monthly(s.monthlyFeeNumber)}`).join("; ");
+const fees = services.map((s) => s.monthlyFeeNumber);
+const faqTitle = isEn ? "Frequently asked questions about web design prices" : "Preguntas frecuentes sobre el precio de una página web";
+const faqs = isEn
+  ? [
+      { q: "How much does a website cost in Valencia?", a: `It depends on the type of project. ${priceList}. The creation price is paid once; the monthly fee covers maintenance.` },
+      { q: "What does the creation price include?", a: "Analysis, design, development, quality review and delivery of the code and documentation. The final scope is agreed with you in writing before starting." },
+      { q: "How much does website maintenance cost per month?", a: `Between ${monthly(Math.min(...fees))} and ${monthly(Math.max(...fees))}, depending on the plan. It covers technical upkeep, incident follow-up, updates and advice.` },
+      { q: "Is there a minimum commitment?", a: "Yes, one year for the monthly maintenance fee, as stated in each offer." },
+    ]
+  : [
+      { q: "¿Cuánto cuesta una página web en Valencia?", a: `Depende del tipo de proyecto. ${priceList}. El precio de creación se paga una vez y la cuota mensual cubre el mantenimiento.` },
+      { q: "¿Qué incluye el precio de creación de una web?", a: "El análisis, el diseño, el desarrollo, la revisión de calidad y la entrega del código y la documentación. El alcance final se acuerda contigo por escrito antes de empezar." },
+      { q: "¿Cuánto cuesta el mantenimiento de una web al mes?", a: `Entre ${monthly(Math.min(...fees))} y ${monthly(Math.max(...fees))}, según el plan. Incluye mantenimiento técnico, seguimiento de incidencias, actualizaciones y asesoramiento.` },
+      { q: "¿Hay permanencia mínima?", a: "Sí, de un año para la cuota mensual de mantenimiento, como se indica en cada oferta." },
+    ];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqs.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } })),
+};
 
 const itemList = {
   "@context": "https://schema.org",
@@ -89,7 +111,7 @@ const breadcrumb = {
 };
 ---
 
-<Layout fresh title={t.title} description={t.desc} jsonLd={[itemList, breadcrumb]}>
+<Layout fresh title={t.title} description={t.desc} jsonLd={[itemList, breadcrumb, faqSchema]}>
   <PageHeader title={t.h1} lede={t.lead} />
 
   <!-- Tabla de tarifas: todo el precio de un vistazo -->
@@ -177,6 +199,26 @@ const breadcrumb = {
           <li class="glass p-5"><p class="max-w-sm text-[0.95rem]">{n}</p></li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-precios-title">
+    <div class="wrap grid gap-8 lg:grid-cols-12">
+      <h2 id="faq-precios-title" class="h-section lg:col-span-4">{faqTitle}</h2>
+      <div class="lg:col-span-8">
+        {faqs.map((f) => (
+          <details class="group border-t-[1.5px] border-ink/30 last:border-b-[1.5px] last:border-ink/30">
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-3.5 font-display text-[1rem] sm:text-[1.1rem] leading-tight hover:text-brand [&::-webkit-details-marker]:hidden">
+              <span>{f.q}</span>
+              <span class="relative h-4 w-4 shrink-0" aria-hidden="true">
+                <span class="absolute left-0 top-1/2 h-[3px] w-4 -translate-y-1/2 bg-current"></span>
+                <span class="absolute left-1/2 top-0 h-4 w-[3px] -translate-x-1/2 bg-current transition-transform duration-200 group-open:scale-y-0"></span>
+              </span>
+            </summary>
+            <p class="max-w-2xl pb-4 pr-4 sm:pr-10 text-sm leading-relaxed text-ink/80">{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 

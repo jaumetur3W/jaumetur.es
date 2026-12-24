@@ -1,7 +1,7 @@
 ---
 draft: false
-title: "Por qué el menú en PDF está matando las ventas de tu restaurante (y cómo solucionarlo)"
-snippet: "Análisis de la experiencia de usuario móvil en hostelería: la fricción del zoom, la falta de filtros de alérgenos y la pérdida de pedidos por culpa de documentos pesados."
+title: "Desventajas del menú en PDF en un restaurante"
+snippet: "Las desventajas del menú en PDF en un restaurante: carga lenta, zoom en el móvil, sin filtro de alérgenos y mala indexación en Google, y cómo solucionarlo con una carta web."
 image: {
     src: "/img/blog/menu-pdf-vs-menu-web-interactiu.webp",
     alt: "Comparativa entre un menú en PDF pesado y un menú web interactivo para móviles"
@@ -20,7 +20,7 @@ El usuario se sienta a la mesa, escanea el código y empieza una experiencia fru
 
 ---
 
-## 1. Los tres graves problemas del formato PDF
+## 1. Desventajas del menú en PDF: los tres graves problemas
 
 1. **Consumo de datos y tiempo de carga:** Un PDF diseñado para imprenta suele pesar entre 8 MB y 20 MB. Con la cobertura móvil saturada durante el fin de semana, puede tardar hasta medio minuto en abrirse.
 2. **La tortura del zoom en el móvil:** El cliente se ve obligado a pellizcar la pantalla continuamente con los dedos y a desplazarse en horizontal y vertical para encontrar el precio de una bebida o los ingredientes de un plato.

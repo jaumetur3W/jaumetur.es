@@ -108,7 +108,7 @@ const breadcrumb = {
 };
 ---
 
-<Layout fresh navTone={heroTheme} title={`${shortTitle(d.title)} — ${t.titleSuffix}`} description={d.subtitle} image={cover ?? "/opengraph.jpg"} jsonLd={[schemaData, breadcrumb]}>
+<Layout fresh navTone={heroTheme} title={d.seoTitle ?? `${shortTitle(d.title)} — ${t.titleSuffix}`} description={d.subtitle} image={cover ?? "/opengraph.jpg"} jsonLd={[schemaData, breadcrumb]}>
  <div class="pj" data-pj={entry.id} data-theme={heroTheme} style={`--pj-bg:${brand.bg};--pj-fg:${brand.fg};--pj-accent:${brand.accent};--pj-on:${brand.onAccent};--pj-r:${brand.radius};`}>
   <header class="pj-hero">
     <div class="pj-crumbs-bar">

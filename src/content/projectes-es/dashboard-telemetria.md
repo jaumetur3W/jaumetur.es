@@ -2,6 +2,7 @@
 draft: false
 title: "Panel de Telemetría — Rendimiento web a 60 FPS"
 subtitle: "Panel analítico interactivo para monitorizar métricas de rendimiento web, concurrencia y Core Web Vitals en tiempo real."
+seoTitle: "Panel de telemetría (dashboard) a 60 FPS"
 tagline: "Ingeniería de interfaces de alta frecuencia: renderizado a 60 FPS garantizado mediante requestAnimationFrame y aislamiento de capas CSS."
 icon: "bx:line-chart"
 color: "emerald"
