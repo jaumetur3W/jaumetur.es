@@ -846,8 +846,13 @@ h1, h2, h3, h4 {
 
 /* Bandas */
 .band-paper { background: var(--paper); color: var(--ink); }
-/* Banda alterna: azul cobalto muy claro, para que se distinga del crema (el blanco casi no se notaba) */
-.band-white { background: #EEF0FF; color: var(--ink); border-block: 1px solid rgba(2, 19, 247, 0.14); }
+.band-white { background: var(--paper); color: var(--ink); }
+/* Secciones de la home: mismo fondo, separadas por una regla negra y un número en azul eléctrico */
+main { counter-reset: sec; }
+.sec { counter-increment: sec; }
+.sec > .wrap { border-top: 2px solid var(--ink); padding-top: clamp(1.75rem, 4.5vw, 3rem); }
+.sec.section { padding-top: clamp(2.5rem, 6vw, 5rem); }
+.sec .h-section::before { content: counter(sec, decimal-leading-zero); display: block; width: fit-content; margin-bottom: 0.85rem; padding: 0.1rem 0.5rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; line-height: 1.5; color: var(--ink); background: var(--brand-soft); }
 .band-ink, .band-lime, .band-clay { background: var(--slate); color: #FFFFFF; --text-muted: #C4C4BC; --text-faint: #A3A39B; }
 .band-ink .lede, .band-ink .muted, .band-lime .lede, .band-clay .lede { color: #C4C4BC; }
 .band-ink .label, .band-ink .faint { color: #A3A39B; }
