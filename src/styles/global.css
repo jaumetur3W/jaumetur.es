@@ -846,7 +846,8 @@ h1, h2, h3, h4 {
 
 /* Bandas */
 .band-paper { background: var(--paper); color: var(--ink); }
-.band-white { background: #FFFFFF; color: var(--ink); border-block: 1px solid var(--line); }
+/* Banda alterna: azul cobalto muy claro, para que se distinga del crema (el blanco casi no se notaba) */
+.band-white { background: #EEF0FF; color: var(--ink); border-block: 1px solid rgba(2, 19, 247, 0.14); }
 .band-ink, .band-lime, .band-clay { background: var(--slate); color: #FFFFFF; --text-muted: #C4C4BC; --text-faint: #A3A39B; }
 .band-ink .lede, .band-ink .muted, .band-lime .lede, .band-clay .lede { color: #C4C4BC; }
 .band-ink .label, .band-ink .faint { color: #A3A39B; }

@@ -15,8 +15,7 @@ const lang = isEn ? "en" : "es";
 const [stem, ai] = name.endsWith("IA") ? [name.slice(0, -2), "IA"] : [name, ""];
 ---
 
-<div class="wrap relative z-[1]">
-  <slot name="crumbs" />
+<div class="wrap av-wrap relative z-[1]">
   <div class="av-grid">
     <div class="av-copy">
       <p class="av-status"><span class="av-dot" aria-hidden="true"></span>{status}</p>
@@ -24,8 +23,8 @@ const [stem, ai] = name.endsWith("IA") ? [name.slice(0, -2), "IA"] : [name, ""];
         <span class="av-name">{stem}{ai && <span class="av-name-ai">{ai}</span>}</span><span class="sr-only"> — </span>
         <span class="av-claim">{rest.join(" — ")}</span>
       </h1>
-      <p class="pj-lede mt-5">{subtitle}</p>
-      <slot />
+      <p class="pj-lede mt-4">{subtitle}</p>
+      <div class="av-actions"><slot /></div>
       <dl class="av-facts">
         {data.facts.map((f) => (
           <div><dt>{f[lang][0]}</dt><dd>{f[lang][1]}</dd></div>
@@ -46,20 +45,31 @@ const [stem, ai] = name.endsWith("IA") ? [name.slice(0, -2), "IA"] : [name, ""];
 
 <style is:global>
   .pj .pj-hero:has(.av-grid) { padding-bottom: 0; }
-  .av-grid { display: grid; gap: 3rem; margin-top: 1.5rem; }
-  .av-copy { min-width: 0; padding-bottom: 0.5rem; }
-  .av-status { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-  .av-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.2); }
+  .av-wrap { padding-top: clamp(1.5rem, 3.2vw, 2.5rem); }
+  .av-grid { display: grid; gap: 2rem; }
+  .av-copy { min-width: 0; }
+  .av-status { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.28rem 0.75rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.22); font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+  .av-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22); }
   .av-title { margin-top: 1rem; }
   .av-name-ai { color: var(--pj-accent); }
-  .av-name { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(5rem, 24vw, 9.5rem); line-height: 0.85; letter-spacing: -0.055em; }
-  .av-claim { display: block; max-width: 22ch; margin-top: 1.1rem; font-size: clamp(1.35rem, 2.6vw, 2.1rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
-  .av-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1rem 1.5rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-  .av-facts dt { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); }
-  .av-facts dd { margin: 0.25rem 0 0; font-weight: 700; line-height: 1.3; }
+  .av-name { display: block; font-family: var(--font-display); font-weight: 800; font-size: clamp(3.35rem, 16vw, 8.75rem); line-height: 0.88; letter-spacing: -0.055em; }
+  .av-claim { display: block; max-width: 24ch; margin-top: 0.85rem; font-size: clamp(1.18rem, 2.4vw, 1.95rem); font-weight: 700; line-height: 1.18; letter-spacing: -0.025em; text-wrap: balance; }
+  .av-actions:has(a, details) { margin-top: 1.35rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, 0.22); }
+  .av-actions > div { margin-top: 0; }
+  .av-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.9rem 1.25rem; margin-top: 1.5rem; padding: 1rem 1.15rem; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0.75rem; }
+  @media (max-width: 639px) {
+    .av-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 1rem; }
+    .av-facts > div:last-child:nth-child(odd) { grid-column: 1 / -1; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+  }
+  .av-facts dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.72); }
+  .av-facts dd { margin: 0.2rem 0 0; font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
 
   /* Escenario: los móviles se apoyan en el borde inferior y quedan cortados por la franja de dato */
-  .av-stage { position: relative; height: clamp(24rem, 112vw, 34rem); width: 100%; max-width: 32rem; margin-inline: auto; overflow: hidden; }
+  .av-stage { position: relative; height: clamp(21rem, 96vw, 31rem); width: 100%; max-width: 32rem; margin-inline: auto; overflow: hidden; }
+  @media (max-width: 1023px) {
+    .av-stage { border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 1.25rem; }
+    .av-shape { top: 3.5rem; }
+  }
   .av-shape { position: absolute; left: 4%; right: 4%; top: 2.5rem; bottom: 0; background: var(--pj-accent); }
   .av-shape-arch { border-radius: 999px 999px 0 0; }
   .av-shape-slant { clip-path: polygon(0 24%, 100% 0, 100% 100%, 0 100%); }
@@ -70,8 +80,8 @@ const [stem, ai] = name.endsWith("IA") ? [name.slice(0, -2), "IA"] : [name, ""];
 
   @media (min-width: 1024px) {
     .av-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; gap: 3.5rem; }
-    .av-copy { align-self: center; padding-bottom: 4rem; }
-    .av-stage { height: auto; min-height: 36rem; }
+    .av-copy { align-self: center; padding-bottom: 3.5rem; }
+    .av-stage { height: auto; min-height: 35rem; }
   }
 
   @media (prefers-reduced-motion: no-preference) {

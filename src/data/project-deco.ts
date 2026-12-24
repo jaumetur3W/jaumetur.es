@@ -11,20 +11,37 @@ const wrap = (inner: string, extra = "") =>
   `<svg class="pj-deco" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false" ${extra}>${inner}</svg>`;
 
 export const projectDeco: Record<string, string> = {
-  // Ristorante Borgia: arcos concéntricos de trazo fino (el arco de su logotipo) y filete dorado
+  // Ristorante Borgia: arcos concéntricos de trazo fino (el arco de su logotipo)
   "pizzeria-xativa": wrap(`
     <g fill="none" style="stroke:${A}" stroke-linecap="round">
-      <path d="M1000 640 V330 a230 230 0 0 1 460 0 V640" stroke-width="1.6" opacity="0.5"/>
-      <path d="M1050 640 V332 a180 180 0 0 1 360 0 V640" stroke-width="1" opacity="0.4"/>
-      <path d="M1100 640 V334 a130 130 0 0 1 260 0 V640" stroke-width="1" opacity="0.3"/>
-      <path d="M0 626 H1440" stroke-width="1" opacity="0.55"/>
+      <path d="M1000 640 V330 a230 230 0 0 1 460 0 V640" stroke-width="1.5" opacity="0.34"/>
+      <path d="M1050 640 V332 a180 180 0 0 1 360 0 V640" stroke-width="1" opacity="0.24"/>
+      <path d="M1100 640 V334 a130 130 0 0 1 260 0 V640" stroke-width="1" opacity="0.18"/>
     </g>`),
 
-  // Cartel callejero: una tira diagonal y una mancha
+  // Cartel callejero: una tira diagonal despejada por debajo de los botones y una mancha
   "burger-xativa": wrap(`
-    <polygon points="0,560 1440,440 1440,520 0,640" style="fill:${A}"/>
-    <polygon points="0,628 1440,540 1440,552 0,640" style="fill:${F}" opacity="0.9"/>
-    <circle cx="1180" cy="120" r="70" style="fill:${A}" opacity="0.9"/>`),
+    <polygon points="0,602 1440,510 1440,572 0,640" style="fill:${A}"/>
+    <polygon points="0,633 1440,582 1440,590 0,640" style="fill:${F}" opacity="0.85"/>
+    <circle cx="1230" cy="135" r="64" style="fill:${A}" opacity="0.88"/>`),
+
+  // TRIVOX: red hexagonal de triángulos suaves detrás de la tarjeta de juego
+  trivox: wrap(`
+    <g fill="none" stroke-width="1.5" stroke-linejoin="round" opacity="0.22" style="stroke:${A}">
+      <polygon points="1040,180 1180,100 1320,180 1320,340 1180,420 1040,340"/>
+      <path d="M1040,180 L1320,340 M1320,180 L1040,340 M1180,100 L1180,420"/>
+      <polygon points="900,260 1040,180 1040,340"/>
+      <polygon points="1320,180 1460,260 1320,340"/>
+    </g>
+    <g opacity="0.45">
+      <circle cx="1180" cy="100" r="8" fill="#f9a8c9"/>
+      <circle cx="1040" cy="180" r="8" fill="#a5d8f3"/>
+      <circle cx="1320" cy="180" r="8" style="fill:${A}"/>
+      <circle cx="1180" cy="260" r="9" style="fill:${A}"/>
+      <circle cx="1040" cy="340" r="8" fill="#f9a8c9"/>
+      <circle cx="1320" cy="340" r="8" fill="#a5d8f3"/>
+      <circle cx="1180" cy="420" r="8" fill="#f9a8c9"/>
+    </g>`),
 
   // SaaS limpio: manchas de luz suaves, sin trazos
   worksy: wrap(`
