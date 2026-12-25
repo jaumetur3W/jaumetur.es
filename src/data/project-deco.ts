@@ -19,12 +19,6 @@ export const projectDeco: Record<string, string> = {
       <path d="M1100 640 V334 a130 130 0 0 1 260 0 V640" stroke-width="1" opacity="0.18"/>
     </g>`),
 
-  // Cartel callejero: una tira diagonal despejada por debajo de los botones y una mancha
-  "burger-xativa": wrap(`
-    <polygon points="0,602 1440,510 1440,572 0,640" style="fill:${A}"/>
-    <polygon points="0,633 1440,582 1440,590 0,640" style="fill:${F}" opacity="0.85"/>
-    <circle cx="1230" cy="135" r="64" style="fill:${A}" opacity="0.88"/>`),
-
   // TRIVOX: red hexagonal de triángulos suaves detrás de la tarjeta de juego
   trivox: wrap(`
     <g fill="none" stroke-width="1.5" stroke-linejoin="round" opacity="0.22" style="stroke:${A}">

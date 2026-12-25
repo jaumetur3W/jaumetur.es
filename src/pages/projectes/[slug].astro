@@ -42,7 +42,6 @@ const projectImages: Record<string, string> = {
   trania: "/img/preview-trania.webp",
   worksy: "/img/preview-worksy.webp",
   "pizzeria-xativa": "/img/preview-pizzeria.webp",
-  "burger-xativa": "/img/foto_burger.webp",
   trivox: "/img/preview-trivox.webp",
   "dashboard-telemetria": "/img/preview-dashboard.webp",
   "pipeline-cicd": "/img/preview-pipeline.webp",
@@ -59,7 +58,7 @@ const status = getStatus(entry.id);
 const shortTitle = (x: string) => x.split(" — ")[0];
 
 const serviceFor =
-  entry.id === "pizzeria-xativa" || entry.id === "burger-xativa"
+  entry.id === "pizzeria-xativa"
     ? "/pricing/digitalitzacio-local"
     : entry.id === "dashboard-telemetria"
       ? "/pricing/performance-audit"
@@ -335,7 +334,7 @@ const breadcrumb = {
   .pj[data-pj='fincarural'] { --pj-ff: Georgia, 'Times New Roman', serif; }
   .pj[data-pj='dashboard-telemetria'], .pj[data-pj='pipeline-cicd'] { --pj-ff: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
   .pj[data-pj='forma-espacio'] { --pj-ff: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
-  .pj[data-pj='forma-espacio'] .pj-title, .pj[data-pj='burger-xativa'] .pj-title { text-transform: uppercase; letter-spacing: -0.02em; }
+  .pj[data-pj='forma-espacio'] .pj-title { text-transform: uppercase; letter-spacing: -0.02em; }
   .pj[data-pj='fincarural'] .pj-title { letter-spacing: -0.01em; }
 
 
@@ -382,22 +381,6 @@ const breadcrumb = {
   .pj[data-pj='pizzeria-xativa'] .prose :where(blockquote) { background: #fbf8f2; border: 0; border-left: 2px solid var(--pj-accent); border-radius: 0; box-shadow: none; font-family: var(--pj-ff); font-style: italic; }
   .pj[data-pj='pizzeria-xativa'] .prose :where(code):not(:where(pre *)) { background: #ece5d7; }
   .pj[data-pj='pizzeria-xativa'] .pj-pager-title { font-family: var(--pj-ff); font-weight: 400; }
-
-  /* Burger: titular enorme en mayúsculas y la tira diagonal cruzando por debajo */
-  .pj[data-pj='burger-xativa'] .pj-hero { padding-bottom: 9.5rem; }
-  .pj[data-pj='burger-xativa'] .pj-status, .pj[data-pj='burger-xativa'] .pj-hero .tag { border-radius: 0.25rem; }
-  .pj[data-pj='burger-xativa'] .pj-copy { grid-column: 1 / -1; }
-  @media (min-width: 1024px) { .pj[data-pj='burger-xativa'] .pj-copy { padding-right: 15rem; } }
-  .pj[data-pj='burger-xativa'] .pj-title { font-size: clamp(1.9rem, 6.8vw, 5.4rem); line-height: 0.97; text-transform: uppercase; letter-spacing: -0.04em; max-width: 17ch; }
-  .pj[data-pj='burger-xativa'] .pj-art { position: absolute; right: var(--gutter); top: 9.25rem; width: 12.5rem; transform: rotate(6deg); z-index: 2; grid-column: auto; padding-top: 0; border-top: 0; }
-  .pj[data-pj='burger-xativa'] .pj-folder { transform: none; padding-top: 0; }
-  .pj[data-pj='burger-xativa'] .pj-folder-tab, .pj[data-pj='burger-xativa'] .pj-folder-note { display: none; }
-  .pj[data-pj='burger-xativa'] .pj-folder-body { border-radius: 0.35rem; border-width: 3px; box-shadow: 5px 5px 0 var(--pj-accent); }
-  @media (max-width: 1023px) {
-    .pj[data-pj='burger-xativa'] .pj-hero { padding-bottom: 5.5rem; }
-    .pj[data-pj='burger-xativa'] .pj-art { position: static; width: 100%; transform: none; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--pj-fg) 26%, transparent); }
-    .pj[data-pj='burger-xativa'] .pj-folder { width: 11rem; transform: rotate(-3deg); }
-  }
 
   /* Worksy: todo centrado, tarjeta SaaS nítida sobre luces difusas */
   .pj[data-pj='worksy'] .pj-hero { padding-bottom: 3.5rem; }
@@ -462,7 +445,6 @@ const breadcrumb = {
 
   /* Franjas de dato: formas distintas según el proyecto */
   .pj-stat[data-stat='fincarural'], .pj-stat[data-stat='pipeline-cicd'] { margin-top: -1px; }
-  .pj-stat[data-stat='burger-xativa'] { margin-block: -0.75rem; position: relative; z-index: 2; }
   .pj-stat[data-stat='worksy'] { margin: 2rem var(--gutter) 0; border-radius: 1.25rem; }
   .pj-stat[data-stat='dashboard-telemetria'] { border-block: 1px solid var(--pj-accent); background: var(--pj-bg); color: var(--pj-accent); }
   .pj-stat[data-stat='dashboard-telemetria'] .label, .pj-stat[data-stat='dashboard-telemetria'] .pj-stat-value { color: var(--pj-accent); }
