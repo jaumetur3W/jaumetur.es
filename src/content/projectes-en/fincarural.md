@@ -22,21 +22,28 @@ image: {
 }
 ---
 
-## A Digital Experience for Exclusive Rural Tourism
+## Problem
 
-**Mas de l'Alzina** is a web design and engineering showcase created for high-end Mediterranean estates, rural boutique accommodations, and corporate wellness retreat venues in inland Valencia.
+A country estate for stays and celebrations needs to show its spaces and collect enquiries without relying only on listing sites.
 
-The project blends refined art direction — featuring elegant editorial serif typography (*Cormorant Garamond* paired with *Plus Jakarta Sans*) and a warm palette inspired by sunlit lime and stone — with an agile single-page application built on React and TypeScript.
+## Solution
 
-## Core Features
+Demo of a conceptual estate, Mas de l'Alzina, which is not open to the public: spaces, experiences and an availability enquiry form.
 
-- **Editorial Space Showcase:** High-resolution visual galleries presenting guest suites, courtyards, landscaped gardens, and event spaces.
-- **Curated Experience Catalog:** Information on local Mediterranean gastronomy, mindful wellness retreats, and scenic hiking trails.
-- **Direct Reservation Request Form:** Clean, accessible inquiry workflow allowing prospective guests and event planners to verify booking dates.
-- **Fast Mobile Performance:** Fully responsive layout engineered for rapid mobile loading and comfortable touch navigation.
+## Screenshots
 
-## Project Links
+<figure>
+  <img src="/img/real/fincarural-web.webp" alt="Mas de l'Alzina demo home" width="1200" height="750" loading="lazy" decoding="async" />
+  <figcaption>Demo home page</figcaption>
+</figure>
 
-- [Explore Live Website](https://jaumetur3w.github.io/fincarural_web/#/)
-- [View Source Code on GitHub](https://github.com/jaumetur3W/fincarural_web)
+## What you can check
 
+The demo and its [source code](https://github.com/jaumetur3W/fincarural_web) are public. [Open the demo](https://jaumetur3w.github.io/fincarural_web/#/).
+
+<details>
+<summary>Technical details</summary>
+
+React, TypeScript and Tailwind CSS.
+
+</details>

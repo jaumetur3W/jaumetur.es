@@ -21,26 +21,28 @@ image: {
 }
 ---
 
-## A Complete Ordering Flow for a Concept Brand
+## Problem
 
-Burger Xàtiva is a portfolio concept showcase rather than a live operating restaurant. The brand, menu, prices, food photography, and local data are designed for illustrative purposes. The application clearly identifies itself as an interactive demo.
+I wanted to try the whole journey of a burger bar on one site: browse the menu, customise, order and book.
 
-The project demonstrates a seamless mobile-first experience for browsing a digital menu, customizing dishes, and navigating the common interaction screens of modern hospitality platforms.
+## Solution
 
-## Key Features Explored in the Demo
+Demo of a fictitious brand with a menu, burger customiser, basket, delivery tracker and bookings. Everything is simulated: it takes no orders and stores no data.
 
-- **Categorized Digital Menu & Cart:** Browse products with photos, descriptions, and dynamic price totals.
-- **Interactive Burger Customizer:** Select cooking preferences, artisanal buns, and optional gourmet toppings with real-time price updates.
-- **Simulated Delivery Tracker:** Displays realistic stages (Order Received, In the Kitchen, Out for Delivery) with an illustrative tracking code.
-- **Table Reservation & VIP Club:** Accessible forms that validate inputs and return instantaneous UI feedback without persisting private data.
-- **Conceptual Loyalty Reward:** A visual celebration trigger when orders reach five items, demonstrating gamification mechanics.
-- **QR Menu Access:** Ready-to-scan QR code interface for fast in-venue ordering.
+## Screenshots
 
-## Architecture & Technology
+<figure>
+  <img src="/img/real/burger-web.webp" alt="Burger Xàtiva demo home" width="1200" height="750" loading="lazy" decoding="async" />
+  <figcaption>Demo home page</figcaption>
+</figure>
 
-The site is built with Astro, compiling to lightweight static HTML with styles handled by Tailwind CSS and client-side interactivity managed by lean, dependency-free vanilla JavaScript modules. Zero heavy frameworks or slow backend databases are required for the client demonstration.
+## What you can check
 
-## Limits & Verification
+The demo is published and warns that the data is sample data. [Open the demo](https://jaumetur3w.github.io/burger_xativa/).
 
-All interactive states have been verified on mobile and desktop viewports. The application is completely honest with visitors, clearly indicating that order tracking, table booking, and customer reviews are prototypes for client review.
+<details>
+<summary>Technical details</summary>
 
+Astro as static HTML, Tailwind CSS and plain JavaScript. Spanish and Valencian. No backend.
+
+</details>

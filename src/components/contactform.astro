@@ -87,20 +87,20 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
   <div class="grid sm:grid-cols-2 gap-3">
     <div>
       <label for="contact-service" class="field-label">
-        {isEn ? "Primary product or service" : "Producto o servicio principal"}
+        {isEn ? "What are you interested in?" : "¿Qué te interesa?"}
       </label>
       <select
         id="contact-service"
         name="service"
         class="field">
-        <option value="digitalitzacio-local">{isEn ? "Local digitization and web menu" : "Digitalización local"}</option>
+        <option value="digitalitzacio-local">{isEn ? "Website or menu for a bar or shop" : "Web o carta para bar o comercio"}</option>
         <option value="landing-page" selected>{isEn ? "New website or redesign" : "Nueva web o renovación de la actual"}</option>
-        <option value="angular-webapp">Web App SPA (Angular / TypeScript)</option>
-        <option value="performance-audit">{isEn ? "Performance optimization (60 FPS & CWV)" : "Optimización 60 FPS y WCAG AA"}</option>
-        <option value="cicd-devops">Pipelines CI/CD & DevOps</option>
+        <option value="angular-webapp">{isEn ? "Custom web application" : "Aplicación web a medida"}</option>
+        <option value="performance-audit">{isEn ? "Make my website faster and accessible" : "Mejorar la velocidad y accesibilidad de mi web"}</option>
+        <option value="cicd-devops">{isEn ? "Automate testing and publishing" : "Automatizar pruebas y publicación"}</option>
         <option value="lanzamiento">{isEn ? "Launch offer (first clients)" : "Oferta de lanzamiento (primeros clientes)"}</option>
-        <option value="contractacio">{isEn ? "Career / Team opportunity" : "Oportunidad laboral / equipo"}</option>
-        <option value="altre">{isEn ? "Other technical inquiry" : "Otra consulta técnica"}</option>
+        <option value="contractacio">{isEn ? "Job offer" : "Oferta de trabajo"}</option>
+        <option value="altre">{isEn ? "Something else" : "Otra consulta"}</option>
       </select>
     </div>
 

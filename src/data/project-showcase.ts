@@ -31,7 +31,7 @@ export const showcases: Record<string, Showcase> = {
   trania: {
     shape: "slant",
     facts: [
-      { es: ["Acceso", "Web y app móvil"], en: ["Access", "Web and mobile app"] },
+      { es: ["Acceso", "Web, también en móvil"], en: ["Access", "Web, mobile too"] },
       { es: ["Modelo", "SaaS multigimnasio"], en: ["Model", "Multi-gym SaaS"] },
       { es: ["Tecnología", "FastAPI + React"], en: ["Stack", "FastAPI + React"] },
     ],

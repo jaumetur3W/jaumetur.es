@@ -1,19 +1,19 @@
 ---
 draft: false
-title: "AVISA — Professional Services, Home Tasks & Renovations Platform"
-subtitle: "Progressive Web App (PWA) built with Angular 18 connecting homeowners and communities directly with verified trade professionals without hidden fees."
-tagline: "A digital marketplace to post repair tasks, receive free upfront quotes without hidden commissions, and manage trade projects from mobile or desktop."
+title: "AVISA — Get quotes for repairs and home jobs"
+subtitle: "An installable web app to post a job and receive quotes from tradespeople. My DAW final project."
+tagline: "Post the problem and compare quotes from your phone."
 icon: "bx:wrench"
 color: "red"
-role: "Full-stack Development: Angular (PWA) frontend & Spring Boot backend"
+role: "Full-stack development: Angular and Spring Boot"
 year: "2025 – 2026"
-client: "Final DAW Capstone / Trades & Home Services"
-badge: "Web App · Mobile PWA"
-statLabel: "Verified Metric"
-statValue: "Angular 18 · PWA 24/7"
-verificationMethod: "Live deployment on our own Google Cloud virtual machine, with the application online and the code in private GitHub repositories (available on request)"
+client: "DAW final project"
+badge: "Trades and home services · PWA"
+statLabel: "Status"
+statValue: "Online · installable on phones"
+verificationMethod: "Application available at jaumetur.es/avisa. Frontend and backend in private repositories; I can show them."
 liveUrl: "https://jaumetur.es/avisa/inici"
-stack: ["Angular 18", "TypeScript 5.4", "PWA Service Worker", "RxJS", "Reactive Forms", "Spring Boot", "PostgreSQL", "JWT", "Google Cloud VM"]
+stack: ["Angular 18", "TypeScript", "Spring Boot", "PostgreSQL", "JWT", "PWA"]
 order: 1
 image: {
   src: "/img/avisa-logo.png",
@@ -21,77 +21,51 @@ image: {
 }
 ---
 
-## 1. Real-World Context & Problem Statement
+## Problem
 
-In the home renovation, urgent repairs, and trade services sector (plumbing, electrical work, carpentry, air conditioning, and masonry), conventional portals and major intermediary platforms introduce significant friction:
+For a breakdown or a small renovation it is hard to find someone local and compare quotes without a round of phone calls.
 
-- **Excessive intermediary fees & hidden markups:** Many legacy platforms charge tradespeople high lead-generation fees or add hidden percentage commissions, inflating costs for both customers and self-employed professionals.
-- **Lack of trust & regional proximity:** Homeowners struggle to find reliable, verified local trade professionals with transparent contact details and real verified client reviews.
-- **Wasted time in administrative delays:** Lengthy phone inquiries, uncoordinated web forms, or quotes that take weeks to arrive.
+## Solution
 
-**AVISA** was engineered to solve this through a direct, transparent, and mobile-first platform (PWA) tailored to the local market (specifically Valencia's southern counties: la Costera, la Safor, la Vall d'Albaida, and la Ribera): linking clients and tradespeople directly with agreed pricing and zero hidden fees.
+### Works today
 
----
+- Sign up as customer or tradesperson, with email confirmation and password recovery.
+- Posting jobs, sending and accepting quotes.
+- Service offers published by tradespeople and tracking of each task.
+- Reviews, in-app notices and contact through WhatsApp.
+- Admin panel, with verification requests and approval for tradespeople.
+- Installs on the phone from the browser.
 
-## 2. Platform Capabilities
+### Demo
 
-AVISA connects two complementary user profiles through an intuitive, streamlined UI:
+This is a live portfolio project. I do not present real users, tradespeople or jobs as results.
 
-### For Homeowners & Community Managers
-- **Fast, free task posting:** Describe any repair or renovation project in under 2 minutes with an estimated budget reference.
-- **Zero hidden commissions:** Fair, clear pricing agreed directly between client and trade specialist.
-- **Verified professionals:** Plumbers, electricians, carpenters, painters, and builders with vetted profiles, direct phone contact, and public ratings.
-- **Fixed-price service packs:** Instant hiring of standardized service packs or custom project quotes.
+### Planned
 
-### For Trade Professionals & Contractors
-- **Live job & task board:** Daily access to genuine local tasks and repair dispatches in their area.
-- **Fixed-price service packages:** A storefront to offer standard packages directly to homeowners.
-- **Verified reputation building:** Complete record of completed jobs and client ratings.
+No features are announced for a next version.
 
-### Mobile-Synchronized PWA Experience
-- Full management from smartphones: real-time alerts when contractors respond, secure direct chat to coordinate photos and dates, and job history tracking.
+## Screenshots
 
----
+<figure class="shot-single">
+  <img src="/img/real/avisa-app-comunidad.webp" alt="AVISA mobile screen for customers and communities" width="600" height="1298" loading="lazy" decoding="async" />
+  <figcaption>Mobile view</figcaption>
+</figure>
 
-## 3. Frontend Architecture (Angular 18 + PWA)
+<figure class="shot-single">
+  <img src="/img/real/avisa-app-tareas.webp" alt="AVISA mobile task list" width="600" height="1298" loading="lazy" decoding="async" />
+  <figcaption>Tasks</figcaption>
+</figure>
 
-The frontend leverages modern **Angular 18** architectural standards:
+## What you can check
 
-### Standalone Components & Domain-Driven Routing
-Monolithic `NgModules` were replaced with decoupled Standalone components routed by domain:
-- `/tasques-ofertes`: task and service pack discovery marketplace.
-- `/avisos`: incident and request lifecycle management for clients.
-- `/professional`: dedicated portal for tradespeople managing active bids and fixed-price service packs.
-- `/client`: client tracking hub for active quotes and project dispatches.
-- `/blog`: local technical guides (electrical CIE bulletins, hard water lime treatment, thermal insulation, and anti-bumping locks).
+The application is online: [jaumetur.es/avisa](https://jaumetur.es/avisa/inici). I can show the code and its history [on request](/en/contact/).
 
-### Specialized Reactive Services
-Business logic is decoupled into typed services using **RxJS** and strict TypeScript:
-- `incidencia.service.ts`: client task submission, filtering, and lifecycle.
-- `oferta.service.ts`: trade contractor service pack publishing.
-- `pressupost.service.ts` & `proposta.service.ts`: custom quote creation, negotiation, and acceptance.
-- `tasca.service.ts`: work-order status machine (pending, assigned, in progress, completed).
-- `resenya.service.ts`: verified client ratings and feedback audits.
-- `usuari.service.ts`: role-based access control (`client`, `professional`, `admin`).
+<details>
+<summary>Technical details</summary>
 
-### Progressive Web App (PWA) Support
-Configured with `@angular/service-worker` and `manifest.webmanifest`, enabling direct home-screen installation on iOS and Android with fast asset caching and mobile responsiveness.
+- Angular 18 with standalone components, lazy loading and a service worker.
+- REST API in Java with Spring Boot, PostgreSQL and JWT authentication with roles.
+- Interface in Valencian, Spanish and English.
+- Frontend, API and database on one Google Cloud virtual machine, with nginx and HTTPS.
 
----
-
-## 4. Backend: REST API with Spring Boot, PostgreSQL and JWT
-
-The frontend does not run on sample data: it consumes a custom API built in **Java with Spring Boot** (private GitHub repository):
-
-- **REST API** under `/api`, with input validation and consistent error responses.
-- **PostgreSQL persistence** for users, tasks, service packs, quotes, and reviews.
-- **JWT authentication** and role-based access control (`client`, `professional`, `admin`).
-- **Deployment:** frontend, API and database run on a single Google Cloud virtual machine, with nginx as reverse proxy and HTTPS via Let's Encrypt.
-
----
-
-## 5. Results & Access
-
-- **Live Application:** Fully deployed and operational on our own Google Cloud server: [jaumetur.es/avisa/inici](https://jaumetur.es/avisa/inici).
-- **Source Code:** The frontend (Angular) and backend (Java · Spring Boot) live in two private GitHub repositories, with full commit history and continuous deployment through GitHub Actions. I can walk through the code and its history on request: [get in touch](/contact/).
-- **Brand Identity:** Official brand logo featuring an arch motif and crimson neon highlights over a dark technical theme.
+</details>

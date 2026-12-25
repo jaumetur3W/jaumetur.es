@@ -13,7 +13,7 @@ statLabel: "Alcance funcional"
 statValue: "Flujos simulados · sin backend"
 verificationMethod: "Revisión de la demo publicada y de los textos de estado de cada flujo"
 liveUrl: "https://jaumetur3w.github.io/burger_xativa/"
-stack: ["Astro", "HTML estàtic", "Tailwind CSS", "JavaScript vanilla", "Disseny responsive", "ES / VA"]
+stack: ["Astro", "HTML estático", "Tailwind CSS", "JavaScript vanilla", "Diseño responsive", "ES / VA"]
 order: 3
 image: {
   src: "/img/foto_burger.webp",
@@ -21,25 +21,28 @@ image: {
 }
 ---
 
-## Un recorrido de pedido para una marca ficticia
+## Problema
 
-Burger Xàtiva es una demo de portfolio, no un restaurante en funcionamiento. La marca, la carta, los precios, las fotografías y los datos locales son de muestra. La página la identifica como demo y advierte que no debe utilizarse para hacer pedidos reales.
+Quería probar en una sola web el recorrido completo de una hamburguesería: mirar la carta, personalizar, pedir y reservar.
 
-El proyecto presenta una experiencia móvil para explorar una carta, personalizar una hamburguesa y recorrer las pantallas habituales de un negocio gastronómico.
+## Solución
 
-## Funcionalidades que explora la demo
+Demo de una marca ficticia con carta, personalizador de hamburguesas, cesta, seguimiento de reparto y reservas. Todo está simulado: no recibe pedidos ni guarda datos.
 
-- **Carta por categorías y cesta:** permite añadir productos de muestra y ver el total orientativo.
-- **Personalizador de hamburguesas:** ofrece opciones del punto de cocción de la carne y extras con precio ilustrativo.
-- **Delivery Tracker:** muestra las fases de recepción, preparación y entrega con un identificador de ejemplo. No consulta ningún pedido real ni servicio de reparto.
-- **Reservas y club VIP:** los formularios solo muestran una confirmación simulada; no envían ni guardan datos.
-- **Fidelización conceptual:** la cesta muestra una recompensa visual al alcanzar cinco productos. Es una idea de muestra, no un Pizza Pass activo ni un saldo persistente.
-- **Carta QR e idiomas:** incluye un acceso a la carta mediante QR y una interfaz en castellano y valenciano.
+## Capturas
 
-## Arquitectura
+<figure>
+  <img src="/img/real/burger-web.webp" alt="Portada de la demo Burger Xàtiva" width="1200" height="750" loading="lazy" decoding="async" />
+  <figcaption>Portada de la demo</figcaption>
+</figure>
 
-La página se genera con Astro como HTML estático, con estilos compilados con Tailwind CSS e interacciones locales en módulos de JavaScript vanilla. No hay ningún backend conectado para pedidos, reservas, pagos, seguimiento o suscripciones.
+## Resultado comprobable
 
-## Límites y verificación
+La demo está publicada y avisa de que los datos son de ejemplo. [Abrir la demo](https://jaumetur3w.github.io/burger_xativa/).
 
-He revisado la web publicada y los mensajes que muestran sus flujos. La propia demo avisa de que el tracker, las reservas, el club VIP, las reseñas, los precios, los horarios y la ubicación son ilustrativos. Por eso, este caso describe el prototipo y no atribuye resultados comerciales ni una puntuación Lighthouse que la página no declara.
+<details>
+<summary>Detalles técnicos</summary>
+
+Astro como HTML estático, Tailwind CSS y JavaScript sin frameworks. Castellano y valenciano. Sin backend.
+
+</details>

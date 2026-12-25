@@ -2,12 +2,12 @@ BEGIN:VCARD
 VERSION:3.0
 FN:Jaume Tur
 N:Tur;Jaume;;;
-TITLE:Desenvolupador Frontend & Web Apps
+TITLE:Desarrollador web y de aplicaciones
 ORG:Jaume Tur Engineering
 EMAIL;TYPE=INTERNET,WORK:jaumetur3w@gmail.com
 URL:https://jaumetur.es
 URL;TYPE=GitHub:https://github.com/jaumetur3W
 URL;TYPE=LinkedIn:https://www.linkedin.com/in/jautur/
-ADR;TYPE=WORK:;;València;Comunitat Valenciana;;Espanya
-NOTE:Desenvolupador Frontend especialista en Angular, TypeScript, 60 FPS i CI/CD.
+ADR;TYPE=WORK:;;València;Comunidad Valenciana;;España
+NOTE:Webs y aplicaciones a medida para negocios. Xàtiva y Valencia.
 END:VCARD

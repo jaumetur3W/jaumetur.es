@@ -29,6 +29,7 @@ export const projectBrand: Record<string, ProjectBrand> = {
   trania: { logo: "/img/projects/trania-logo.svg", w: 320, h: 90, bg: "#0f1417", fg: "#ffffff", accent: "#c6f535", onAccent: "#0f1417", font: "sans", radius: "1rem", pattern: "grid" },
   trivox: { logo: "/img/projects/trivox-logo.svg", w: 320, h: 90, bg: "#fffaf5", fg: "#3f3353", accent: "#7242b3", onAccent: "#ffffff", font: "sans", radius: "1.5rem", pattern: "dots" },
   worksy: { logo: "/img/projects/worksy-logo.svg", w: 400, h: 90, bg: "#f1f5f9", fg: "#0f172a", accent: "#2563eb", onAccent: "#ffffff", font: "sans", radius: "1.25rem", pattern: "none" },
+  firmapresu: { logo: "/img/projects/firmapresu-logo.svg", w: 320, h: 90, bg: "#1f2a37", fg: "#ffffff", accent: "#ffd166", onAccent: "#1f2a37", font: "sans", radius: "1rem", pattern: "grid" },
   "dashboard-telemetria": { logo: "/img/projects/dashboard-logo.svg", w: 320, h: 100, bg: "#0a1118", fg: "#ffffff", accent: "#22d3ee", onAccent: "#06222b", font: "mono", radius: "0.6rem", pattern: "grid" },
   "pipeline-cicd": { logo: "/img/projects/pipeline-logo.svg", w: 320, h: 100, bg: "#0d1117", fg: "#e6edf3", accent: "#2da44e", onAccent: "#04120a", font: "mono", radius: "0.5rem", pattern: "dots" },
   "forma-espacio": { logo: "/img/projects/arq-logo.svg", w: 320, h: 90, bg: "#f5f3ee", fg: "#191919", accent: "#9c4a35", onAccent: "#ffffff", font: "helvetica", radius: "0rem", pattern: "rule" },

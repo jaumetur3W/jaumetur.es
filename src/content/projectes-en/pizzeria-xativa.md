@@ -21,26 +21,28 @@ image: {
 }
 ---
 
-## A Template for Modern Pizzeria Experience
+## Problem
 
-The published application identifies itself as a **demonstration template** rather than an operating restaurant. The menu dishes, prices, reviews, venue location, and contact data are illustrative prototypes designed to show local business owners what modern web digitization can achieve.
+Many pizzerias show their menu as a PDF that is hard to read on a phone and offer nothing to bring customers back.
 
-The demo features an allergen-conscious pizza menu, an intuitive cart for takeaway or home delivery, and a visual loyalty card experience.
+## Solution
 
-## Pizza Pass: Digital Loyalty Prototype
+Demo of a fictitious restaurant with a digital menu and allergens, a basket that prepares a WhatsApp message, a table QR code and a stamp card (Pizza Pass) with screens that imitate Apple Wallet and Google Wallet. It issues no real passes and charges nothing.
 
-Pizza Pass showcases a digital stamp card with progressive reward tracking towards a free pizza, paired with Apple Wallet and Google Wallet visual passes. The page allows visitors to customize their customer name and simulate collecting new digital stamps.
+## Screenshots
 
-The demo demonstrates the user journey and ergonomics without requiring complex backend billing or third-party merchant accounts.
+<figure>
+  <img src="/img/real/pizzeria-web.webp" alt="Ristorante Borgia demo home" width="1200" height="750" loading="lazy" decoding="async" />
+  <figcaption>Demo home page</figcaption>
+</figure>
 
-## Core Interactions
+## What you can check
 
-- **Lightweight Digital Menu:** Categorized food listings, clear ingredient breakdowns, and allergen tags.
-- **WhatsApp Instant Ordering:** Pickup and home delivery order forms that automatically compose formatted WhatsApp order summaries ready to send.
-- **Table QR Code:** Ready-to-scan QR code graphic for placing on dining tables.
-- **Location & Google Reviews:** Curated sections showing how a verified Google Maps presence enhances trust.
+The demo is published and labels itself as a template with sample data. [Open the demo](https://jaumetur3w.github.io/pizzeria_xativa/).
 
-## Technology & Architecture
+<details>
+<summary>Technical details</summary>
 
-The application runs on clean HTML5 and vanilla JavaScript with responsive styling powered by Tailwind CSS. Fast, accessible, and completely free of cumbersome legacy PDF downloads.
+HTML and JavaScript in the browser, with Tailwind CSS from a CDN. No backend or payments.
 
+</details>

@@ -1,78 +1,43 @@
 ---
 draft: false
-title: "Automated CI/CD Pipeline — Zero Downtime"
-subtitle: "Automated software delivery pipeline: linting, strict TypeScript checks, optimized production builds, and atomic continuous deployment."
-tagline: "Moving from manual FTP errors to a fully autonomous continuous integration pipeline powered by GitHub Actions and a global CDN."
+title: "CI/CD pipeline — Automatic checks and publishing"
+subtitle: "GitHub Actions workflows that check a static site and publish it to GitHub Pages."
+tagline: "Every change is checked and published without uploading files by hand."
 icon: "bx:rocket"
 color: "sky"
-role: "DevOps Engineering & Frontend Leadership"
+role: "CI/CD setup"
 year: "2025 – 2026"
-client: "Personal Infrastructure & Web Projects"
-badge: "DevOps & Automation"
-statLabel: "Verified Metric"
-statValue: "Zero Downtime / < 90s Build"
-verificationMethod: "GitHub Actions execution logs and live HTTP status telemetry"
+client: "My previous portfolio"
+badge: "Automation"
+statLabel: "Checks"
+statValue: "HTML · links · format · Lighthouse"
+verificationMethod: "The workflows and their run history are public on GitHub."
 liveUrl: "https://github.com/jautur/portfolio/actions"
 githubUrl: "https://github.com/jautur/portfolio"
-stack: ["GitHub Actions", "CI/CD", "Linux Shell", "ESLint", "TypeScript Check", "GitHub Pages", "npm Cache"]
+stack: ["GitHub Actions", "GitHub Pages", "Lighthouse CI", "Prettier"]
 order: 5
 image: {
   src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?fit=crop&w=1200&h=630",
   alt: "Continuous integration and automation CI/CD pipeline"
 }
+seoTitle: "CI/CD pipeline with GitHub Actions"
 ---
 
-## 1. Problem & Context
+## Problem
 
-In many freelance projects and fast-moving web teams, production releases are still performed manually: dragging compiled bundles over FTP, issuing manual SSH commands, or deploying from a developer's local machine.
+Publishing by hand over FTP or SSH makes it easy to upload half-finished or broken files without noticing.
 
-This manual release pattern introduces serious hazards:
-- **Human Configuration Errors:** Accidental upload of `.env` files, unminified artifacts, or conflicting dependencies.
-- **Downtime & Partial States:** While assets upload across the wire, users experience 404 missing chunk errors and broken styles.
-- **Lack of Traceability:** Inability to pinpoint which exact Git commit or pull request caused a production regression.
+## Solution
 
-The objective was to engineer an automated **CI/CD** pipeline leveraging **GitHub Actions** that automates the entire lifecycle, from `git push` to global production deployment with **Zero Downtime**.
+On each change the HTML is validated, links and formatting are checked and a Lighthouse audit runs. Once it reaches the main branch, the site is published to GitHub Pages.
 
----
+## What you can check
 
-## 2. Technical Challenge
+The [run history](https://github.com/jautur/portfolio/actions) and the [workflow code](https://github.com/jautur/portfolio/tree/main/.github/workflows) are public.
 
-1. **Fail-Fast Quality Gates:** Abort builds immediately if ESLint rules fail or TypeScript reports type mismatches before any production build begins.
-2. **Aggressive Cache Optimization:** Cut cloud compute time drastically by caching npm dependencies and Vite build artifacts.
-3. **Atomic Production Releases:** Ensure the new version goes live instantaneously only after 100% of static assets are verified and ready on the global CDN.
+<details>
+<summary>Technical details</summary>
 
----
+Two independent workflows: one for checks (html-validate, lychee, Prettier and Lighthouse CI) and one for publishing.
 
-## 3. Architecture & Implementation
-
-The pipeline runs across isolated, containerized Linux runners with multi-stage verification:
-
-```yaml
-name: Deploy Portfolio to GitHub Pages
-
-on:
-  push:
-    branches: [main]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: 'npm'
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run build
-```
-
----
-
-## 4. Key Results & Verification
-
-- **100% Zero Downtime:** Atomic asset updates ensure continuous uptime during releases.
-- **Fast Build Times:** Predictable builds completing in under 90 seconds from push to deployment.
-- **Fail-Safe Confidence:** Flawed commits are stopped at the gate before reaching end users.
-
+</details>

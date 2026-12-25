@@ -13,7 +13,7 @@ const btnClass =
   "flex items-center justify-center w-11 h-11 rounded-full bg-[#111111]/90 border border-white/15 shadow-lg shadow-black/20 backdrop-blur-xs active:scale-95 transition-colors";
 ---
 
-<div class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex items-center gap-3">
+<div class="contact-dock fixed z-40 flex items-center gap-3 bottom-0 inset-x-0 justify-center border-t border-ink bg-paper py-1.5 sm:inset-x-auto sm:right-5 sm:bottom-5 sm:border-0 sm:bg-transparent sm:py-0">
   <a
     href={MAILTO}
     aria-label={mailLabel}
@@ -35,3 +35,12 @@ const btnClass =
     <span class="sr-only">{waLabel}</span>
   </a>
 </div>
+
+<style is:global>
+  /* En móvil la barra ocupa su propio espacio: ni el final de la página ni el foco quedan debajo. */
+  @media (max-width: 39.99rem) {
+    :root { --dock-h: 3.6rem; }
+    html { scroll-padding-bottom: var(--dock-h); }
+    body { padding-bottom: var(--dock-h); }
+  }
+</style>

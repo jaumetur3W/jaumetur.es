@@ -56,11 +56,6 @@ const projectesCollection = defineCollection({
   schema: projectSchema,
 });
 
-const projectesEsCollection = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projectes-es' }),
-  schema: projectSchema,
-});
-
 const projectesEnCollection = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projectes-en' }),
   schema: projectSchema,
@@ -70,6 +65,5 @@ const projectesEnCollection = defineCollection({
 export const collections = {
   'blog': blogCollection,
   'projectes': projectesCollection,
-  'projectes-es': projectesEsCollection,
   'projectes-en': projectesEnCollection,
 };

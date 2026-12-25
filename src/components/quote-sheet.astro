@@ -1,4 +1,5 @@
 ---
+import { euro as money } from "@/utils/money";
 /**
  * Hoja de presupuesto interactiva (solo CSS): el radio marcado muestra la partida
  * correspondiente. Los importes salen de los datos reales de los servicios.
@@ -13,7 +14,7 @@ export interface Props {
 }
 const { services, isEn, contactHref, detailHref } = Astro.props;
 
-const euro = (n: number) => (isEn ? `€${n.toLocaleString("en-US")}` : `${n.toLocaleString("es-ES")} €`);
+const euro = (n: number) => money(n, isEn);
 const monthly = (n: number) => (isEn ? `€${n}/mo` : `${n} €/mes`);
 const t = isEn
   ? { legend: "Pick a service", creation: "Creation (one-off)", maint: "Monthly maintenance", deadline: "Delivery", year1: "First year", cta: "Request this quote", incl: "See what's included", note: "From price. Scope and timeline are confirmed with you before starting." }
