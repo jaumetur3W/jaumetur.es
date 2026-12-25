@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 const pages = [
   '/',
   '/about/',
+  '/empleo/',
   '/projectes/avisa/',
   '/projectes/pizzeria-xativa/',
   '/projectes/dashboard-telemetria/',

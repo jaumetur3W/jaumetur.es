@@ -1,4 +1,5 @@
 ---
+import { euro as money } from "@/utils/money";
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import CtaBand from "@/components/cta-band.astro";
@@ -17,7 +18,7 @@ const to = (path: string) => {
 };
 
 const services = getServicesData(locale);
-const euro = (n: number) => (isEn ? `€${n.toLocaleString("en-US")}` : `${n.toLocaleString("es-ES")} €`);
+const euro = (n: number) => money(n, isEn);
 const priceOf = (id: string) => services.find((s) => s.id === id)?.creationPriceNumber ?? 0;
 
 // Solo los proyectos insignia reales y demostrables
@@ -32,6 +33,7 @@ const projectImages: Record<string, { src: string; w: number; h: number }> = {
   worksy: { src: "/img/preview-worksy.webp", w: 1200, h: 750 },
 };
 const shortTitle = (x: string) => x.split(" — ")[0];
+const GOOGLE_PROFILE = "https://share.google/3tihWcZBWMyYHmjBp";
 const WA = "https://wa.me/34682832409?text=Hola%20Jaume,%20quiero%20informaci%C3%B3n%20sobre%20un%20proyecto";
 
 const t = isEn
@@ -54,11 +56,11 @@ const t = isEn
       whyTitle: "How I work",
       why: [
         { t: "Direct contact", d: "You deal with the person who designs and programs your project. No account managers or intermediaries." },
-        { t: "Code and accounts in your name", d: "You receive the Git repository, the domain and the hosting access in your name. Nothing ties you to my platform." },
+        { t: "Code and accounts in your name", d: "You receive the Git repository, the domain and the hosting access in your name. No proprietary platform locks you in. The one commitment is the monthly maintenance, with a 12-month minimum." },
         { t: "Scope and price in writing", d: "Before I write any code we agree what is included, the price and the delivery date." },
       ],
       projTitle: "Projects",
-      projLede: "Real projects you can open and try. Each case study explains what was built and with which technology.",
+      projLede: "My own projects. Some you can open and try, others are still in development, and each page says which.",
       viewStudy: "View case study",
       allProjects: "All projects",
       procTitle: "Process",
@@ -73,9 +75,10 @@ const t = isEn
       launchNote: "A limited offer. Standard rates still apply to every other project.",
       launchCta: "Apply for a place",
       aboutTitle: "Jaume Tur, web developer in Xàtiva",
-      aboutText: "I build fast, accessible websites that help visitors become customers. Qualified in Web Application Development (CFGS DAW) and Microcomputer Systems and Networks (GM SMX).",
-      aboutCta: "More about my work",
-      cv: "Download CV (PDF)",
+      aboutText: "I build fast, accessible websites that help visitors become customers. I have completed the Web Application Development studies (CFGS DAW, diploma pending) and hold the Microcomputer Systems and Networks certificate (GM SMX).",
+      aboutCta: "More about how I work",
+      reviews: "Google profile and reviews",
+      reviewsText: "Check what is published about me on Google, or leave your opinion if we have worked together.",
       faqTitle: "Frequently asked questions",
       faqs: [
         { q: "Do I need to know anything about technology?", a: "No. You describe your business in your own words, by phone or WhatsApp, and I take care of the technical side. You won't have to touch any code or settings." },
@@ -110,11 +113,11 @@ const t = isEn
       whyTitle: "Cómo trabajo",
       why: [
         { t: "Trato directo", d: "Hablas con la persona que diseña y programa tu proyecto. Sin comerciales ni intermediarios." },
-        { t: "Código y cuentas a tu nombre", d: "Recibes el repositorio Git, el dominio y los accesos del alojamiento a tu nombre. Nada te ata a mi plataforma." },
+        { t: "Código y cuentas a tu nombre", d: "Recibes el repositorio Git, el dominio y los accesos del alojamiento a tu nombre. No dependes de ninguna plataforma mía. El único compromiso es la cuota de mantenimiento, con una permanencia de 12 meses." },
         { t: "Alcance y precio por escrito", d: "Antes de escribir una línea de código acordamos qué incluye, cuánto cuesta y cuándo se entrega." },
       ],
       projTitle: "Proyectos",
-      projLede: "Proyectos reales que puedes abrir y probar. Cada caso de estudio explica qué se construyó y con qué tecnología.",
+      projLede: "Proyectos propios. Unos se pueden abrir y probar y otros siguen en desarrollo: cada ficha lo dice.",
       viewStudy: "Ver caso de estudio",
       allProjects: "Todos los proyectos",
       procTitle: "Proceso",
@@ -129,9 +132,10 @@ const t = isEn
       launchNote: "Oferta limitada y temporal. Las tarifas estándar siguen vigentes para el resto de proyectos.",
       launchCta: "Solicitar una plaza",
       aboutTitle: "Jaume Tur, desarrollador web en Xàtiva",
-      aboutText: "Creo webs rápidas y accesibles que ayudan a convertir visitas en clientes. Titulado en Desarrollo de Aplicaciones Web (CFGS DAW) y en Sistemas Microinformáticos y Redes (GM SMX).",
-      aboutCta: "Conoce mi trayectoria",
-      cv: "Descargar CV (PDF)",
+      aboutText: "Creo webs rápidas y accesibles que ayudan a convertir visitas en clientes. He cursado el ciclo de Desarrollo de Aplicaciones Web (CFGS DAW, título pendiente) y tengo el título de Sistemas Microinformáticos y Redes (GM SMX).",
+      aboutCta: "Conoce cómo trabajo",
+      reviews: "Ver perfil y reseñas en Google",
+      reviewsText: "Mira lo que hay publicado sobre mí en Google o deja tu opinión si ya hemos trabajado juntos.",
       faqTitle: "Preguntas frecuentes",
       faqs: [
         { q: "¿Necesito saber de tecnología?", a: "No. Me cuentas cómo es tu negocio con tus palabras, por teléfono o WhatsApp, y yo me encargo de la parte técnica. No tendrás que tocar código ni ajustes." },
@@ -147,6 +151,13 @@ const t = isEn
       finalWa: "Escribir por WhatsApp",
       finalForm: "Solicitar propuesta",
     };
+
+const terms = (s: (typeof services)[number]) => {
+  const year = euro(s.creationPriceNumber + 12 * s.monthlyFeeNumber);
+  return isEn
+    ? [`+ ${euro(s.monthlyFeeNumber)}/month · 12-month minimum`, `First year from ${year}`]
+    : [`+ ${euro(s.monthlyFeeNumber)}/mes · permanencia 12 meses`, `Primer año desde ${year}`];
+};
 
 const heroServices = services.slice(0, 3);
 
@@ -185,6 +196,7 @@ const faqSchema = {
                   <span class="panel-name">{s.name}</span>
                   <span class="panel-meta">{s.timeline}</span>
                   <span class="panel-price num">{t.from} {euro(s.creationPriceNumber)}</span>
+                  <span class="price-terms num">{terms(s)[0]}<br />{terms(s)[1]}</span>
                 </a>
               </li>
             ))}
@@ -215,6 +227,7 @@ const faqSchema = {
               <span class="svc-price">
                 <span class="svc-from">{t.from}</span>
                 <span class="num">{euro(s.creationPriceNumber)}</span>
+                <span class="price-terms num">{terms(s)[0]}<br />{terms(s)[1]}</span>
               </span>
               <span class="svc-more">{t.more} <span aria-hidden="true">→</span></span>
             </a>
@@ -277,6 +290,15 @@ const faqSchema = {
     </div>
   </section>
 
+  <section class="band-white pb-14 sm:pb-20" aria-label={t.reviews}>
+    <div class="wrap">
+      <div class="flex flex-col gap-4 border-y border-ink/15 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <p class="max-w-xl text-ink/80">{t.reviewsText}</p>
+        <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer" class="btn btn-white shrink-0">{t.reviews} <span aria-hidden="true">↗</span><span class="sr-only"> ({isEn ? "opens in a new tab" : "se abre en pestaña nueva"})</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. Proceso y oferta de lanzamiento -->
   <section class="sec band-paper section" aria-labelledby="proc-title">
     <div class="wrap">
@@ -310,7 +332,6 @@ const faqSchema = {
         <p class="mt-4 max-w-[54ch] text-ink/80 leading-relaxed">{t.aboutText}</p>
         <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
           <a href={to("/about")} class="link-arrow min-h-11">{t.aboutCta} <span aria-hidden="true">→</span></a>
-          <a href="/docs/CV_Jaume_tur.pdf" target="_blank" rel="noopener noreferrer" class="link-arrow min-h-11">{t.cv} <span aria-hidden="true">↗</span><span class="sr-only"> ({isEn ? "opens in a new tab" : "se abre en pestaña nueva"})</span></a>
         </div>
       </div>
 

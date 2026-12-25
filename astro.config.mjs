@@ -74,7 +74,10 @@ export default defineConfig({
 
     // Projects redirects
     "/val/projectes/avisa": "/projectes/avisa/",
-    "/val/projectes/burger-xativa": "/projectes/burger-xativa/",
+    "/val/projectes/burger-xativa": "/projectes/",
+    // Proyecto retirado del portfolio
+    "/projectes/burger-xativa": "/projectes/",
+    "/en/projectes/burger-xativa": "/en/projectes/",
     "/val/projectes/dashboard-telemetria": "/projectes/dashboard-telemetria/",
     "/val/projectes/fincarural": "/projectes/fincarural/",
     "/val/projectes/forma-espacio": "/projectes/forma-espacio/",

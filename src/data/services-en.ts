@@ -81,7 +81,7 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
     tagline:
       "The definitive solution for local bars, pizzerias, cafes, and neighborhood shops looking to attract customers from Google Maps and social media without middleman commissions.",
     description:
-      "Inspired by the success of Pizzeria in Xàtiva: eliminating heavy 15 MB PDFs that diners cannot open on their phones. I build your ultra-fast HTML digital menu, set up a verified Google Maps profile, and handle or optimize your social channels (Instagram/Facebook) to fill your tables without paying commissions to delivery apps.",
+      "Based on the pizzeria demo you can see under Projects: eliminating heavy 15 MB PDFs that diners cannot open on their phones. I build your ultra-fast HTML digital menu, set up a verified Google Maps profile, and handle or optimize your social channels (Instagram/Facebook) to fill your tables without paying commissions to delivery apps.",
     targetAudience:
       "Small bars, pizzerias, family restaurants, cafes, bakeries, neighborhood stores, and local professionals without a website or with an outdated online presence.",
     timeline: "3 to 5 business days",
@@ -99,30 +99,10 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
       "Technical maintenance, hosting, menu price updates, and support included",
     ],
     amortizationPoints: [
-      {
-        title: "Immediate ROI with only 3-4 orders per month",
-        metric: "3 to 4 orders / month",
-        description:
-          "In hospitality and retail, the profit margin of just 3-4 takeaway orders or a couple of weekend tables completely covers the monthly service fee.",
-      },
-      {
-        title: "Top ranking on Google Maps and proximity search",
-        metric: "Google Maps presence",
-        description:
-          "Many people searching for 'where to eat' or 'restaurants near me' on their phone head to a nearby venue the same day. A well-kept Google Maps listing with opening hours and a direct WhatsApp contact makes it easy for them to choose you.",
-      },
-      {
-        title: "Goodbye to bulky PDFs that lose customers at tables",
-        metric: "Fast mobile loading",
-        description:
-          "Heavy PDF menus fail to load on weak mobile data connections. A clean, native HTML web menu loads instantly, keeps customers happy, and boosts drink and dessert orders.",
-      },
-      {
-        title: "100% independence from delivery app commissions",
-        metric: "Save 25% - 35%",
-        description:
-          "Third-party delivery platforms take up to 35% of every order. With your direct WhatsApp menu, customers order straight from you, protecting your margins.",
-      },
+      { title: "Recovering the cost with extra orders", metric: "3 to 4 orders a month", description: "The margin from a few extra orders or bookings can help cover the monthly fee; the result depends on each business." },
+      { title: "Presence in local searches", metric: "Google Maps and nearby searches", description: "An up-to-date listing with opening hours and contact details makes it easier to find the business from a phone." },
+      { title: "A web menu that works on mobile", metric: "No heavy PDF to download", description: "An HTML menu opens in the browser and can show product and allergen information." },
+      { title: "Managing the online presence", metric: "Website and social profiles", description: "Updating profiles and posts helps keep the business information current." },
     ],
     marketComparison: marketComparisonDigital,
     whyThisPrice: {
@@ -142,39 +122,31 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
     targetAudience:
       "Startups, professionals, consultants, SaaS creators, and companies running paid ads or launching new products.",
     timeline: "5 to 7 business days",
-    creationPrice: "From €490",
-    annualTotal: "€1,270 1st year (creation + 12 months proactive maintenance)",
-    dailyCostEquivalent: "~€3.48/day during the first year",
+    creationPrice: "From €390",
+    annualTotal: "€750 1st year (creation + 12 months proactive maintenance)",
+    dailyCostEquivalent: "~€2.05/day during the first year",
     amortizationSummary: "Recovers investment with 1 or 2 new client acquisitions.",
     ctaText: "Launch My Landing Page",
     features: [
       "Ultra-fast static HTML architecture powered by Astro and modern CSS",
-      "100/100 Google Lighthouse score across Performance, SEO, and Accessibility",
+      "Target of 100/100 in Lighthouse (performance, SEO and best practices)",
       "Clear call-to-action sections with accessible contact and lead capture forms",
       "Open Graph cards and social media preview assets for Twitter, LinkedIn, and WhatsApp",
-      "Integrated lightweight analytics without cookie banners or GDPR friction",
-      "Continuous technical maintenance, hosting on global CDN edge, and SSL included",
+      "Accessible contact form with anti-spam protection and no CAPTCHA",
+      "Active technical maintenance included (required, one-year minimum term)",
     ],
     amortizationPoints: [
-      {
-        title: "Lower cost per acquisition on Google & Meta Ads",
-        metric: "-30% ad bounce rate",
-        description:
-          "Google Ads rewards high-speed landing pages with better Quality Scores, directly lowering your cost per click (CPC) and boosting ad rankings.",
-      },
-      {
-        title: "Higher conversion rate from visitors to clients",
-        metric: "+25% conversion lift",
-        description:
-          "Slow pages lose visitors before they read anything. A fast page gets your value proposition in front of every visitor straight away.",
-      },
+      { title: "Winning new clients", metric: "Depends on each business", description: "Enquiries arriving through the website can help recover the investment, depending on the value and conversion of each one." },
+      { title: "Performance and ease of use", metric: "Targets agreed for the project", description: "A fast page can make browsing easier; results depend on the content, the device and the connection." },
+      { title: "Licence and hosting costs", metric: "Check the total yearly cost", description: "A static architecture can reduce reliance on plugins, depending on the needs and the external services chosen." },
+      { title: "Technical continuity", metric: "Maintenance included in the fee", description: "Technical follow-up covers updates and incidents as set out in the agreed plan." },
     ],
     marketComparison: [
       {
         name: "Custom High-Performance Landing Page",
-        priceRange: "€490 upfront + €65/month",
+        priceRange: "€390 upfront + €30/month",
         speedLighthouse: "Target: 95-100",
-        maintenanceCost: "€65/month included",
+        maintenanceCost: "€30/month included",
         hiddenCosts: "€0",
         codeOwnership: "100% yours",
         summary: "Lightweight, ultra-fast, and focused on conversions.",
@@ -206,39 +178,31 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
     targetAudience:
       "Mid-sized businesses, engineering teams, logistics operations, and startups that require reliable custom software.",
     timeline: "3 to 6 weeks",
-    creationPrice: "From €1,850",
-    annualTotal: "€3,290 1st year (architecture, development + 12 months maintenance)",
-    dailyCostEquivalent: "~€9.00/day during the first year",
+    creationPrice: "From €1,950",
+    annualTotal: "€3,090 1st year (architecture, development + 12 months maintenance)",
+    dailyCostEquivalent: "~€8.47/day during the first year",
     amortizationSummary: "Eliminates hundreds of manual operational hours each month.",
     ctaText: "Discuss Web Application",
     features: [
       "Modular frontend architecture built with Angular (Standalone Components & Signals)",
-      "Strict TypeScript end-to-end, guaranteeing type safety and minimal runtime bugs",
+      "Strict TypeScript end to end, without any",
       "Scalable REST API integration with robust authentication and state management",
-      "Smooth 60 FPS performance, reactive tables, and real-time interactive dashboards",
+      "Reactive state management with RxJS and Signals",
       "Full WCAG 2.2 AA accessibility and cross-device responsive ergonomics",
       "Proactive code maintenance, dependency updates, and feature iteration support",
     ],
     amortizationPoints: [
-      {
-        title: "Drastic reduction in manual errors and admin overhead",
-        metric: "15+ hours saved / week",
-        description:
-          "Automating repetitive internal processes and incident workflows frees your team to focus on revenue-generating core business tasks.",
-      },
-      {
-        title: "Enterprise-grade reliability without vendor lock-in",
-        metric: "Built to last",
-        description:
-          "Modular code ensures that your software can evolve gracefully for years without expensive rewrites.",
-      },
+      { title: "Task automation", metric: "Savings depend on use", description: "An interface built around the team's processes can reduce manual tasks and switching between tools." },
+      { title: "Modular architecture", metric: "Ready to evolve", description: "TypeScript and standalone components help keep the code organised as the application grows." },
+      { title: "Smooth interaction", metric: "Performance checked within scope", description: "Reactive state management allows interfaces that respond to what the user does." },
+      { title: "An alternative to hiring in-house", metric: "Quoted per project", description: "Custom development has an agreed scope and cost; it does not automatically replace an in-house team." },
     ],
     marketComparison: [
       {
         name: "Custom Angular / TypeScript Web App",
-        priceRange: "€1,850 upfront + €120/month",
+        priceRange: "€1,950 upfront + €95/month",
         speedLighthouse: "95+ on web metrics, 60 FPS smooth interactions",
-        maintenanceCost: "€120/month (ongoing updates, bug fixes, performance monitoring)",
+        maintenanceCost: "€95/month (ongoing updates, bug fixes, performance monitoring)",
         hiddenCosts: "€0",
         codeOwnership: "Full repository ownership and intellectual property",
         summary: "Clean, robust, and scalable software built specifically for your exact workflow.",
@@ -270,9 +234,9 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
     targetAudience:
       "E-commerce stores, high-traffic portals, marketing agencies, and corporate websites needing speed optimization.",
     timeline: "3 to 5 business days",
-    creationPrice: "From €390",
-    annualTotal: "€810 1st year (audit, remediation + 12 months monitoring)",
-    dailyCostEquivalent: "~€2.21/day during the first year",
+    creationPrice: "From €450",
+    annualTotal: "€918 1st year (audit, remediation + 12 months monitoring)",
+    dailyCostEquivalent: "~€2.52/day during the first year",
     amortizationSummary: "Recovers cost immediately via improved organic search rankings and lower bounce rates.",
     ctaText: "Request Performance Audit",
     features: [
@@ -284,25 +248,17 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
       "Continuous monthly performance monitoring to prevent regression after updates",
     ],
     amortizationPoints: [
-      {
-        title: "Direct Google SEO ranking boost via Core Web Vitals",
-        metric: "Top SEO signal",
-        description:
-          "Google uses page speed as an official ranking factor. Passing Core Web Vitals moves your site ahead of slower competitors.",
-      },
-      {
-        title: "Immediate reduction in bounce rate",
-        metric: "Fewer abandoned visits",
-        description:
-          "Many mobile visitors leave if a page takes too long to load. Speed optimization stops those lost visits.",
-      },
+      { title: "Search visibility", metric: "Depends on the site and its competitors", description: "Improving Core Web Vitals can help the user experience, but does not guarantee changes in ranking." },
+      { title: "Accessibility", metric: "WCAG review within scope", description: "The audit identifies barriers and lets you prioritise fixes; compliance depends on the implementation and the final content." },
+      { title: "Campaign efficiency", metric: "Measured against your goals", description: "Page speed is one of several factors that affect how campaigns perform." },
+      { title: "Mobile experience", metric: "Less friction", description: "Cutting load times and fixing interaction problems can improve the experience, without guaranteeing a particular conversion rate." },
     ],
     marketComparison: [
       {
         name: "Hands-on Technical Performance Remediation",
-        priceRange: "€390 upfront + €35/month",
+        priceRange: "€450 upfront + €39/month",
         speedLighthouse: "Target: Green Core Web Vitals",
-        maintenanceCost: "€35/month for continuous monitoring",
+        maintenanceCost: "€39/month for continuous monitoring",
         hiddenCosts: "€0",
         codeOwnership: "Code changes implemented directly in your repository",
         summary: "Tangible, verifiable speed gains applied by an experienced web engineer.",
@@ -335,38 +291,30 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
       "Development agencies, software teams, and growing projects seeking reliable, hands-off release processes.",
     timeline: "2 to 4 business days",
     creationPrice: "From €350",
-    annualTotal: "€830 1st year (setup + 12 months pipeline maintenance)",
-    dailyCostEquivalent: "~€2.27/day during the first year",
+    annualTotal: "€770 1st year (setup + 12 months pipeline maintenance)",
+    dailyCostEquivalent: "~€2.11/day during the first year",
     amortizationSummary: "Eliminates deployment errors and saves dozens of developer hours every month.",
     ctaText: "Automate My Deployments",
     features: [
       "Custom GitHub Actions YAML workflows tailored to your frontend/backend stack",
       "Automated unit testing, linting (ESLint), and strict TypeScript build validation",
-      "Atomic zero-downtime deployments to modern platforms (Vercel, Cloudflare, Netlify, VPS)",
-      "Dependency caching for rapid build times (<60 seconds per run)",
-      "Automated rollback strategies and secret management (API keys, environment variables)",
+      "Continuous deployment with preview builds on each pull request",
+      "Lighthouse CI audit that stops the build if metrics get worse",
+      "Automated dependency management with Dependabot",
       "Monthly pipeline maintenance, runner dependency upgrades, and security advisory alerts",
     ],
     amortizationPoints: [
-      {
-        title: "Eliminate costly production release outages",
-        metric: "Zero downtime",
-        description:
-          "Catch bugs and broken types before they ever reach production users, eliminating emergency weekend debugging sessions.",
-      },
-      {
-        title: "Deploy updates in seconds, not hours",
-        metric: "10x faster shipping",
-        description:
-          "Push code to Git and let automation handle building, testing, and deploying globally.",
-      },
+      { title: "Less manual publishing work", metric: "Savings depend on release frequency", description: "Automation removes manual steps; the time saved depends on the process and how often you publish." },
+      { title: "Service continuity", metric: "Deploys gated by checks", description: "A pipeline can keep the live version in place if a check fails, depending on the provider and configuration." },
+      { title: "Early error detection", metric: "Automated checks", description: "Tests and checks run before publishing to catch certain problems in advance." },
+      { title: "Previewing changes", metric: "Review before publishing", description: "Preview builds let you review changes before merging them, where the platform offers it." },
     ],
     marketComparison: [
       {
         name: "Tailored GitHub Actions CI/CD Pipeline",
-        priceRange: "€350 upfront + €40/month",
-        speedLighthouse: "Builds execute in under 60 seconds with cached dependencies",
-        maintenanceCost: "€40/month (runner health, dependency updates, workflow fixes)",
+        priceRange: "€350 upfront + €35/month",
+        speedLighthouse: "Automated audit built into the pipeline",
+        maintenanceCost: "€35/month (runner health, dependency updates, workflow fixes)",
         hiddenCosts: "€0",
         codeOwnership: "Workflows live directly in your .github/workflows directory",
         summary: "Professional DevOps automation built on industry best practices.",

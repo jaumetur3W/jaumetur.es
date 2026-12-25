@@ -1,4 +1,5 @@
 ---
+import { euro as money } from "@/utils/money";
 import { Icon } from "astro-icon/components";
 import Layout from "@/layouts/Layout.astro";
 import CtaBand from "@/components/cta-band.astro";
@@ -37,7 +38,7 @@ const s = getLocalizedService(service, loc);
 const p = getLocalizedService(prev, loc);
 const n = getLocalizedService(next, loc);
 const monthly = (v: number) => (isEn ? `€${v}/month` : `${v} €/mes`);
-const euro = (v: number) => (isEn ? `€${v.toLocaleString("en-US")}` : `${v.toLocaleString("es-ES")} €`);
+const euro = (n: number) => money(n, isEn);
 const siteUrl = "https://jaumetur.es";
 
 // Lecturas del blog que apoyan cada servicio (enlazado interno con sentido temático)

@@ -21,27 +21,28 @@ image: {
 }
 ---
 
-## Una plantilla para probar una experiencia de pizzería
+## Problema
 
-La web publicada se identifica como una **plantilla de demostración**, no como un restaurante real. La carta, los precios, las reseñas, la ubicación, los horarios y los datos de contacto son ejemplos y necesitan información real antes de cualquier uso comercial.
+Muchas pizzerías enseñan la carta en un PDF que cuesta leer en el móvil y no tienen nada para que el cliente repita.
 
-La demo reúne una carta de pizzas con alérgenos, una cesta para recogida o entrega a domicilio y un recorrido visual de fidelización.
+## Solución
 
-## Pizza Pass
+Demo de un restaurante ficticio con carta digital y alérgenos, cesta que prepara un mensaje de WhatsApp, código QR para las mesas y una tarjeta de sellos (Pizza Pass) con vistas que imitan Apple Wallet y Google Wallet. No emite pases reales ni cobra nada.
 
-Pizza Pass presenta una tarjeta digital con sellos acumulados, progreso hacia una pizza de regalo y vistas estilizadas de Apple Wallet y Google Wallet. La página permite cambiar el nombre que aparece en el pase y simular la incorporación de un sello.
+## Capturas
 
-La demo no acredita la emisión de un pase Wallet real ni la conexión con una API de Apple o Google. El progreso es de muestra; no está vinculado a compras ni a una cuenta persistente.
+<figure>
+  <img src="/img/real/pizzeria-web.webp" alt="Portada de la demo Ristorante Borgia" width="1200" height="750" loading="lazy" decoding="async" />
+  <figcaption>Portada de la demo</figcaption>
+</figure>
 
-## Otras interacciones
+## Resultado comprobable
 
-- **Carta digital:** productos por categorías, precios de ejemplo e información orientativa sobre alérgenos.
-- **Cesta y pedido:** flujos de recogida o entrega a domicilio que preparan un mensaje para WhatsApp. La configuración publicada todavía contiene datos de contacto ficticios.
-- **Código QR para mesas:** acceso rápido a la carta desde la mesa.
-- **Ubicación y opiniones:** secciones demostrativas que requieren una dirección, una ficha de Google y reseñas reales.
+La demo está publicada y se identifica como plantilla, con datos de ejemplo. [Abrir la demo](https://jaumetur3w.github.io/pizzeria_xativa/).
 
-## Arquitectura y límites
+<details>
+<summary>Detalles técnicos</summary>
 
-La página utiliza HTML y JavaScript en el navegador, con Tailwind CSS cargado desde una CDN. Las interacciones del pase y de la cesta son demostrativas; no hay ninguna integración de backend o pagos confirmada.
+HTML y JavaScript en el navegador, con Tailwind CSS desde una CDN. Sin backend ni pagos.
 
-He revisado la URL publicada y los textos de la página. Por eso, el caso describe únicamente el prototipo observable: no declara conversiones, puntuaciones de rendimiento ni disponibilidad de pedidos reales.
+</details>

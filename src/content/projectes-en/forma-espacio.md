@@ -22,16 +22,28 @@ image: {
 }
 ---
 
-## An Exploration of Space & Matter
+## Problem
 
-FORMA / ESPACIO is an architectural visual portfolio centered on spatial research, material honesty, and understated modernism. The site presents concept monographs including *Casa Silencio*, *Materia Viva*, *Umbral*, and *Paisaje Interior*.
+A creative studio needs its projects to be seen calmly, without looking like a generic catalogue.
 
-## Creative Process
+## Solution
 
-The editorial layout guides visitors through three foundational phases of architectural inquiry: observe, research, and experiment. It explores how built physical space serves as a tangible expression of philosophy.
+Demo of an editorial art and architecture portfolio with sample projects and a description of the working process.
 
-## Links
+## Screenshots
 
-- [Explore Live Showcase](https://jaumetur3w.github.io/arq_web/)
-- [View GitHub Repository](https://github.com/jaumetur3W/arq_web)
+<figure>
+  <img src="/img/real/forma-espacio-web.webp" alt="Art and architecture portfolio demo home" width="1200" height="750" loading="lazy" decoding="async" />
+  <figcaption>Demo home page</figcaption>
+</figure>
 
+## What you can check
+
+The demo and its [source code](https://github.com/jaumetur3W/arq_web) are public. [Open the demo](https://jaumetur3w.github.io/arq_web/).
+
+<details>
+<summary>Technical details</summary>
+
+HTML, CSS and JavaScript.
+
+</details>

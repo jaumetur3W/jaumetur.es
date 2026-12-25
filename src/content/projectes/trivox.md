@@ -10,7 +10,7 @@ year: "2026"
 client: "Proyecto propio · juego web"
 badge: "Juego web · Multijugador en tiempo real"
 statLabel: "Cobertura de tests"
-statValue: "170 tests · 100 % en la lógica"
+statValue: "190 tests · 100 % de la lógica"
 verificationMethod: "Partida jugable en la web publicada y suite de tests con Vitest, con umbral de cobertura obligatorio en la configuración del proyecto"
 liveUrl: "https://projecte-joc-vanilla.vercel.app"
 githubUrl: "https://github.com/jaumetur3W/trivox"
@@ -22,52 +22,31 @@ image: {
 }
 ---
 
-## Un juego de palabras sobre un tablero de triángulos
+## Problema
 
-TRIVOX es un juego web para hasta cuatro jugadores inspirado en la mecánica de cerrar triángulos. El tablero es un hexágono lleno de letras: eliges dos letras vecinas, escribes una palabra en castellano que empiece por la primera y acabe por la segunda, y se dibuja una línea de tu color. Quien pone la tercera línea de un triángulo se lo queda, aunque las otras dos sean del rival.
+Un juego de palabras por turnos deja a quien espera sin nada que hacer. El reto era que varias personas jugaran a la vez sin pisarse.
 
-No hay turnos: todos juegan a la vez. Si varios van a por la misma línea, se la queda quien envíe antes, y esa decisión la toma la base de datos.
+## Solución
 
-## Qué puedes hacer
+Juego web para dos a cuatro jugadores: se unen letras vecinas con palabras en castellano para cerrar triángulos. Tiene partidas online, bot con cuatro niveles, speedrun semanal, cuentas y ranking. Si dos personas quieren la misma línea, decide la base de datos.
 
-- **Partidas contra otra persona, online:** pueden jugar hasta cuatro personas, y cada partida se comparte en tiempo real entre todas.
-- **Partidas contra un bot:** cuatro niveles (fácil, medio, difícil y experto) que cambian la velocidad, el vocabulario y si busca cerrar triángulos.
-- **Opciones de partida:** tres tamaños de tablero (7, 19 o 37 letras), contrarreloj de 1, 3 o 5 minutos o hasta llenar el tablero, y longitud mínima de palabra de 4 a 7 letras.
-- **Puntuación con matices:** cada letra suma, las palabras raras puntúan más, cerrar un triángulo da +100 y una letra dorada aparece al final de la partida con +50 para quien la use primero.
-- **Speedrun semanal:** un tablero idéntico para todos que cambia cada lunes. Hay que dibujar las 12 líneas en el menor tiempo posible, y el tiempo lo mide el servidor. Al acabar se genera una imagen para compartir que no revela letras ni palabras.
-- **Cuentas y ranking:** registro con nombre y contraseña, y ranking de los mejores jugadores y de los mejores tiempos de la semana.
+## Capturas
 
-## Arquitectura
+<figure>
+  <img src="/img/preview-trivox.webp" alt="Tablero de TRIVOX durante una partida contra el bot" width="1200" height="750" loading="lazy" decoding="async" />
+  <figcaption>Partida contra el bot</figcaption>
+</figure>
 
-El frontend es **JavaScript vanilla** con módulos ES, HTML, CSS y SVG, empaquetado con **Vite**. El backend es **Supabase** (Auth, Postgres y Realtime), pero **sin usar su SDK**: la comunicación se hace con `fetch` y `WebSocket` nativos.
+## Resultado comprobable
 
-El código se divide en tres capas con una separación clara:
+Se puede [jugar en la web publicada](https://projecte-joc-vanilla.vercel.app) y [leer el código](https://github.com/jaumetur3W/trivox). El 25/12/2026 pasaban las 190 pruebas, con el 100 % de cobertura de la lógica del juego y la comunicación; la interfaz no se prueba.
 
-- `game/`: lógica pura del juego (tablero, reglas, puntuación, bot, speedrun). No toca el DOM ni la red.
-- `api/`: comunicación con Supabase (autenticación, funciones de Postgres y cliente de Realtime).
-- `pages/`: la interfaz, que se limita a pintar.
+<details>
+<summary>Detalles técnicos</summary>
 
-Las funciones reciben desde fuera lo que no controlan (`fetch`, `WebSocket`, la hora y el azar), y por eso se pueden probar sin navegador ni servidor.
+- JavaScript sin frameworks, Vite y SVG. Supabase (Auth, PostgreSQL y Realtime) usado con `fetch` y `WebSocket`, sin su SDK.
+- Se guardan las jugadas y el tablero se reconstruye a partir de ellas.
+- Las tablas tienen seguridad por filas y cada jugada la valida una función de PostgreSQL.
+- Límite conocido: el diccionario y los puntos extra los decide el navegador, así que alguien podría hacer trampas llamando a la API a mano.
 
-### Una decisión de diseño: se guardan las jugadas, no el tablero
-
-Para saber cómo está una partida se parte del tablero vacío y se aplican sus jugadas en orden. Cada jugada es un `INSERT` pequeño, si alguien recarga la página recupera la partida entera y todos los jugadores llegan siempre al mismo estado. El ranking tampoco se guarda: se calcula a partir de las partidas terminadas.
-
-### Tiempo real
-
-El WebSocket solo avisa de que hay novedades; la fuente de la verdad es siempre la base de datos. Además, los clientes preguntan cada 3 segundos por si se ha perdido algún aviso.
-
-### Seguridad en la base de datos
-
-El navegador nunca escribe directamente en las tablas de partidas. Tienen RLS activado y todo pasa por funciones de Postgres, que validan cada jugada (jugador, vecindad de letras, línea libre, longitud, palabra no repetida). Si varios jugadores reclaman la misma línea a la vez, la función bloquea la fila de la partida y decide quién llegó primero.
-
-## Calidad y despliegue
-
-- **170 tests unitarios con Vitest.** La lógica del juego y la comunicación con el servidor tienen 100 % de cobertura, configurado como mínimo obligatorio: si baja, los tests fallan. La interfaz no se prueba.
-- **Hook `pre-push`** que pasa los tests con cobertura antes de subir cambios.
-- **GitHub Actions:** en cada push a `main` vuelve a pasar los tests y, solo si pasan, aplica a Supabase las migraciones nuevas.
-- **Vercel:** ejecuta los tests antes de compilar. Si fallan, no se publica.
-
-## Límites conocidos
-
-El diccionario, la rareza de las palabras y los puntos extra los decide el cliente, tal como planteaba el enunciado del proyecto. Alguien que llamara a la API a mano podría ocupar líneas con palabras inventadas o sumarse puntos extra. Una versión más segura movería el diccionario y el cálculo de bonus a la función `play_move` de la base de datos.
+</details>

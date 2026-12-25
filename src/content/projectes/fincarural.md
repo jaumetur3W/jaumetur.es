@@ -22,21 +22,28 @@ image: {
 }
 ---
 
-## Una experiencia digital para el turismo rural exclusivo
+## Problema
 
-**Mas de l'Alzina** es una propuesta web diseñada para fincas mediterráneas, alojamientos rurales de alta gama y espacios de celebración o retiros de empresa en el interior de Valencia.
+Una finca para estancias y celebraciones necesita enseñar los espacios y recoger consultas sin depender solo de portales.
 
-El proyecto combina una dirección de arte cuidada —con tipografías editoriales elegantes (*Cormorant Garamond* y *Plus Jakarta Sans*) y una paleta cromática cálida inspirada en la piedra y la cal— con una experiencia de navegación fluida desarrollada en React y TypeScript.
+## Solución
 
-## Funcionalidades principales
+Demo de una finca conceptual, Mas de l'Alzina, que no está abierta al público: presentación de espacios, experiencias y un formulario de consulta de disponibilidad.
 
-- **Presentación editorial de los espacios:** Galerías visuales detalladas de las habitaciones, zonas comunes, patios exteriores y espacios para celebraciones o encuentros corporativos.
-- **Catálogo de experiencias:** Información sobre actividades locales, gastronomía mediterránea, bienestar y rutas en la naturaleza.
-- **Formulario de solicitud y reserva:** Flujo accesible y directo para que los visitantes puedan consultar disponibilidad para estancias privadas o eventos exclusivos.
-- **Rendimiento y adaptabilidad móvil:** Diseño totalmente adaptativo (*responsive*) pensado para una carga ágil y una navegación intuitiva en smartphones y tablets.
+## Capturas
 
-## Enlaces del proyecto
+<figure>
+  <img src="/img/real/fincarural-web.webp" alt="Portada de la demo Mas de l'Alzina" width="1200" height="750" loading="lazy" decoding="async" />
+  <figcaption>Portada de la demo</figcaption>
+</figure>
 
-- [Ver la web en directo](https://jaumetur3w.github.io/fincarural_web/#/)
-- [Explorar el código fuente en GitHub](https://github.com/jaumetur3W/fincarural_web)
+## Resultado comprobable
 
+La demo y su [código](https://github.com/jaumetur3W/fincarural_web) son públicos. [Abrir la demo](https://jaumetur3w.github.io/fincarural_web/#/).
+
+<details>
+<summary>Detalles técnicos</summary>
+
+React, TypeScript y Tailwind CSS.
+
+</details>

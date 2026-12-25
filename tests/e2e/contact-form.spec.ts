@@ -89,7 +89,7 @@ test.describe("Contact form", () => {
       access_key: "test-key",
       name: "Persona de prueba",
       email: "prueba@example.com",
-      service: "Digitalización local",
+      service: "Web o carta para bar o comercio",
     });
   });
 

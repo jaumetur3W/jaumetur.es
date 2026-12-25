@@ -81,7 +81,7 @@ test.describe("Critical User Journeys & Technical Quality", () => {
     await sheet.locator('label[for="q-svc-2"]').click();
     await expect(sheet.locator('[data-panel="2"]')).toBeVisible();
     await expect(sheet.locator('[data-panel="0"]')).toBeHidden();
-    await expect(sheet.locator('[data-panel="2"]')).toContainText("1950");
+    await expect(sheet.locator('[data-panel="2"]')).toContainText("1.950");
     await expect(sheet.locator('[data-panel="2"] a.btn')).toHaveAttribute("href", /\/contact\/\?(?:service|servei)=angular-webapp/);
   });
 
@@ -192,7 +192,7 @@ test.describe("Critical User Journeys & Technical Quality", () => {
     // Click EN to navigate
     await enLink.click();
     await expect(page).toHaveURL("/en/about/");
-    await expect(page.locator("h1")).toContainText("Jaume Tur, web developer in Xàtiva and Valencia");
+    await expect(page.locator("h1")).toContainText("I build your business website");
 
     const englishDesktopNav = page.locator("nav[aria-label='Main navigation']");
     await expect(englishDesktopNav.locator('a[href="/en/pricing/"]')).toHaveText("Services");
