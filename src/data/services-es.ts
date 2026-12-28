@@ -232,9 +232,9 @@ const marketComparisonCicd = [
 
 export const servicesCopyEs: Record<string, ServiceCopy> = {
   "digitalitzacio-local": {
-    name: "Digitalización local y carta web (bares y comercios)",
+    name: "Digitalización local y carta web",
     badge: "Propuesta destacada · Más recomendada",
-    tagline: "La solución para pequeños bares, pizzerías, cafeterías y comercios locales que quieren atraer clientes desde Google Maps y las redes sociales.",
+    tagline: "Una carta fácil de consultar desde el móvil, presencia en Google y vías directas de contacto para tu negocio.",
     description: "Parte de la demo de pizzería que puedes ver en Proyectos: sustituye los PDF pesados por una carta interactiva en HTML, optimiza la ficha de Google Maps y permite crear o gestionar perfiles sociales para dar visibilidad al negocio sin comisiones de terceros.",
     targetAudience: "Pequeños bares, pizzerías, restaurantes familiares, cafeterías, panaderías, comercios de barrio y autónomos con una presencia digital escasa o desactualizada.",
     timeline: "De 3 a 5 días laborables",
@@ -263,9 +263,9 @@ export const servicesCopyEs: Record<string, ServiceCopy> = {
     marketComparison: marketComparisonDigital,
   },
   "landing-page": {
-    name: "Landing page de alto rendimiento",
+    name: "Landing page",
     badge: "Precio reducido · Máxima conversión",
-    tagline: "Web corporativa muy rápida, diseñada para captar clientes desde el primer día y posicionarse en Google.",
+    tagline: "Una página rápida y clara para presentar tu servicio y facilitar que te contacten.",
     description: "Webs corporativas y páginas de lanzamiento rápidas, optimizadas para convertir visitas en contactos y mejorar la presencia en Google Maps y las búsquedas locales.",
     targetAudience: "Autónomos, pymes, clínicas, despachos y startups que buscan autoridad y captar clientes de forma eficaz.",
     timeline: "De 1 a 2 semanas",
@@ -293,9 +293,9 @@ export const servicesCopyEs: Record<string, ServiceCopy> = {
     marketComparison: marketComparisonLanding,
   },
   "angular-webapp": {
-    name: "Aplicación web SPA con Angular",
+    name: "Aplicación web a medida",
     badge: "Aplicaciones reactivas y SaaS",
-    tagline: "Desarrollo de portales web a medida: plataforma interactiva y escalable para productos SaaS y gestión operativa, conectada a tu backend.",
+    tagline: "Portales y paneles de gestión con Angular, conectados a tus sistemas y adaptados a tus procesos.",
     description: "Desarrollo de portales web y aplicaciones reactivas con el estándar actual de Angular, Signals, componentes standalone y arquitectura modular,, integradas con tu API REST o plataforma backend.",
     targetAudience: "Empresas tecnológicas, pymes en digitalización y equipos de producto que necesitan paneles, plataformas SaaS o herramientas de gestión.",
     timeline: "De 3 a 6 semanas",
@@ -323,9 +323,9 @@ export const servicesCopyEs: Record<string, ServiceCopy> = {
     marketComparison: marketComparisonAngular,
   },
   "performance-audit": {
-    name: "Optimización y accesibilidad (auditoría y corrección)",
+    name: "Rendimiento y accesibilidad",
     badge: "Auditoría y corrección integral",
-    tagline: "Solución de problemas de lentitud, Core Web Vitals y accesibilidad WCAG.",
+    tagline: "Reviso el rendimiento y la accesibilidad de tu web, y corrijo los problemas incluidos en el alcance.",
     description: "Análisis de código y recursos para localizar cuellos de botella, reducir JavaScript innecesario y mejorar el cumplimiento de los requisitos de accesibilidad.",
     targetAudience: "Sitios web en producción con pérdida de tráfico orgánico, avisos de Google Search Console o requisitos de accesibilidad WCAG 2.2.",
     timeline: "De 3 a 7 días laborables",
@@ -352,9 +352,9 @@ export const servicesCopyEs: Record<string, ServiceCopy> = {
     marketComparison: marketComparisonAudit,
   },
   "cicd-devops": {
-    name: "Pipelines CI/CD y automatización",
+    name: "Automatización CI/CD",
     badge: "Fiabilidad y despliegue continuo",
-    tagline: "Automatización del ciclo de entrega de código con controles de calidad y despliegues fiables.",
+    tagline: "Pruebas, validaciones y despliegues automatizados para publicar cambios de forma más sencilla y repetible.",
     description: "Automatización de validaciones, pruebas y publicaciones para reducir errores manuales y detectar regresiones antes de desplegar.",
     targetAudience: "Equipos de desarrollo, agencias y pymes que quieren publicar cambios con un proceso repetible y seguro.",
     timeline: "De 2 a 5 días laborables",

@@ -9,16 +9,22 @@ import type { ServicePackage } from "@/data/services";
 export interface Props {
   services: Array<Pick<ServicePackage, "id" | "name" | "timeline" | "creationPriceNumber" | "monthlyFeeNumber">>;
   isEn: boolean;
+  /** Muestra el precio de la oferta de lanzamiento junto a la tarifa normal. */
+  offer?: boolean;
   contactHref: (id: string) => string;
   detailHref: (id: string) => string;
 }
-const { services, isEn, contactHref, detailHref } = Astro.props;
+const { services, isEn, offer = false, contactHref, detailHref } = Astro.props;
 
 const euro = (n: number) => money(n, isEn);
 const monthly = (n: number) => (isEn ? `€${n}/mo` : `${n} €/mes`);
 const t = isEn
   ? { legend: "Pick a service", creation: "Creation (one-off)", maint: "Monthly maintenance", deadline: "Delivery", year1: "First year", cta: "Request this quote", incl: "See what's included", note: "From price. Scope and timeline are confirmed with you before starting." }
   : { legend: "Elige un servicio", creation: "Creación (pago único)", maint: "Mantenimiento mensual", deadline: "Plazo de entrega", year1: "Primer año", cta: "Pedir este presupuesto", incl: "Ver qué incluye", note: "Precios «desde». Alcance y plazo se confirman contigo antes de empezar." };
+
+const o = isEn
+  ? { creation: "Creation with the offer", maint: "Maintenance (required, 12 months)", year1: "First year with the offer", normal: "Standard rate, without the offer", note: "Domain and hosting not included.", cta: "Request a place" }
+  : { creation: "Creación con la oferta", maint: "Mantenimiento (obligatorio, 12 meses)", year1: "Primer año con la oferta", normal: "Tarifa normal, sin la oferta", note: "Dominio y alojamiento no incluidos.", cta: "Solicitar plaza" };
 
 const rules = services
   .map((_, i) => `.quote-sheet:has(#q-svc-${i}:checked) [data-panel="${i}"]{display:block}.quote-sheet:has(#q-svc-${i}:checked) label[for="q-svc-${i}"]{background:#111;color:#fff}`)
@@ -47,18 +53,21 @@ const rules = services
     {services.map((s, i) => (
       <div data-panel={i} class="stamp">
         <dl class="grid gap-2.5 text-[0.95rem]">
-          <div class="leader-row"><dt>{t.creation}</dt><span class="leader" aria-hidden="true"></span><dd class="num font-mono font-bold">{euro(s.creationPriceNumber)}</dd></div>
-          <div class="leader-row"><dt>{t.maint}</dt><span class="leader" aria-hidden="true"></span><dd class="num font-mono font-bold">{monthly(s.monthlyFeeNumber)}</dd></div>
+          <div class="leader-row"><dt>{offer ? o.creation : t.creation}</dt><span class="leader" aria-hidden="true"></span><dd class="num font-mono font-bold">{euro(offer ? 0 : s.creationPriceNumber)}</dd></div>
+          <div class="leader-row"><dt>{offer ? o.maint : t.maint}</dt><span class="leader" aria-hidden="true"></span><dd class="num font-mono font-bold">{monthly(s.monthlyFeeNumber)}</dd></div>
           <div class="leader-row"><dt>{t.deadline}</dt><span class="leader" aria-hidden="true"></span><dd class="num text-right font-semibold">{s.timeline}</dd></div>
-          <div class="leader-row border-t border-[#111111]/40 pt-2.5"><dt class="font-bold">{t.year1}</dt><span class="leader" aria-hidden="true"></span><dd class="num font-mono text-lg font-extrabold">{euro(s.creationPriceNumber + 12 * s.monthlyFeeNumber)}</dd></div>
+          <div class="leader-row border-t border-[#111111]/40 pt-2.5"><dt class="font-bold">{offer ? o.year1 : t.year1}</dt><span class="leader" aria-hidden="true"></span><dd class="num font-mono text-lg font-extrabold">{euro((offer ? 0 : s.creationPriceNumber) + 12 * s.monthlyFeeNumber)}</dd></div>
         </dl>
+        {offer && (
+          <p class="mt-3 text-[0.85rem]">{o.normal}: {t.creation.toLowerCase()} {euro(s.creationPriceNumber)}, {t.year1.toLowerCase()} {euro(s.creationPriceNumber + 12 * s.monthlyFeeNumber)}.</p>
+        )}
         <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a href={contactHref(s.id)} class="btn btn-dark">{t.cta} <span aria-hidden="true">→</span></a>
+          <a href={contactHref(s.id)} class="btn btn-dark">{offer ? o.cta : t.cta} <span aria-hidden="true">→</span></a>
           <a href={detailHref(s.id)} class="inline-flex min-h-11 items-center font-semibold underline decoration-2 underline-offset-4">{t.incl}</a>
         </div>
       </div>
     ))}
-    <p class="mt-4 text-[0.8rem] leading-snug text-white/70">{t.note}</p>
+    <p class="mt-4 text-[0.8rem] leading-snug text-white/70">{t.note}{offer && ` ${o.note}`}</p>
   </div>
 </div>
 

@@ -76,10 +76,10 @@ const marketComparisonDigital = [
 
 export const servicesCopyEn: Record<string, ServiceCopy> = {
   "digitalitzacio-local": {
-    name: "Local Digitization & Web Menu (Bars & Retail)",
+    name: "Local Digitization & Web Menu",
     badge: "Key Proposal · Most Recommended",
     tagline:
-      "The definitive solution for local bars, pizzerias, cafes, and neighborhood shops looking to attract customers from Google Maps and social media without middleman commissions.",
+      "A mobile-friendly menu, Google presence, and direct contact options for your local business.",
     description:
       "Based on the pizzeria demo you can see under Projects: eliminating heavy 15 MB PDFs that diners cannot open on their phones. I build your ultra-fast HTML digital menu, set up a verified Google Maps profile, and handle or optimize your social channels (Instagram/Facebook) to fill your tables without paying commissions to delivery apps.",
     targetAudience:
@@ -113,10 +113,10 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
   },
 
   "landing-page": {
-    name: "High-Performance Landing Page & Conversion",
+    name: "Landing page",
     badge: "Fast Turnaround · Maximum Conversion",
     tagline:
-      "High-speed landing pages engineered for product launches, ad campaigns, and professional services with 100/100 Lighthouse performance.",
+      "A fast, clear page to present your service and make it easy for people to contact you.",
     description:
       "A fast, responsive, and persuasive landing page designed to turn ad clicks and visitors into qualified leads and sales. Built with semantic HTML, zero bloat, instant loading, and accessible UX.",
     targetAudience:
@@ -169,10 +169,10 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
   },
 
   "angular-webapp": {
-    name: "Custom Web Application & Interactive Dashboard",
+    name: "Custom web application",
     badge: "Scalable Architecture · Enterprise Quality",
     tagline:
-      "Modular single-page applications and internal management tools with robust state management, REST APIs, and strict TypeScript.",
+      "Portals and management dashboards built with Angular, connected to your systems and tailored to your processes.",
     description:
       "Engineered for businesses that need more than a content website: internal operations dashboards, inventory systems, client portals, and real-time operational tools built with clean architecture and type safety.",
     targetAudience:
@@ -225,10 +225,10 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
   },
 
   "performance-audit": {
-    name: "Performance Audit & Core Web Vitals Optimization",
+    name: "Performance & accessibility",
     badge: "Diagnostic & Remediation",
     tagline:
-      "In-depth diagnostic and hands-on optimization to boost Core Web Vitals, eliminate render-blocking resources, and achieve sub-second load times.",
+      "I review your website's speed and accessibility, then fix the issues included in the agreed scope.",
     description:
       "Designed for businesses whose existing websites suffer from slow load times, high bounce rates, or poor Google rankings due to failed Core Web Vitals (LCP, CLS, INP). We pinpoint performance bottlenecks and rewrite critical assets for maximum speed.",
     targetAudience:
@@ -281,10 +281,10 @@ export const servicesCopyEn: Record<string, ServiceCopy> = {
   },
 
   "cicd-devops": {
-    name: "CI/CD Pipeline Automation & DevOps Workflow",
+    name: "CI/CD automation",
     badge: "Zero Downtime · Total Automation",
     tagline:
-      "Automated testing, linting, continuous integration, and atomic zero-downtime deployment workflows using GitHub Actions.",
+      "Automated tests, checks and deployments make releases simpler and more repeatable.",
     description:
       "Stop manual FTP uploads and stressful releases. I set up an automated DevOps pipeline that runs tests, compiles assets, and deploys your application safely every time you push code to GitHub.",
     targetAudience:
