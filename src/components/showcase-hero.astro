@@ -75,8 +75,8 @@ const [stem, ai] = name.endsWith("IA") ? [name.slice(0, -2), "IA"] : [name, ""];
   .av-shape-slant { clip-path: polygon(0 24%, 100% 0, 100% 100%, 0 100%); }
   .av-phone { position: absolute; margin: 0; padding: 0.4rem; background: #08090d; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 2.2rem; box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.7); }
   .av-phone img { display: block; width: 100%; height: auto; border-radius: 1.8rem; }
-  .av-phone-front { z-index: 2; width: 58%; right: 9%; top: 4.5rem; }
-  .av-phone-back { z-index: 1; width: 48%; left: 8%; top: 1rem; transform: rotate(-7deg); }
+  .av-phone-front { z-index: 2; width: 58%; right: 9%; top: 4.5rem; transform: translate3d(0, var(--px-y, 0px), 0); will-change: transform; }
+  .av-phone-back { z-index: 1; width: 48%; left: 8%; top: 1rem; transform: translate3d(0, var(--px-y, 0px), 0) rotate(-7deg); will-change: transform; }
 
   @media (min-width: 1024px) {
     .av-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; gap: 3.5rem; }
@@ -85,7 +85,17 @@ const [stem, ai] = name.endsWith("IA") ? [name.slice(0, -2), "IA"] : [name, ""];
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .av-phone-front { animation: av-rise 800ms var(--ease-out) both 120ms; }
-    @keyframes av-rise { from { opacity: 0; translate: 0 3rem; } to { opacity: 1; translate: 0 0; } }
+    .av-status { animation: av-fade 460ms var(--ease-out) both; }
+    .av-title { animation: av-fade 560ms var(--ease-out) both 60ms; }
+    .av-copy .pj-lede { animation: av-fade 560ms var(--ease-out) both 120ms; }
+    .av-actions { animation: av-fade 540ms var(--ease-out) both 180ms; }
+    .av-facts { animation: av-fade 560ms var(--ease-out) both 230ms; }
+    .av-shape { animation: av-shape-in 780ms var(--ease-out) both 60ms; transform-origin: bottom center; }
+    .av-phone-back { animation: av-rise-back 820ms var(--ease-out) both 100ms; }
+    .av-phone-front { animation: av-rise 860ms var(--ease-out) both 180ms; }
+    @keyframes av-fade { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+    @keyframes av-shape-in { from { opacity: 0; scale: 1 0.85; } to { opacity: 1; scale: 1 1; } }
+    @keyframes av-rise-back { from { opacity: 0; translate: -14px 2.2rem; } to { opacity: 1; translate: 0 0; } }
+    @keyframes av-rise { from { opacity: 0; translate: 0 3.2rem; } to { opacity: 1; translate: 0 0; } }
   }
 </style>

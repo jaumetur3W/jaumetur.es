@@ -130,7 +130,7 @@ const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? "";
     <select id="contact-budget" name="budget" class="field">
       <option value="a-definir" selected>{isEn ? "To be defined" : "A definir"}</option>
       <option value="menys-1k">{isEn ? "Less than €1,000" : "Menos de 1.000 €"}</option>
-      <option value="1k-3k">€1,000 - €3,000</option>
+      <option value="1k-3k">{isEn ? "€1,000 - €3,000" : "1.000 € - 3.000 €"}</option>
       <option value="mes-3k">{isEn ? "More than €3,000" : "Más de 3.000 €"}</option>
     </select>
   </div>

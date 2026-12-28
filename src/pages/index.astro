@@ -3,6 +3,8 @@ import { euro as money } from "@/utils/money";
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import CtaBand from "@/components/cta-band.astro";
+import { launchOffer } from "@/data/launch-offer";
+import HeroProjectCollage from "@/components/hero-project-collage.astro";
 import { getServicesData } from "@/data/services";
 import { getStatus, statusLabel } from "@/data/project-status";
 import { localeFromPath, localizePath } from "@/i18n";
@@ -36,120 +38,137 @@ const shortTitle = (x: string) => x.split(" — ")[0];
 const GOOGLE_PROFILE = "https://share.google/3tihWcZBWMyYHmjBp";
 const WA = "https://wa.me/34682832409?text=Hola%20Jaume,%20quiero%20informaci%C3%B3n%20sobre%20un%20proyecto";
 
+const offer = launchOffer(isEn);
 const t = isEn
   ? {
       title: "Web design and development in Valencia | Jaume Tur",
-      desc: "Custom websites, digital menus and web applications for businesses in Valencia, Xàtiva and Spain. Fixed prices and full code ownership.",
-      h1: "Custom websites and web applications, at a fixed price.",
-      lede: "I'm Jaume Tur, a web developer based in Xàtiva. I design and build your project myself, agree the scope and price in writing before starting, and hand over the code and accounts in your name.",
-      cta1: "Request a quote",
-      cta2: "Services and pricing",
-      reply: "I reply within 24 working hours.",
-      panelTitle: "Services and creation price",
+      desc: "Custom websites, digital menus and web apps for businesses in Xàtiva, Valencia and across Spain. Clear scope, fixed price and code you own. From €290.",
+      heroKicker: "CUSTOM WEB DEVELOPMENT · XÀTIVA",
+      h1Lead: "A website built for your business,",
+      h1Accent: "with a fixed price.",
+      lede: "I'm Jaume Tur, a web developer based in Xàtiva. You'll work directly with me: we agree on the scope, price and delivery date before I start. The code and accounts are yours.",
+      cta1: "Tell me about your project",
+      cta2: "Services & pricing",
+      reply: "I reply within one working day.",
+      trustTitle: "Direct contact. Clear terms.",
+      trustLead: "We agree on the scope, price and schedule before work begins. You keep the code and accounts.",
       from: "From",
-      more: "What's included",
-      allPrices: "See all plans and pricing",
-      svcTitle: "Services",
-      svcLede: "Each service has a defined scope, a published creation price and a monthly maintenance fee, with a one-year minimum term.",
-      scopeQ: "Not sure which one you need?",
-      scopeA: "Tell me about your business and I'll recommend the simplest option that solves it.",
-      whyTitle: "How I work",
+      more: "See what's included",
+      allPrices: "View pricing and terms",
+      workEyebrow: "My own projects",
+      svcTitle: "Services & pricing",
+      svcLede: "Every service lists its build price and monthly maintenance fee. Maintenance is required, with a 12-month minimum term.",
+      scopeQ: "Not sure what you need?",
+      scopeA: "Tell me what you're trying to solve. I'll point you to the simplest option that fits.",
+      serviceCtaTitle: "Not sure which plan fits?",
+      serviceCtaText: "Tell me about your business and I'll recommend what makes sense — even if that's the smallest plan.",
+      serviceCta: "Ask for a quote",
       why: [
-        { t: "Direct contact", d: "You deal with the person who designs and programs your project. No account managers or intermediaries." },
-        { t: "Code and accounts in your name", d: "You receive the Git repository, the domain and the hosting access in your name. No proprietary platform locks you in. The one commitment is the monthly maintenance, with a 12-month minimum." },
-        { t: "Scope and price in writing", d: "Before I write any code we agree what is included, the price and the delivery date." },
+        { t: "Talk to the person doing the work", d: "I design and build your project myself, from the first conversation to launch." },
+        { t: "You own the code and accounts", d: "You receive the source code and repository. The domain and hosting accounts are in your name." },
+        { t: "Agree on the details first", d: "Before work begins, we put the scope, price and delivery date in writing." },
       ],
       projTitle: "Projects",
-      projLede: "My own projects. Some you can open and try, others are still in development, and each page says which.",
-      viewStudy: "View case study",
-      allProjects: "All projects",
-      procTitle: "Process",
+      projLede: "These are my own projects, not client commissions. Each page explains what it does, its current status and what you can try.",
+      viewStudy: "Explore project",
+      allProjects: "See all projects",
+      procTitle: "How we'll work",
+      processEyebrow: "A clear path from idea to launch",
       steps: [
-        { n: "1", t: "Scope and quote", d: "We define the goals, the content and the fixed price in writing." },
-        { n: "2", t: "Design and development", d: "I build it with regular previews so you can review each stage." },
-        { n: "3", t: "Speed, accessibility and local SEO", d: "I set up your Google Business profile and tune the site so it loads quickly and can be found in local searches." },
-        { n: "4", t: "Launch and handover", d: "I publish the site and hand over the repository and every account in your name." },
+        { n: "1", t: "Talk it through", d: "We define what the site needs to do, what it includes and the agreed price." },
+        { n: "2", t: "Design and build", d: "I develop the site and share previews so you can give feedback as we go." },
+        { n: "3", t: "Review and refine", d: "We check the agreed scope, mobile experience, performance and accessibility before launch." },
+        { n: "4", t: "Launch and handover", d: "I publish the site and hand over the source code, repository and account access." },
       ],
-      launchTitle: "Launch offer: three places this quarter",
-      launchText: "I take on three local businesses in Valencia to build reference case studies. I don't charge the creation fee: you only pay for the domain and hosting, and you let me publish the case study. Terms are agreed in writing before starting.",
-      launchNote: "A limited offer. Standard rates still apply to every other project.",
-      launchCta: "Apply for a place",
-      aboutTitle: "Jaume Tur, web developer in Xàtiva",
-      aboutText: "I build fast, accessible websites that help visitors become customers. I have completed the Web Application Development studies (CFGS DAW, diploma pending) and hold the Microcomputer Systems and Networks certificate (GM SMX).",
-      aboutCta: "More about how I work",
-      reviews: "Google profile and reviews",
-      reviewsText: "Check what is published about me on Google, or leave your opinion if we have worked together.",
-      faqTitle: "Frequently asked questions",
+      launchTitle: offer.title,
+      launchText: offer.text,
+      launchNote: "Three places are available this quarter. Standard rates apply to other projects.",
+      launchCta: "Ask about the offer",
+      aboutTitle: "I'm Jaume Tur, a web developer in Xàtiva",
+      aboutText: "I work with businesses in Valencia and projects across Spain. I build fast, accessible websites and useful digital products. I studied Web Application Development (CFGS DAW; diploma pending) and hold a Microcomputer Systems and Networks certificate (GM SMX).",
+      aboutEyebrow: "A little about me",
+      aboutCta: "More about working together",
+      reviews: "View my Google profile",
+      reviewsText: "See my Google profile and published reviews. If we've worked together, you can leave one too.",
+      faqTitle: "Common questions",
       faqs: [
-        { q: "Do I need to know anything about technology?", a: "No. You describe your business in your own words, by phone or WhatsApp, and I take care of the technical side. You won't have to touch any code or settings." },
-        { q: "What if I'm not sure what content to include?", a: "That's normal and part of the job. I'll advise on what to include (photos, services, opening hours, location) and help you organise it, even if you only have a few ideas." },
-        { q: "How does the launch offer work?", a: "To add reference case studies to my portfolio, I build a few selected projects without charging the creation fee. In return the project is shown in my portfolio, and you only pay for the domain and hosting." },
-        { q: "What are your standard rates?", a: `Rates are published: digital menus and local setups from ${euro(priceOf("digitalitzacio-local"))}, landing pages from ${euro(priceOf("landing-page"))} and custom web applications from ${euro(priceOf("angular-webapp"))}, plus monthly maintenance.` },
-        { q: "Will I really own the code and accounts?", a: "Yes. You receive a Git repository with all the source code, and the hosting and domain accounts are in your name, with no dependence on proprietary platforms." },
-        { q: "How long does a project take?", a: "Local digitalisation and menus: 3 to 5 working days; landing pages: 1 to 2 weeks; custom applications: 3 to 6 weeks. The timeline is agreed before starting." },
-        { q: "Do you only work in Valencia?", a: "I'm based in Xàtiva and meet in person across the Valencia area, and I also work remotely with clients across Spain." },
+        { q: "Do I need to know anything about technology?", a: "No. Tell me about your business in your own words, by phone or WhatsApp, and I'll handle the technical side. You won't need to write code or configure anything." },
+        { q: "What if I don't know what content to include?", a: "That's fine. I'll help you decide what to include, such as your services, opening hours, location and photos. You don't need to have everything ready before we talk." },
+        { q: "How does the launch offer work?", a: offer.text },
+        { q: "How much does a website cost?", a: `Digital menus and local websites start at ${euro(priceOf("digitalitzacio-local"))}, landing pages at ${euro(priceOf("landing-page"))}, and custom web apps at ${euro(priceOf("angular-webapp"))}. Each service page lists its scope, maintenance fee and terms.` },
+        { q: "Will I own the code and accounts?", a: "Yes. You receive the source code and Git repository, and the domain and hosting accounts are set up in your name. The required maintenance plan has a 12-month minimum term." },
+        { q: "How long will my project take?", a: "As a guide: 3–5 working days for a local website or digital menu, 1–2 weeks for a landing page, and 3–6 weeks for a custom web app. We agree on your project's schedule before starting." },
+        { q: "Do you only work in Xàtiva and Valencia?", a: "I'm based in Xàtiva, meet clients in person around Valencia and work remotely with businesses across Spain." },
       ],
-      finalTitle: "Tell me about your project",
-      finalText: "I'll reply with a scope, a fixed price and a delivery date within 24 working hours.",
-      finalWa: "Message on WhatsApp",
-      finalForm: "Send a request",
+      finalTitle: "Have a project in mind?",
+      finalText: "Tell me what you need. I'll reply with a proposed scope, price and schedule within one working day.",
+      finalWa: "Tell me on WhatsApp",
+      finalForm: "Request a quote",
     }
   : {
       title: "Diseño web en Xàtiva y Valencia, desde 290 € | Jaume Tur",
-      desc: "Diseño web en Xàtiva (Játiva) y Valencia: webs a medida, cartas digitales y aplicaciones. Código 100 % tuyo y precio cerrado desde 290 €.",
-      h1: "Webs y aplicaciones a medida, con precio cerrado.",
-      lede: "Soy Jaume Tur, desarrollador web en Xàtiva. Diseño y programo tu proyecto yo mismo, fijo el alcance y el precio por escrito antes de empezar y te entrego el código y las cuentas a tu nombre.",
-      cta1: "Pedir presupuesto",
+      desc: "Diseño web en Xàtiva y Valencia: webs, cartas digitales y aplicaciones a medida, con precio cerrado y código a tu nombre. Desde 290 €.",
+      heroKicker: "DISEÑO Y DESARROLLO WEB · XÀTIVA",
+      h1Lead: "Una web hecha para tu negocio,",
+      h1Accent: "con precio cerrado.",
+      lede: "Soy Jaume Tur, desarrollador web en Xàtiva. Hablas conmigo desde el primer día: acordamos qué necesitas, cuánto cuesta y cuándo estará listo. El código y las cuentas quedan a tu nombre.",
+      cta1: "Cuéntame tu proyecto",
       cta2: "Ver servicios y precios",
-      reply: "Respondo en menos de 24 horas laborables.",
-      panelTitle: "Servicios y precio de creación",
+      reply: "Te respondo en menos de 24 horas laborables.",
+      trustTitle: "Trato directo. Todo claro desde el inicio.",
+      trustLead: "Definimos el alcance, el precio y el plazo antes de empezar. Al terminar, el código y las cuentas quedan en tus manos.",
       from: "Desde",
-      more: "Qué incluye",
-      allPrices: "Ver todos los precios y planes",
-      svcTitle: "Servicios",
-      svcLede: "Cada servicio tiene un alcance definido, un precio de creación publicado y una cuota mensual de mantenimiento, con permanencia mínima de un año.",
-      scopeQ: "¿No sabes cuál necesitas?",
-      scopeA: "Cuéntame tu negocio y te recomiendo la opción más sencilla que lo resuelva.",
-      whyTitle: "Cómo trabajo",
+      more: "Ver alcance",
+      allPrices: "Ver precios y condiciones",
+      workEyebrow: "Proyectos propios",
+      svcTitle: "Servicios y precios",
+      svcLede: "Cada servicio muestra el precio de creación y la cuota mensual de mantenimiento. El mantenimiento es obligatorio, con una permanencia mínima de 12 meses.",
+      scopeQ: "¿No tienes claro qué servicio encaja contigo?",
+      scopeA: "Cuéntame qué necesita tu negocio y te orientaré hacia la opción más sencilla que lo resuelva.",
+      serviceCtaTitle: "¿No sabes qué plan te encaja?",
+      serviceCtaText: "Cuéntame tu negocio y te recomiendo lo que tenga sentido, aunque sea el plan más pequeño.",
+      serviceCta: "Pedir presupuesto",
       why: [
-        { t: "Trato directo", d: "Hablas con la persona que diseña y programa tu proyecto. Sin comerciales ni intermediarios." },
-        { t: "Código y cuentas a tu nombre", d: "Recibes el repositorio Git, el dominio y los accesos del alojamiento a tu nombre. No dependes de ninguna plataforma mía. El único compromiso es la cuota de mantenimiento, con una permanencia de 12 meses." },
-        { t: "Alcance y precio por escrito", d: "Antes de escribir una línea de código acordamos qué incluye, cuánto cuesta y cuándo se entrega." },
+        { t: "Hablas con quien hace el trabajo", d: "Diseño y desarrollo tu proyecto personalmente, desde la primera conversación hasta la publicación." },
+        { t: "El código y las cuentas son tuyos", d: "Recibes el código fuente y el repositorio. El dominio y el alojamiento quedan a tu nombre." },
+        { t: "Primero, todo por escrito", d: "Antes de empezar dejamos claro qué incluye el proyecto, cuánto cuesta y cuándo se entrega." },
       ],
       projTitle: "Proyectos",
-      projLede: "Proyectos propios. Unos se pueden abrir y probar y otros siguen en desarrollo: cada ficha lo dice.",
-      viewStudy: "Ver caso de estudio",
-      allProjects: "Todos los proyectos",
-      procTitle: "Proceso",
+      projLede: "Son proyectos propios, no trabajos para clientes. En cada ficha explico qué hace, en qué estado está y qué puedes probar.",
+      viewStudy: "Explorar proyecto",
+      allProjects: "Ver todos mis proyectos",
+      procTitle: "Así trabajaremos",
+      processEyebrow: "Pasos claros, de la idea al lanzamiento",
       steps: [
-        { n: "1", t: "Alcance y presupuesto", d: "Definimos los objetivos, el contenido y el precio cerrado por escrito." },
-        { n: "2", t: "Diseño y desarrollo", d: "Lo construyo con previsualizaciones periódicas para que revises cada fase." },
-        { n: "3", t: "Velocidad, accesibilidad y SEO local", d: "Configuro tu ficha de Google Business y ajusto la web para que cargue rápido y aparezca en las búsquedas locales." },
-        { n: "4", t: "Publicación y entrega", d: "Publico la web y te entrego el repositorio y todas las cuentas a tu nombre." },
+        { n: "1", t: "Lo hablamos", d: "Definimos qué necesitas, qué incluirá el proyecto y cuál será el precio." },
+        { n: "2", t: "Diseño y desarrollo", d: "Construyo la web y te enseño los avances para que puedas revisarlos." },
+        { n: "3", t: "Revisión y ajustes", d: "Comprobamos el alcance acordado, la experiencia en móvil, el rendimiento y la accesibilidad." },
+        { n: "4", t: "Publicación y entrega", d: "Pongo la web en marcha y te entrego el código, el repositorio y los accesos." },
       ],
-      launchTitle: "Oferta de lanzamiento: tres plazas este trimestre",
-      launchText: "Acepto tres negocios locales de Valencia y comarcas para crear casos de estudio de referencia. No cobro los honorarios de creación: solo pagas el dominio y el alojamiento, y me permites publicar el caso. Las condiciones se acuerdan por escrito antes de empezar.",
-      launchNote: "Oferta limitada y temporal. Las tarifas estándar siguen vigentes para el resto de proyectos.",
-      launchCta: "Solicitar una plaza",
-      aboutTitle: "Jaume Tur, desarrollador web en Xàtiva",
-      aboutText: "Creo webs rápidas y accesibles que ayudan a convertir visitas en clientes. He cursado el ciclo de Desarrollo de Aplicaciones Web (CFGS DAW, título pendiente) y tengo el título de Sistemas Microinformáticos y Redes (GM SMX).",
-      aboutCta: "Conoce cómo trabajo",
-      reviews: "Ver perfil y reseñas en Google",
-      reviewsText: "Mira lo que hay publicado sobre mí en Google o deja tu opinión si ya hemos trabajado juntos.",
-      faqTitle: "Preguntas frecuentes",
+      launchTitle: offer.title,
+      launchText: offer.text,
+      launchNote: "Hay tres plazas disponibles este trimestre. Para el resto de proyectos se aplican las tarifas habituales.",
+      launchCta: "Consultar la oferta",
+      aboutTitle: "Soy Jaume Tur, desarrollador web en Xàtiva",
+      aboutText: "Trabajo desde Xàtiva con negocios de Valencia y proyectos de toda España. Diseño y desarrollo webs rápidas, accesibles y productos digitales útiles. He cursado el CFGS de Desarrollo de Aplicaciones Web (título pendiente) y tengo el título de Sistemas Microinformáticos y Redes (GM SMX).",
+      aboutEyebrow: "Un poco sobre mí",
+      aboutCta: "Más sobre cómo trabajo",
+      reviews: "Ver mi perfil de Google",
+      reviewsText: "Consulta mi perfil y las reseñas publicadas en Google. Si ya hemos trabajado juntos, también puedes dejar la tuya.",
+      faqTitle: "Dudas frecuentes",
       faqs: [
-        { q: "¿Necesito saber de tecnología?", a: "No. Me cuentas cómo es tu negocio con tus palabras, por teléfono o WhatsApp, y yo me encargo de la parte técnica. No tendrás que tocar código ni ajustes." },
-        { q: "¿Y si no sé qué contenido poner en mi web?", a: "Es lo normal y forma parte de mi trabajo. Te oriento sobre qué incluir (fotos, servicios, horarios, ubicación) y te ayudo a organizarlo, aunque solo tengas un par de ideas." },
-        { q: "¿Cómo funciona la oferta de lanzamiento?", a: "Para ampliar mi portfolio con casos de estudio de referencia, construyo unos pocos proyectos seleccionados sin cobrar los honorarios de creación. A cambio, el proyecto se muestra en mi portfolio y tú solo pagas el dominio y el alojamiento." },
-        { q: "¿Cuánto cuesta una página web en Valencia?", a: `Las tarifas están publicadas: digitalización local y cartas desde ${euro(priceOf("digitalitzacio-local"))}, landing pages desde ${euro(priceOf("landing-page"))} y aplicaciones web a medida desde ${euro(priceOf("angular-webapp"))}, más el mantenimiento mensual.` },
-        { q: "¿El código y las cuentas serán realmente míos?", a: "Sí. Recibes un repositorio Git con todo el código fuente, y las cuentas de alojamiento y dominio quedan a tu nombre, sin depender de plataformas propietarias." },
-        { q: "¿Cuánto se tarda en completar un proyecto?", a: "Digitalización local y cartas: 3 a 5 días laborables; landing pages: 1 a 2 semanas; aplicaciones a medida: 3 a 6 semanas. El plazo se acuerda antes de empezar." },
-        { q: "¿Haces diseño web solo en Xàtiva (Játiva) o en toda Valencia?", a: "Tengo base en Xàtiva y me desplazo para reuniones presenciales por el área de Valencia, además de trabajar en remoto con clientes de toda España." },
+        { q: "¿Tengo que saber de tecnología?", a: "No. Cuéntame cómo es tu negocio, por teléfono o WhatsApp, y yo me ocupo de la parte técnica. No tendrás que escribir código ni configurar nada." },
+        { q: "¿Y si no tengo claros los contenidos?", a: "No pasa nada. Te ayudaré a decidir qué incluir: servicios, horarios, ubicación y fotos. No hace falta que lo tengas todo preparado antes de hablar." },
+        { q: "¿Cómo funciona la oferta de lanzamiento?", a: offer.text },
+        { q: "¿Cuánto cuesta una web?", a: `Las cartas y webs para negocios locales empiezan en ${euro(priceOf("digitalitzacio-local"))}; las landing pages, en ${euro(priceOf("landing-page"))}; y las aplicaciones a medida, en ${euro(priceOf("angular-webapp"))}. Cada servicio detalla su alcance, mantenimiento y condiciones.` },
+        { q: "¿El código y las cuentas serán míos?", a: "Sí. Recibes el código fuente y el repositorio Git. El dominio y el alojamiento quedan a tu nombre. El mantenimiento mensual es obligatorio y tiene una permanencia mínima de 12 meses." },
+        { q: "¿Cuánto tarda un proyecto?", a: "Como orientación: de 3 a 5 días laborables para una web local o carta digital; de 1 a 2 semanas para una landing page; y de 3 a 6 semanas para una aplicación a medida. Acordamos el plazo de tu proyecto antes de empezar." },
+        { q: "¿Trabajas solo en Xàtiva y Valencia?", a: "Estoy en Xàtiva, puedo reunirme en persona por Valencia y trabajo en remoto con negocios de toda España." },
       ],
-      finalTitle: "Cuéntame tu proyecto",
-      finalText: "Te respondo con alcance, precio cerrado y fecha de entrega en menos de 24 horas laborables.",
-      finalWa: "Escribir por WhatsApp",
-      finalForm: "Solicitar propuesta",
+      finalTitle: "¿Tienes un proyecto en mente?",
+      finalText: "Cuéntame qué necesitas. Te responderé con una propuesta de alcance, precio y plazo en menos de 24 horas laborables.",
+      finalWa: "Cuéntamelo por WhatsApp",
+      finalForm: "Pedir presupuesto",
     };
 
 const terms = (s: (typeof services)[number]) => {
@@ -159,7 +178,7 @@ const terms = (s: (typeof services)[number]) => {
     : [`+ ${euro(s.monthlyFeeNumber)}/mes · permanencia 12 meses`, `Primer año desde ${year}`];
 };
 
-const heroServices = services.slice(0, 3);
+const heroService = services[0];
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -173,106 +192,73 @@ const faqSchema = {
 ---
 
 <Layout fresh navTone="light" title={t.title} description={t.desc} jsonLd={[faqSchema]}>
-  <!-- 1. Presentación: qué se vende, a quién y por cuánto -->
-  <section class="band-paper pt-28 pb-16 sm:pt-36 sm:pb-24" aria-labelledby="hero-title">
-    <div class="wrap grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-7">
-        <h1 id="hero-title" class="h-hero text-ink max-w-3xl">{t.h1}</h1>
-        <p class="lede mt-6">{t.lede}</p>
-        <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
-          <a href={to("/contact")} class="btn btn-dark">{t.cta1}</a>
-          <a href="#servicios" class="btn btn-white">{t.cta2}</a>
+  <section class="home-hero band-paper pt-28 pb-16 sm:pt-36 sm:pb-24" aria-labelledby="hero-title">
+    <div class="home-hero-grid wrap">
+      <div class="home-hero-copy">
+        <p class="home-hero-kicker hero-enter">{t.heroKicker}</p>
+        <h1 id="hero-title" class="home-display hero-enter">
+          <span>{t.h1Lead}</span>
+          <span class="home-hero-accent">{t.h1Accent}</span>
+        </h1>
+        <p class="home-hero-lede hero-enter hero-enter-d1">{t.lede}</p>
+        <div class="home-hero-actions hero-enter hero-enter-d2">
+          <a href={to("/contact")} class="btn btn-dark">{t.cta1}<span aria-hidden="true">→</span></a>
+          <a href="#servicios" class="home-text-link">{t.cta2}<span aria-hidden="true">↓</span></a>
         </div>
-        <p class="mt-5 text-sm text-ink/70">{t.reply}</p>
+        <div class="home-hero-assurance hero-enter hero-enter-d3">
+          <span class="home-availability" aria-hidden="true"></span>
+          <span>{t.reply}</span>
+          <span class="home-assurance-divider" aria-hidden="true"></span>
+          <a href={to(`/pricing/${heroService.id}`)}>
+            {heroService.name} <strong>{t.from} {euro(heroService.creationPriceNumber)}</strong>
+          </a>
+        </div>
       </div>
 
-      <aside class="hidden lg:block lg:col-span-5" aria-label={t.panelTitle}>
-        <div class="panel">
-          <h2 class="panel-title">{t.panelTitle}</h2>
-          <ul class="panel-list">
-            {heroServices.map((s) => (
-              <li>
-                <a href={to(`/pricing/${s.id}`)} class="panel-row">
-                  <span class="panel-name">{s.name}</span>
-                  <span class="panel-meta">{s.timeline}</span>
-                  <span class="panel-price num">{t.from} {euro(s.creationPriceNumber)}</span>
-                  <span class="price-terms num">{terms(s)[0]}<br />{terms(s)[1]}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href={to("/pricing")} class="link-arrow mt-5 min-h-11">{t.allPrices} <span aria-hidden="true">→</span></a>
-        </div>
-      </aside>
+      <div class="home-hero-showcase hero-enter hero-enter-d2">
+        <HeroProjectCollage isEn={isEn} />
+      </div>
+      <a class="home-scroll-cue" href="#proyectos">
+        <span aria-hidden="true">↓</span>{isEn ? "Explore the work" : "Explora los proyectos"}
+      </a>
     </div>
   </section>
 
-  <!-- 2. Servicios -->
-  <section id="servicios" class="sec band-white section scroll-mt-20" aria-labelledby="svc-title">
-    <div class="wrap">
-      <div class="max-w-2xl">
-        <h2 id="svc-title" class="h-section">{t.svcTitle}</h2>
-        <p class="lede mt-3 hidden sm:block">{t.svcLede}</p>
+  <section class="home-trust section band-paper" aria-labelledby="why-title">
+    <div class="wrap home-trust-layout">
+      <div class="home-trust-intro">
+        <p class="home-eyebrow">{isEn ? "A straightforward way to work" : "Una forma de trabajar sencilla"}</p>
+        <h2 id="why-title" class="home-display home-trust-title">{t.trustTitle}</h2>
+        <p>{t.trustLead}</p>
       </div>
-
-      <ul class="svc-list mt-10">
-        {services.map((s) => (
-          <li>
-            <a href={to(`/pricing/${s.id}`)} class="svc-row">
-              <span class="svc-main">
-                <span class="svc-name">{s.name}</span>
-                <span class="svc-tag">{s.tagline}</span>
-              </span>
-              <span class="svc-time">{s.timeline}</span>
-              <span class="svc-price">
-                <span class="svc-from">{t.from}</span>
-                <span class="num">{euro(s.creationPriceNumber)}</span>
-                <span class="price-terms num">{terms(s)[0]}<br />{terms(s)[1]}</span>
-              </span>
-              <span class="svc-more">{t.more} <span aria-hidden="true">→</span></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-
-      <div class="mt-8 flex flex-col gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p class="max-w-xl text-ink/80"><strong class="font-semibold text-ink">{t.scopeQ}</strong> {t.scopeA}</p>
-        <a href={to("/contact")} class="btn btn-dark shrink-0">{t.cta1}</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Cómo trabajo -->
-  <section class="sec band-paper section" aria-labelledby="why-title">
-    <div class="wrap">
-      <h2 id="why-title" class="h-section max-w-2xl">{t.whyTitle}</h2>
-      <div class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-        {t.why.map((w) => (
-          <div class="col-rule">
-            <h3 class="h-item">{w.t}</h3>
-            <p class="mt-2 text-ink/75 leading-relaxed">{w.d}</p>
-          </div>
+      <div class="home-trust-grid" data-stagger>
+        {t.why.map((w, i) => (
+          <article class="home-trust-item">
+            <span class="home-index" aria-hidden="true">0{i + 1}</span>
+            <h3>{w.t}</h3>
+            <p>{w.d}</p>
+          </article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 4. Proyectos -->
-  <section id="proyectos" class="sec band-white section scroll-mt-20" aria-labelledby="proj-title">
+  <section id="proyectos" class="home-section home-work section band-ink scroll-mt-20" aria-labelledby="proj-title">
     <div class="wrap">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div class="max-w-2xl">
-          <h2 id="proj-title" class="h-section">{t.projTitle}</h2>
-          <p class="lede mt-3 hidden sm:block">{t.projLede}</p>
+      <div class="home-section-head">
+        <div>
+          <p class="home-eyebrow">{t.workEyebrow}</p>
+          <h2 id="proj-title" class="home-display home-section-title">{t.projTitle}<span class="home-title-dot">.</span></h2>
+          <p class="home-section-lede">{t.projLede}</p>
         </div>
-        <a href={to("/projectes")} class="btn btn-white shrink-0">{t.allProjects} <span aria-hidden="true">→</span></a>
+        <a href={to("/projectes")} class="btn btn-ghost-on-dark home-section-link">{t.allProjects}<span aria-hidden="true">↗</span></a>
       </div>
 
-      <ul class="proj-grid mt-10">
-        {flagshipProjects.map((p) => {
+      <ul class="proj-grid home-project-grid">
+        {flagshipProjects.map((p, i) => {
           const img = projectImages[p.id];
           return (
-            <li>
+            <li class:list={["home-project-item", `home-project-item-${i + 1}`]}>
               <a href={to(`/projectes/${p.id}`)} class="proj">
                 <span class="proj-shot"><img src={img.src} width={img.w} height={img.h} alt="" loading="lazy" decoding="async" /></span>
                 <span class="proj-body">
@@ -287,59 +273,113 @@ const faqSchema = {
           );
         })}
       </ul>
-    </div>
-  </section>
 
-  <section class="band-white pb-14 sm:pb-20" aria-label={t.reviews}>
-    <div class="wrap">
-      <div class="flex flex-col gap-4 border-y border-ink/15 py-6 sm:flex-row sm:items-center sm:justify-between">
-        <p class="max-w-xl text-ink/80">{t.reviewsText}</p>
-        <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer" class="btn btn-white shrink-0">{t.reviews} <span aria-hidden="true">↗</span><span class="sr-only"> ({isEn ? "opens in a new tab" : "se abre en pestaña nueva"})</span></a>
+      <div class="home-review-strip">
+        <p>{t.reviewsText}</p>
+        <a href={GOOGLE_PROFILE} target="_blank" rel="noopener noreferrer">
+          {t.reviews}<span aria-hidden="true">↗</span>
+          <span class="sr-only"> ({isEn ? "opens in a new tab" : "se abre en pestaña nueva"})</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- 5. Proceso y oferta de lanzamiento -->
-  <section class="sec band-paper section" aria-labelledby="proc-title">
+  <section id="servicios" class="home-section home-services section band-paper scroll-mt-20" aria-labelledby="svc-title">
     <div class="wrap">
-      <h2 id="proc-title" class="h-section max-w-2xl">{t.procTitle}</h2>
-      <ol class="steps mt-10">
+      <div class="home-section-head home-section-head-light">
+        <div>
+          <p class="home-eyebrow">{isEn ? "Ways I can help" : "En qué te puedo ayudar"}</p>
+          <h2 id="svc-title" class="home-display home-section-title">{t.svcTitle}<span class="home-title-dot">.</span></h2>
+          <p class="home-section-lede">{t.svcLede}</p>
+        </div>
+        <a href={to("/pricing")} class="home-text-link">{t.allPrices}<span aria-hidden="true">↗</span></a>
+      </div>
+
+      <ul class="home-service-grid" data-stagger>
+        {services.map((s, i) => (
+          <li>
+            <a href={to(`/pricing/${s.id}`)} class="home-service-card">
+              <span class="home-service-top">
+                <span class="home-index" aria-hidden="true">0{i + 1}</span>
+                <span class="home-service-time">{s.timeline}</span>
+              </span>
+              <span class="home-service-name">{s.name}</span>
+              <span class="home-service-description">{s.tagline}</span>
+              <span class="home-service-price">
+                <span>{t.from}</span>
+                <strong class="num">{euro(s.creationPriceNumber)}</strong>
+              </span>
+              <span class="home-service-terms num">{terms(s)[0]} · {terms(s)[1]}</span>
+              <span class="home-service-more">{t.more}<span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+        ))}
+        <li>
+          <div class="home-service-card home-service-cta-card">
+            <span class="home-service-top">
+              <span class="home-index" aria-hidden="true">06</span>
+            </span>
+            <span class="home-service-name">{t.serviceCtaTitle}</span>
+            <span class="home-service-description">{t.serviceCtaText}</span>
+            <a href={to("/contact")} class="btn btn-dark home-service-cta-link">
+              {t.serviceCta}<span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="home-service-note">
+        <p><strong>{t.scopeQ}</strong> {t.scopeA}</p>
+        <a href={to("/contact")} class="btn btn-dark">{t.cta1}<span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-section home-process section band-white" aria-labelledby="proc-title">
+    <div class="wrap">
+      <div class="home-section-head home-section-head-light">
+        <div>
+          <p class="home-eyebrow">{t.processEyebrow}</p>
+          <h2 id="proc-title" class="home-display home-section-title">{t.procTitle}<span class="home-title-dot">.</span></h2>
+        </div>
+      </div>
+      <ol class="steps home-process-steps">
         {t.steps.map((s) => (
-          <li class="col-rule">
+          <li class="home-process-step">
             <p class="step-n"><span class="sr-only">{isEn ? "Step" : "Paso"} </span>{s.n}</p>
-            <h3 class="h-item mt-2">{s.t}</h3>
-            <p class="mt-2 text-ink/75 leading-relaxed hidden sm:block">{s.d}</p>
+            <h3>{s.t}</h3>
+            <p>{s.d}</p>
           </li>
         ))}
       </ol>
 
-      <div id="lanzamiento" class="offer mt-16 scroll-mt-24">
-        <div class="max-w-2xl">
-          <h2 id="launch-title" class="h-card">{t.launchTitle}</h2>
-          <p class="mt-3 max-w-[54ch] text-ink/80 leading-relaxed">{t.launchText}</p>
-          <p class="mt-3 text-sm text-ink/70 hidden sm:block">{t.launchNote}</p>
+      <div id="lanzamiento" class="offer home-launch-card scroll-mt-24">
+        <div class="home-launch-copy">
+          <p class="home-eyebrow">{isEn ? "Limited-time offer" : "Oferta de lanzamiento"}</p>
+          <h2 id="launch-title" class="home-display">{t.launchTitle}</h2>
+          <p>{t.launchText}</p>
+          <span>{t.launchNote}</span>
         </div>
-        <a href={to("/contact?servei=lanzamiento")} class="btn btn-dark shrink-0">{t.launchCta}</a>
+        <a href={to("/contact?servei=lanzamiento")} class="btn btn-dark">{t.launchCta}<span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- 6. Quién soy y preguntas frecuentes -->
-  <section class="sec band-white section" aria-labelledby="about-title">
-    <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-      <div class="lg:col-span-5">
-        <h2 id="about-title" class="h-section">{t.aboutTitle}</h2>
-        <p class="mt-4 max-w-[54ch] text-ink/80 leading-relaxed">{t.aboutText}</p>
-        <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-1">
-          <a href={to("/about")} class="link-arrow min-h-11">{t.aboutCta} <span aria-hidden="true">→</span></a>
-        </div>
+  <section class="home-section home-about section band-paper" aria-labelledby="about-title">
+    <div class="wrap home-about-grid" data-stagger>
+      <div class="home-about-card">
+        <p class="home-eyebrow">{t.aboutEyebrow}</p>
+        <h2 id="about-title" class="home-display home-section-title">{t.aboutTitle}<span class="home-title-dot">.</span></h2>
+        <p>{t.aboutText}</p>
+        <a href={to("/about")} class="home-text-link">{t.aboutCta}<span aria-hidden="true">→</span></a>
       </div>
 
-      <div class="lg:col-span-7">
-        <h2 id="faq-title" class="h-card">{t.faqTitle}</h2>
-        <div class="mt-4">
+      <div class="home-faq">
+        <p class="home-eyebrow">{isEn ? "Good to know" : "Antes de empezar"}</p>
+        <h2 id="faq-title" class="home-display home-faq-title">{t.faqTitle}</h2>
+        <div class="home-faq-list">
           {t.faqs.map((f) => (
-            <details class="faq group">
+            <details class="faq">
               <summary class="faq-q">
                 <span>{f.q}</span>
                 <span class="faq-icon" aria-hidden="true"></span>
@@ -352,7 +392,6 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 7. Cierre -->
   <CtaBand
     title={t.finalTitle}
     text={t.finalText}

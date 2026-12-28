@@ -1,0 +1,222 @@
+---
+/**
+ * Collage of real project screens for the home hero, without a simulated browser UI.
+ */
+import { getCollection } from "astro:content";
+import { localizePath } from "@/i18n";
+
+interface Props {
+  isEn: boolean;
+}
+
+const { isEn } = Astro.props;
+const locale = isEn ? "en" : "es";
+const to = (path: string) => {
+  const localized = localizePath(path, locale);
+  return localized === "/" || localized.endsWith("/") ? localized : `${localized}/`;
+};
+
+const ids = ["avisa", "trania", "worksy"] as const;
+const previews: Record<(typeof ids)[number], { src: string }> = {
+  avisa: {
+    src: "/img/preview-avisa.webp",
+  },
+  trania: {
+    src: "/img/preview-trania.webp",
+  },
+  worksy: {
+    src: "/img/preview-worksy.webp",
+  },
+};
+
+const collection = await getCollection(isEn ? "projectes-en" : "projectes");
+const items = ids
+  .map((id) => {
+    const project = collection.find((entry) => entry.id === id);
+    if (!project) return null;
+    return {
+      id,
+      name: project.data.title.split(" — ")[0],
+      href: to(`/projectes/${id}`),
+      ...previews[id],
+    };
+  })
+  .filter((item): item is NonNullable<typeof item> => item !== null);
+
+const t = isEn
+  ? {
+      label: "My own projects",
+      note: "WEB · APPS · DIGITAL PRODUCTS",
+    }
+  : {
+      label: "Proyectos propios",
+      note: "WEB · APPS · PRODUCTO DIGITAL",
+    };
+---
+
+<div class="hs" role="group" aria-label={t.label}>
+  <div class="hs-orbit" aria-hidden="true"></div>
+  <p class="hs-note" aria-hidden="true">{t.note}</p>
+
+  {items.map((item, i) => (
+    <a
+      href={item.href}
+      class:list={["hs-shot", `hs-shot-${i + 1}`]}
+      style={`--hs-angle:${i === 0 ? "2deg" : i === 1 ? "-5deg" : "4deg"}`}
+    >
+      <span class="hs-shot-image">
+        <img
+          src={item.src}
+          alt=""
+          width="1200"
+          height="750"
+          loading={i === 0 ? "eager" : "lazy"}
+          decoding="async"
+        />
+      </span>
+      <span class="hs-shot-caption">
+        <span class="hs-shot-number" aria-hidden="true">0{i + 1}</span>
+        <span class="hs-shot-name">{item.name}</span>
+        <span class="hs-shot-arrow" aria-hidden="true">↗</span>
+      </span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .hs {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 35rem;
+    min-height: clamp(24rem, 39vw, 34rem);
+    margin-inline: auto;
+  }
+  .hs-orbit {
+    position: absolute;
+    z-index: -1;
+    top: 10%;
+    left: 16%;
+    width: 76%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(2, 19, 247, 0.18);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1.4rem rgba(2, 19, 247, 0.035), 0 0 0 3.2rem rgba(228, 255, 0, 0.14);
+  }
+  .hs-note {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid var(--ink);
+    border-radius: 0.35rem;
+    background: var(--brand-soft);
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.055em;
+  }
+  .hs-shot {
+    position: absolute;
+    display: block;
+    overflow: hidden;
+    padding: 0.4rem;
+    border: 1px solid rgba(5, 5, 5, 0.16);
+    border-radius: 0.85rem;
+    background: #fff;
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: 0 18px 48px -26px rgba(5, 5, 5, 0.48);
+    transform: rotate(var(--hs-angle));
+    transition: transform 280ms var(--ease-out), box-shadow 280ms var(--ease-out), border-color 220ms var(--ease-out);
+    animation: hs-lift 680ms var(--ease-out) both;
+  }
+  .hs-shot-1 {
+    z-index: 1;
+    top: 8%;
+    right: 2%;
+    width: 77%;
+    animation-delay: 80ms;
+  }
+  .hs-shot-2 {
+    z-index: 3;
+    bottom: 5%;
+    left: 0;
+    width: 51%;
+    animation-delay: 190ms;
+  }
+  .hs-shot-3 {
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    width: 49%;
+    animation-delay: 280ms;
+  }
+  .hs-shot:hover, .hs-shot:focus-visible {
+    z-index: 5;
+    border-color: var(--brand);
+    box-shadow: 0 24px 54px -24px rgba(2, 19, 247, 0.35);
+    transform: rotate(0) translateY(-5px);
+  }
+  .hs-shot-image {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: 0.55rem;
+    background: var(--paper);
+  }
+  .hs-shot-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 500ms var(--ease-out);
+  }
+  .hs-shot:hover .hs-shot-image img, .hs-shot:focus-visible .hs-shot-image img { transform: scale(1.035); }
+  .hs-shot-caption {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 0.45rem 0.2rem;
+  }
+  .hs-shot-number {
+    color: var(--brand);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+  }
+  .hs-shot-name {
+    overflow: hidden;
+    font-family: 'Syne', var(--font-sans);
+    font-size: clamp(0.73rem, 1vw, 0.9rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .hs-shot-arrow {
+    margin-left: auto;
+    color: var(--brand);
+    font-size: 0.85rem;
+  }
+  @keyframes hs-lift {
+    from { opacity: 0; translate: 0 1rem; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @media (max-width: 1023px) {
+    .hs { min-height: clamp(22rem, 52vw, 30rem); }
+  }
+  @media (max-width: 767px) {
+    .hs { min-height: clamp(21rem, 82vw, 30rem); }
+    .hs-shot-1 { top: 9%; right: 3%; width: 79%; }
+    .hs-shot-2 { bottom: 2%; left: 1%; width: 51%; }
+    .hs-shot-3 { right: 1%; bottom: 0; width: 47%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hs-shot, .hs-shot-image img { animation: none; transition: none; }
+  }
+</style>
