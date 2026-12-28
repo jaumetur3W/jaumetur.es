@@ -76,7 +76,7 @@ const marketComparisonDigital = [
 
 export const servicesCopyEn: Record<string, ServiceCopy> = {
   "digitalitzacio-local": {
-    name: "Local website & digital menu",
+    name: "Local Digitization & Web Menu",
     badge: "Key Proposal · Most Recommended",
     tagline:
       "A mobile-friendly menu, Google presence, and direct contact options for your local business.",

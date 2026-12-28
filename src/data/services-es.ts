@@ -232,7 +232,7 @@ const marketComparisonCicd = [
 
 export const servicesCopyEs: Record<string, ServiceCopy> = {
   "digitalitzacio-local": {
-    name: "Digitalización local y carta digital",
+    name: "Digitalización local y carta web",
     badge: "Propuesta destacada · Más recomendada",
     tagline: "Una carta fácil de consultar desde el móvil, presencia en Google y vías directas de contacto para tu negocio.",
     description: "Parte de la demo de pizzería que puedes ver en Proyectos: sustituye los PDF pesados por una carta interactiva en HTML, optimiza la ficha de Google Maps y permite crear o gestionar perfiles sociales para dar visibilidad al negocio sin comisiones de terceros.",
